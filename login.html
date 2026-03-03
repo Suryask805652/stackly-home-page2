@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+  <title>Stackly EV | Sign In · owner portal</title>
+
+  <!-- Google Font: Inter -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', sans-serif;
+    }
+
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --teal-accent: #1ab2b0;
+      --neutral-800: #1e293b;
+      --neutral-700: #334155;
+      --neutral-600: #475569;
+      --neutral-500: #64748b;
+      --neutral-400: #94a3b8;
+      --neutral-200: #e2e8f0;
+      --neutral-900: #0f172a;
+      --gradient-1: linear-gradient(135deg, #2563eb, #7c3aed);
+      --shadow-xl: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+    }
+
+    body {
+      background: #0f172a;
+      color: white;
+      overflow-x: hidden;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Animated Background */
+    .login-bg {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -2;
+      background: linear-gradient(145deg, #0a1a2f 0%, #1a2f45 100%);
+      overflow: hidden;
+    }
+
+    .login-bg .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(60px);
+      animation: orbFloat 20s infinite alternate;
+    }
+
+    .login-bg .orb1 {
+      width: 500px;
+      height: 500px;
+      top: -200px;
+      right: -100px;
+      background: radial-gradient(circle, #2563eb40, #7c3aed30);
+      animation-duration: 25s;
+    }
+
+    .login-bg .orb2 {
+      width: 400px;
+      height: 400px;
+      bottom: -150px;
+      left: -100px;
+      background: radial-gradient(circle, #1ab2b040, #2563eb30);
+      animation-duration: 18s;
+    }
+
+    .login-bg .grid {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      background-image: 
+        linear-gradient(rgba(37, 99, 235, 0.1) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(37, 99, 235, 0.1) 1px, transparent 1px);
+      background-size: 50px 50px;
+      animation: gridMove 30s linear infinite;
+    }
+
+    @keyframes orbFloat {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(40px, -30px) scale(1.2); }
+    }
+
+    @keyframes gridMove {
+      0% { transform: translate(0, 0); }
+      100% { transform: translate(50px, 50px); }
+    }
+
+    /* Simple Header */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 5%;
+      background: rgba(15, 23, 42, 0.8);
+      backdrop-filter: blur(10px);
+      position: relative;
+      z-index: 10;
+      border-bottom: 1px solid #2563eb33;
+    }
+
+    .logo a {
+      font-size: 1.8rem;
+      font-weight: 700;
+      background: var(--gradient-1);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-decoration: none;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin-left: 2rem;
+      font-weight: 500;
+    }
+
+    nav a:hover {
+      color: var(--teal-accent);
+    }
+
+    .nav-btn {
+      background: var(--gradient-1);
+      color: white !important;
+      padding: 0.5rem 1.5rem;
+      border-radius: 50px;
+    }
+
+    /* Main Login Section */
+    .login-section {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem 5%;
+      min-height: calc(100vh - 160px);
+    }
+
+    .login-container {
+      max-width: 1100px;
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(10px);
+      border-radius: 40px;
+      padding: 3rem;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    /* Left Side */
+    .login-content {
+      color: white;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(26, 178, 176, 0.2);
+      border: 1px solid var(--teal-accent);
+      color: var(--teal-accent);
+      padding: 0.5rem 1.5rem;
+      border-radius: 50px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 2rem;
+    }
+
+    .login-content h1 {
+      font-size: 2.8rem;
+      font-weight: 700;
+      line-height: 1.2;
+      margin-bottom: 1.5rem;
+    }
+
+    .login-content h1 span {
+      color: var(--teal-accent);
+    }
+
+    .login-content p {
+      color: #94a3b8;
+      font-size: 1.1rem;
+      margin-bottom: 2rem;
+      line-height: 1.6;
+    }
+
+    .feature-list {
+      list-style: none;
+      margin-bottom: 2rem;
+    }
+
+    .feature-list li {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1rem;
+      color: #cbd5e1;
+    }
+
+    .feature-list i {
+      color: var(--teal-accent);
+    }
+
+    /* Right Side - Form */
+    .login-form {
+      background: white;
+      border-radius: 30px;
+      padding: 2.5rem;
+    }
+
+    .form-header {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+
+    .form-header h2 {
+      color: var(--neutral-800);
+      font-size: 2rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .form-header a {
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .form-group {
+      margin-bottom: 1.5rem;
+    }
+
+    .form-group label {
+      display: block;
+      color: var(--neutral-700);
+      font-weight: 500;
+      margin-bottom: 0.5rem;
+    }
+
+    .input-wrapper {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .input-wrapper i {
+      position: absolute;
+      left: 1rem;
+      color: var(--neutral-400);
+    }
+
+    .input-wrapper input {
+      width: 100%;
+      padding: 1rem 1rem 1rem 3rem;
+      border: 2px solid var(--neutral-200);
+      border-radius: 12px;
+      font-size: 1rem;
+      transition: 0.3s;
+    }
+
+    .input-wrapper input:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    .form-options {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 1.5rem 0;
+    }
+
+    .remember {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: var(--neutral-600);
+    }
+
+    .forgot {
+      color: var(--primary);
+      text-decoration: none;
+    }
+
+    .login-btn {
+      width: 100%;
+      background: var(--gradient-1);
+      color: white;
+      border: none;
+      padding: 1rem;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: 0.3s;
+      margin-bottom: 1.5rem;
+    }
+
+    .login-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px rgba(37, 99, 235, 0.4);
+    }
+
+    .social-login {
+      text-align: center;
+    }
+
+    .social-login p {
+      color: var(--neutral-500);
+      margin-bottom: 1rem;
+      position: relative;
+    }
+
+    .social-login p::before,
+    .social-login p::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      width: 30%;
+      height: 1px;
+      background: var(--neutral-200);
+    }
+
+    .social-login p::before { left: 0; }
+    .social-login p::after { right: 0; }
+
+    .social-buttons {
+      display: flex;
+      gap: 1rem;
+    }
+
+    .social-btn {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.8rem;
+      border: 2px solid var(--neutral-200);
+      border-radius: 12px;
+      background: white;
+      color: var(--neutral-700);
+      text-decoration: none;
+      transition: 0.3s;
+    }
+
+    .social-btn:hover {
+      border-color: var(--primary);
+      transform: translateY(-2px);
+    }
+
+    .register-link {
+      text-align: center;
+      margin-top: 1.5rem;
+    }
+
+    .register-link a {
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    /* Footer */
+    footer {
+      background: #0a1929;
+      padding: 2rem 5%;
+      text-align: center;
+      color: #64748b;
+      border-top: 1px solid #2563eb33;
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .login-container {
+        grid-template-columns: 1fr;
+      }
+      
+      .login-content {
+        text-align: center;
+      }
+      
+      .feature-list li {
+        justify-content: center;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .login-container {
+        padding: 1.5rem;
+      }
+      
+      .login-form {
+        padding: 1.5rem;
+      }
+      
+      .social-buttons {
+        flex-direction: column;
+      }
+      
+      .form-options {
+        flex-direction: column;
+        gap: 1rem;
+        align-items: flex-start;
+      }
+      
+      header {
+        flex-direction: column;
+        gap: 1rem;
+      }
+      
+      nav a {
+        margin: 0 0.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Animated Background -->
+<div class="login-bg">
+  <div class="orb orb1"></div>
+  <div class="orb orb2"></div>
+  <div class="grid"></div>
+</div>
+
+<!-- Simple Header -->
+<header>
+  <div class="logo"><a href="home2.html">Stackly EV</a></div>
+  <nav>
+    <a href="home2.html">Home</a>
+    <a href="Vehicles.html">Vehicles</a>
+    <a href="Support.html">Support</a>
+    <a href="register.html" class="nav-btn">Register</a>
+  </nav>
+</header>
+
+<!-- Login Section -->
+<section class="login-section">
+  <div class="login-container">
+    <!-- Left Side Content -->
+    <div class="login-content">
+      <div class="badge">
+        <i class="fas fa-bolt"></i> WELCOME BACK
+      </div>
+      <h1>Drive into your <span>account</span></h1>
+      <p>Access your owner portal, manage your vehicles, and experience the future of electric mobility.</p>
+      
+      <ul class="feature-list">
+        <li><i class="fas fa-check-circle"></i> View vehicle dashboard & stats</li>
+        <li><i class="fas fa-check-circle"></i> Schedule service appointments</li>
+        <li><i class="fas fa-check-circle"></i> Track charging history</li>
+        <li><i class="fas fa-check-circle"></i> Exclusive owner benefits</li>
+      </ul>
+      
+      <div style="display: flex; gap: 2rem; margin-top: 2rem;">
+        <div>
+          <div style="font-size: 1.8rem; font-weight: 700; color: var(--teal-accent);">50k+</div>
+          <div style="color: #94a3b8;">Active users</div>
+        </div>
+        <div>
+          <div style="font-size: 1.8rem; font-weight: 700; color: var(--teal-accent);">24/7</div>
+          <div style="color: #94a3b8;">Support</div>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Right Side - Login Form -->
+    <div class="login-form">
+      <div class="form-header">
+        <h2>Sign In</h2>
+        <p>New to Stackly? <a href="register.html">Create account</a></p>
+      </div>
+      
+      <form id="loginForm" onsubmit="event.preventDefault(); handleLogin()">
+        <div class="form-group">
+          <label>Email address</label>
+          <div class="input-wrapper">
+            <i class="fas fa-envelope"></i>
+            <input type="email" id="email" placeholder="you@example.com" required>
+          </div>
+        </div>
+        
+        <div class="form-group">
+          <label>Password</label>
+          <div class="input-wrapper">
+            <i class="fas fa-lock"></i>
+            <input type="password" id="password" placeholder="••••••••" required>
+          </div>
+        </div>
+        
+        <div class="form-options">
+          <label class="remember">
+            <input type="checkbox"> Remember me
+          </label>
+          <a href="404.html" class="forgot">Forgot password?</a>
+        </div>
+        
+        <button type="submit" class="login-btn">
+          <i class="fas fa-sign-in-alt"></i> Sign In
+        </button>
+      </form>
+      
+      <div class="social-login">
+        <p>or continue with</p>
+        <div class="social-buttons">
+          <a href="404.html" class="social-btn">
+            <i class="fab fa-google"></i> Google
+          </a>
+          <a href="404.html" class="social-btn">
+            <i class="fab fa-facebook-f"></i> Facebook
+          </a>
+        </div>
+      </div>
+      
+      <div class="register-link">
+        <p>Don't have an account? <a href="register.html">Register now</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Simple Footer -->
+<footer>
+  <p><i class="fas fa-bolt"></i> 2025 Stackly EV · All rights reserved · Made with <i class="fas fa-heart"></i> in Salem</p>
+</footer>
+
+<script>
+  // Simple login handler - redirects to 404.html
+  function handleLogin() {
+    const email = document.getElementById('email').value;
+    const password = document.getElementById('password').value;
+    
+    if (!email || !password) {
+      alert('Please enter both email and password');
+      return;
+    }
+    
+    if (!email.includes('@') || !email.includes('.')) {
+      alert('Please enter a valid email address');
+      return;
+    }
+    
+    // Redirect to 404.html as requested
+    window.location.href = '404.html';
+  }
+
+  // Also handle Enter key
+  document.getElementById('password').addEventListener('keypress', function(e) {
+    if (e.key === 'Enter') {
+      handleLogin();
+    }
+  });
+</script>
+
+</body>
+</html>

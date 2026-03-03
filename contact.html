@@ -1,0 +1,1910 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+  <title>Stackly EV | Contact Us</title>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+  <!-- AOS Animation Library -->
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+      width: 100%;
+    }
+
+    body {
+      background: #0a0f1a;
+      color: white;
+      overflow-x: hidden;
+      width: 100%;
+      position: relative;
+    }
+
+    /* ========== EV ANIME BACKGROUND ========== */
+    .anime-bg {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -2;
+      background: linear-gradient(135deg, #0a0f1a 0%, #1a2a3a 50%, #0f1a2a 100%);
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    /* Electric grid lines */
+    .anime-bg .grid {
+      position: absolute;
+      width: 200%;
+      height: 200%;
+      background: 
+        repeating-linear-gradient(90deg, transparent, transparent 40px, rgba(0, 255, 255, 0.03) 40px, rgba(0, 255, 255, 0.06) 42px, transparent 45px),
+        repeating-linear-gradient(0deg, transparent, transparent 40px, rgba(255, 0, 255, 0.03) 40px, rgba(255, 0, 255, 0.06) 42px, transparent 45px);
+      transform: rotate(30deg);
+      animation: gridMove 25s linear infinite;
+    }
+
+    /* Floating energy particles */
+    .anime-bg .particles {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+    }
+
+    .anime-bg .particles span {
+      position: absolute;
+      width: 3px;
+      height: 3px;
+      background: #00ffff;
+      border-radius: 50%;
+      box-shadow: 0 0 20px #00ffff, 0 0 40px #ff00ff;
+      animation: floatParticle 15s linear infinite;
+      opacity: 0.5;
+    }
+
+    /* Electric arcs */
+    .anime-bg .arcs {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+    }
+
+    .anime-bg .arcs svg {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      opacity: 0.1;
+    }
+
+    /* Floating orbs */
+    .anime-bg .orbs {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+    }
+
+    .anime-bg .orbs div {
+      position: absolute;
+      width: 300px;
+      height: 300px;
+      border-radius: 50%;
+      filter: blur(70px);
+      animation: orbFloat 20s ease-in-out infinite;
+    }
+
+    .orbs div:nth-child(1) {
+      top: 10%;
+      left: 5%;
+      background: radial-gradient(circle, #ff3366 0%, transparent 80%);
+      opacity: 0.2;
+    }
+    .orbs div:nth-child(2) {
+      top: 60%;
+      right: 10%;
+      background: radial-gradient(circle, #3366ff 0%, transparent 80%);
+      opacity: 0.2;
+      animation-delay: -5s;
+    }
+    .orbs div:nth-child(3) {
+      bottom: 20%;
+      left: 20%;
+      background: radial-gradient(circle, #33ff99 0%, transparent 80%);
+      opacity: 0.2;
+      animation-delay: -10s;
+    }
+    .orbs div:nth-child(4) {
+      top: 30%;
+      right: 30%;
+      background: radial-gradient(circle, #ff9933 0%, transparent 80%);
+      opacity: 0.2;
+      animation-delay: -7s;
+    }
+    .orbs div:nth-child(5) {
+      top: 70%;
+      left: 40%;
+      background: radial-gradient(circle, #ff00ff 0%, transparent 80%);
+      opacity: 0.2;
+      animation-delay: -12s;
+    }
+    .orbs div:nth-child(6) {
+      bottom: 40%;
+      right: 20%;
+      background: radial-gradient(circle, #00ffff 0%, transparent 80%);
+      opacity: 0.2;
+      animation-delay: -15s;
+    }
+    .orbs div:nth-child(7) {
+      top: 20%;
+      right: 60%;
+      background: radial-gradient(circle, #ffff00 0%, transparent 80%);
+      opacity: 0.2;
+      animation-delay: -8s;
+    }
+    .orbs div:nth-child(8) {
+      bottom: 10%;
+      left: 60%;
+      background: radial-gradient(circle, #ff44aa 0%, transparent 80%);
+      opacity: 0.2;
+      animation-delay: -18s;
+    }
+
+    /* Particle positions */
+    .particles span:nth-child(1) { left: 5%; animation-duration: 8s; }
+    .particles span:nth-child(2) { left: 15%; animation-duration: 12s; }
+    .particles span:nth-child(3) { left: 25%; animation-duration: 10s; }
+    .particles span:nth-child(4) { left: 35%; animation-duration: 14s; }
+    .particles span:nth-child(5) { left: 45%; animation-duration: 9s; }
+    .particles span:nth-child(6) { left: 55%; animation-duration: 13s; }
+    .particles span:nth-child(7) { left: 65%; animation-duration: 11s; }
+    .particles span:nth-child(8) { left: 75%; animation-duration: 15s; }
+    .particles span:nth-child(9) { left: 85%; animation-duration: 8.5s; }
+    .particles span:nth-child(10) { left: 95%; animation-duration: 12.5s; }
+    .particles span:nth-child(11) { left: 10%; animation-duration: 10.5s; }
+    .particles span:nth-child(12) { left: 20%; animation-duration: 13.5s; }
+    .particles span:nth-child(13) { left: 30%; animation-duration: 9.5s; }
+    .particles span:nth-child(14) { left: 40%; animation-duration: 11.5s; }
+    .particles span:nth-child(15) { left: 50%; animation-duration: 14.5s; }
+    .particles span:nth-child(16) { left: 60%; animation-duration: 8.2s; }
+    .particles span:nth-child(17) { left: 70%; animation-duration: 10.2s; }
+    .particles span:nth-child(18) { left: 80%; animation-duration: 12.2s; }
+    .particles span:nth-child(19) { left: 90%; animation-duration: 9.8s; }
+    .particles span:nth-child(20) { left: 98%; animation-duration: 11.8s; }
+
+    @keyframes gridMove {
+      0% { transform: rotate(30deg) translate(0, 0); }
+      100% { transform: rotate(30deg) translate(-50px, -50px); }
+    }
+
+    @keyframes floatParticle {
+      0% {
+        transform: translateY(100vh) translateX(-30px) scale(1);
+        opacity: 0;
+      }
+      10% { opacity: 0.7; }
+      90% { opacity: 0.7; }
+      100% {
+        transform: translateY(-20vh) translateX(30px) scale(0.3);
+        opacity: 0;
+      }
+    }
+
+    @keyframes orbFloat {
+      0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.2; }
+      33% { transform: translate(50px, -50px) scale(1.3); opacity: 0.3; }
+      66% { transform: translate(-40px, 40px) scale(0.8); opacity: 0.2; }
+    }
+
+    /* ========== HEADER - PERFECTLY ALIGNED ========== */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 5%;
+      position: fixed;
+      width: 100%;
+      background: rgba(10, 20, 35, 0.95);
+      backdrop-filter: blur(12px);
+      z-index: 1000;
+      border-bottom: 1px solid rgba(0, 255, 255, 0.2);
+      top: 0;
+      left: 0;
+      right: 0;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+    }
+
+    .logo a {
+      font-size: clamp(20px, 4vw, 26px);
+      font-weight: 700;
+      color: #00ffff;
+      text-decoration: none;
+      letter-spacing: 0.5px;
+      text-shadow: 0 0 10px rgba(0, 255, 255, 0.5);
+      white-space: nowrap;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .logo a::before {
+      content: "⚡";
+      font-size: 1.2em;
+      color: #ff00ff;
+      animation: logoPulse 2s infinite;
+    }
+
+    @keyframes logoPulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.8; transform: scale(1.1); }
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 24px;
+      margin: 0;
+      padding: 0;
+      align-items: center;
+    }
+
+    nav ul li {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    nav ul li a {
+      text-decoration: none;
+      color: white;
+      font-weight: 500;
+      transition: 0.3s;
+      position: relative;
+      font-size: clamp(13px, 1.6vw, 15px);
+      white-space: nowrap;
+      padding: 8px 0;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    nav ul li a::after {
+      content: '';
+      position: absolute;
+      width: 0%;
+      height: 2px;
+      bottom: 0;
+      left: 0;
+      background: linear-gradient(90deg, #00ffff, #ff00ff);
+      transition: 0.3s;
+      box-shadow: 0 0 10px #00ffff;
+    }
+
+    nav ul li a:hover {
+      color: #00ffff;
+    }
+
+    nav ul li a:hover::after {
+      width: 100%;
+    }
+
+    nav ul li a.active {
+      color: #00ffff;
+    }
+
+    nav ul li a.active::after {
+      width: 100%;
+    }
+
+    /* Special styling for signup list item */
+    .signup-li {
+      margin-left: 8px;
+    }
+
+    .signup-li a {
+      padding: 0 !important;
+    }
+
+    .signup-li a::after {
+      display: none !important;
+    }
+
+    /* Sign Up Button Style */
+    .signup-btn {
+      background: linear-gradient(135deg, #00ffff, #ff00ff);
+      color: #0a0f1a !important;
+      padding: 10px 24px !important;
+      border-radius: 50px;
+      font-weight: 700 !important;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      font-size: 0.9rem !important;
+      box-shadow: 0 4px 15px rgba(0, 255, 255, 0.4);
+      transition: all 0.3s ease !important;
+      position: relative;
+      overflow: hidden;
+      border: 2px solid transparent;
+      background-size: 200% 200%;
+      animation: gradientShift 3s ease infinite;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      white-space: nowrap;
+    }
+
+    .signup-btn::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+      transition: 0.5s;
+    }
+
+    .signup-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(255, 0, 255, 0.5);
+      border-color: white;
+    }
+
+    .signup-btn:hover::before {
+      left: 100%;
+    }
+
+    .signup-btn i {
+      font-size: 0.9rem;
+      animation: boltPulse 1.5s infinite;
+    }
+
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    @keyframes boltPulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.2); opacity: 0.8; }
+    }
+
+    /* Dropdown menu */
+    .home-dropdown {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .dropdown-toggle {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      padding-right: 5px;
+    }
+
+    .dropdown-toggle i {
+      font-size: 11px;
+      transition: transform 0.3s;
+    }
+
+    .home-dropdown:hover .dropdown-toggle i {
+      transform: rotate(180deg);
+    }
+
+    .dropdown-menu {
+      position: absolute;
+      top: calc(100% + 10px);
+      left: 0;
+      background: rgba(15, 30, 45, 0.95);
+      backdrop-filter: blur(12px);
+      border-radius: 8px;
+      padding: 8px 0;
+      min-width: 130px;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(-10px);
+      transition: all 0.3s ease;
+      border: 1px solid rgba(0, 255, 255, 0.2);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+      z-index: 1001;
+    }
+
+    .home-dropdown:hover .dropdown-menu {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    .dropdown-menu a {
+      display: block;
+      padding: 10px 20px;
+      color: #e0f0ff;
+      text-decoration: none;
+      font-size: 13px;
+      transition: 0.3s;
+      white-space: nowrap;
+      border: none;
+    }
+
+    .dropdown-menu a:hover {
+      background: linear-gradient(90deg, rgba(0, 255, 255, 0.1), rgba(255, 0, 255, 0.1));
+      color: #00ffff;
+      padding-left: 25px;
+    }
+
+    .dropdown-menu a::after {
+      display: none;
+    }
+
+    .menu-btn {
+      display: none;
+      font-size: 26px;
+      cursor: pointer;
+      color: #00ffff;
+      z-index: 1001;
+      line-height: 1;
+      padding: 5px;
+      margin-left: 10px;
+    }
+
+    /* Mobile menu header */
+    .mobile-menu-header {
+      display: none;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 20px;
+      border-bottom: 1px solid rgba(0, 255, 255, 0.2);
+      margin-bottom: 10px;
+      background: rgba(0, 0, 0, 0.2);
+    }
+
+    .mobile-menu-title {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: #00ffff;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .close-menu-btn {
+      background: none;
+      border: none;
+      color: white;
+      font-size: 1.5rem;
+      cursor: pointer;
+      padding: 0 5px;
+      line-height: 1;
+      transition: opacity 0.3s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .close-menu-btn:hover {
+      opacity: 0.7;
+      color: #00ffff;
+    }
+
+    /* Menu overlay */
+    .menu-overlay {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.7);
+      z-index: 999;
+      opacity: 0;
+      transition: opacity 0.3s ease-in-out;
+    }
+
+    .menu-overlay.active {
+      display: block;
+      opacity: 1;
+    }
+
+    /* ========== PAGE HEADER ========== */
+    .page-header {
+      padding: 120px 5% 60px;
+      text-align: center;
+      background: linear-gradient(135deg, rgba(0, 40, 60, 0.6), rgba(40, 10, 60, 0.6));
+      backdrop-filter: blur(4px);
+      margin-top: 0;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .page-header h1 {
+      font-size: clamp(2.5rem, 8vw, 5rem);
+      font-weight: 800;
+      background: linear-gradient(135deg, #00ffff, #ff00ff, #ffff00);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 20px;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      animation: titleGlow 3s infinite alternate;
+    }
+
+    @keyframes titleGlow {
+      0% { filter: drop-shadow(0 0 20px rgba(0, 255, 255, 0.5)); }
+      100% { filter: drop-shadow(0 0 40px rgba(255, 0, 255, 0.5)); }
+    }
+
+    .page-header p {
+      font-size: clamp(1rem, 2.5vw, 1.3rem);
+      color: #e0f0ff;
+      max-width: 800px;
+      margin: 0 auto;
+      line-height: 1.8;
+      background: rgba(0, 0, 0, 0.3);
+      padding: 15px 30px;
+      border-radius: 60px;
+      backdrop-filter: blur(4px);
+      border: 1px solid rgba(0, 255, 255, 0.2);
+    }
+
+    /* ========== CONTACT INFO SECTION ========== */
+    .contact-info-section {
+      padding: 60px 5% 30px;
+      background: rgba(10, 20, 35, 0.5);
+      backdrop-filter: blur(4px);
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 30px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .info-card {
+      background: rgba(20, 30, 50, 0.6);
+      backdrop-filter: blur(8px);
+      border-radius: 30px;
+      padding: 40px 25px;
+      text-align: center;
+      border: 1px solid rgba(0, 255, 255, 0.2);
+      transition: 0.4s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .info-card::before {
+      content: '';
+      position: absolute;
+      top: -2px;
+      left: -2px;
+      right: -2px;
+      bottom: -2px;
+      background: linear-gradient(45deg, #00ffff, #ff00ff, #ffff00, #00ffff);
+      border-radius: 32px;
+      z-index: -1;
+      opacity: 0;
+      transition: 0.4s;
+      background-size: 300% 300%;
+    }
+
+    .info-card:hover {
+      transform: translateY(-10px);
+    }
+
+    .info-card:hover::before {
+      opacity: 0.5;
+      animation: borderRotate 3s linear infinite;
+    }
+
+    @keyframes borderRotate {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .info-icon {
+      width: 80px;
+      height: 80px;
+      margin: 0 auto 25px;
+      background: linear-gradient(135deg, rgba(0, 255, 255, 0.2), rgba(255, 0, 255, 0.2));
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.5rem;
+      color: #00ffff;
+      border: 2px solid rgba(0, 255, 255, 0.3);
+      transition: 0.4s;
+    }
+
+    .info-card:hover .info-icon {
+      transform: rotateY(360deg);
+      border-color: #00ffff;
+      box-shadow: 0 0 30px rgba(0, 255, 255, 0.5);
+    }
+
+    .info-card h3 {
+      font-size: 1.8rem;
+      margin-bottom: 15px;
+      background: linear-gradient(135deg, #00ffff, #ff00ff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .info-card p {
+      color: #b0d0ff;
+      line-height: 1.8;
+      font-size: 1.1rem;
+    }
+
+    /* ========== CONTACT FORM SECTION ========== */
+    .contact-form-section {
+      padding: 60px 5%;
+      background: linear-gradient(135deg, rgba(20, 30, 50, 0.7), rgba(30, 20, 50, 0.7));
+      backdrop-filter: blur(4px);
+      border-top: 1px solid rgba(0, 255, 255, 0.2);
+      border-bottom: 1px solid rgba(255, 0, 255, 0.2);
+    }
+
+    .form-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 50px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .form-content {
+      flex: 1 1 500px;
+    }
+
+    .form-content h2 {
+      font-size: clamp(2rem, 4vw, 2.8rem);
+      margin-bottom: 20px;
+      background: linear-gradient(135deg, #00ffff, #ff00ff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .form-content p {
+      color: #b0d0ff;
+      line-height: 1.8;
+      margin-bottom: 30px;
+      font-size: 1.1rem;
+    }
+
+    .contact-form {
+      background: rgba(10, 20, 30, 0.5);
+      backdrop-filter: blur(8px);
+      border-radius: 30px;
+      padding: 40px;
+      border: 1px solid rgba(0, 255, 255, 0.2);
+    }
+
+    .form-row {
+      display: flex;
+      gap: 20px;
+      margin-bottom: 20px;
+    }
+
+    .form-group {
+      flex: 1;
+      margin-bottom: 20px;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 8px;
+      color: #b0d0ff;
+      font-size: 0.95rem;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 15px 20px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 2px solid rgba(0, 255, 255, 0.2);
+      border-radius: 30px;
+      color: white;
+      font-size: 1rem;
+      transition: 0.3s;
+      outline: none;
+    }
+
+    .form-group textarea {
+      min-height: 150px;
+      resize: vertical;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: #00ffff;
+      box-shadow: 0 0 30px rgba(0, 255, 255, 0.3);
+      background: rgba(0, 255, 255, 0.05);
+    }
+
+    .form-group input::placeholder,
+    .form-group textarea::placeholder {
+      color: rgba(255, 255, 255, 0.3);
+    }
+
+    .form-group select {
+      cursor: pointer;
+      appearance: none;
+      background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300ffff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+      background-repeat: no-repeat;
+      background-position: right 20px center;
+      background-size: 20px;
+    }
+
+    .form-group select option {
+      background: #0a1a2a;
+      color: white;
+    }
+
+    .checkbox-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 20px 0;
+    }
+
+    .checkbox-group input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      accent-color: #00ffff;
+    }
+
+    .checkbox-group label {
+      color: #b0d0ff;
+      font-size: 0.95rem;
+    }
+
+    .checkbox-group a {
+      color: #00ffff;
+      text-decoration: none;
+    }
+
+    .checkbox-group a:hover {
+      text-decoration: underline;
+    }
+
+    .submit-btn {
+      width: 100%;
+      padding: 18px;
+      border: none;
+      background: linear-gradient(135deg, #00ffff, #ff00ff);
+      color: #0a0f1a;
+      font-weight: 700;
+      font-size: 1.1rem;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: 0.3s;
+      position: relative;
+      overflow: hidden;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+    }
+
+    .submit-btn::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+      transition: 0.5s;
+    }
+
+    .submit-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 15px 40px rgba(0, 255, 255, 0.4);
+    }
+
+    .submit-btn:hover::before {
+      left: 100%;
+    }
+
+    .form-image {
+      flex: 1 1 400px;
+      position: relative;
+      border-radius: 30px;
+      overflow: hidden;
+      border: 2px solid rgba(0, 255, 255, 0.3);
+      height: 600px;
+    }
+
+    .form-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: 0.6s;
+    }
+
+    .form-image:hover img {
+      transform: scale(1.1);
+    }
+
+    .form-image::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, rgba(0, 255, 255, 0.2), rgba(255, 0, 255, 0.2));
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .image-overlay {
+      position: absolute;
+      bottom: 30px;
+      left: 30px;
+      right: 30px;
+      background: rgba(10, 20, 30, 0.8);
+      backdrop-filter: blur(10px);
+      padding: 25px;
+      border-radius: 20px;
+      border: 1px solid rgba(0, 255, 255, 0.3);
+      z-index: 2;
+    }
+
+    .image-overlay h3 {
+      font-size: 1.5rem;
+      margin-bottom: 10px;
+      color: #00ffff;
+    }
+
+    .image-overlay p {
+      color: #b0d0ff;
+      line-height: 1.6;
+    }
+
+    /* ========== MAP SECTION ========== */
+    .map-section {
+      padding: 60px 5%;
+      background: rgba(15, 25, 40, 0.6);
+      backdrop-filter: blur(4px);
+    }
+
+    .map-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      border-radius: 30px;
+      overflow: hidden;
+      border: 2px solid rgba(0, 255, 255, 0.3);
+      height: 450px;
+    }
+
+    .map-container iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+
+    /* ========== FAQ SECTION ========== */
+    .faq-section {
+      padding: 60px 5%;
+      background: linear-gradient(135deg, rgba(30, 20, 40, 0.7), rgba(20, 30, 50, 0.7));
+      backdrop-filter: blur(4px);
+      border-top: 1px solid rgba(255, 0, 255, 0.2);
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: clamp(2rem, 5vw, 3rem);
+      margin-bottom: 50px;
+      color: white;
+    }
+
+    .section-title span {
+      background: linear-gradient(135deg, #00ffff, #ff00ff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .faq-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+      gap: 30px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .faq-item {
+      background: rgba(20, 30, 45, 0.6);
+      backdrop-filter: blur(8px);
+      border-radius: 20px;
+      padding: 30px;
+      border: 1px solid rgba(0, 255, 255, 0.2);
+      transition: 0.3s;
+    }
+
+    .faq-item:hover {
+      border-color: #00ffff;
+      transform: translateY(-5px);
+      box-shadow: 0 20px 40px rgba(0, 255, 255, 0.1);
+    }
+
+    .faq-item h3 {
+      font-size: 1.3rem;
+      margin-bottom: 15px;
+      color: #00ffff;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .faq-item h3 i {
+      font-size: 1.5rem;
+    }
+
+    .faq-item p {
+      color: #b0d0ff;
+      line-height: 1.7;
+    }
+
+    /* ========== NEWSLETTER SECTION ========== */
+    .newsletter-section {
+      padding: 60px 5%;
+      background: rgba(10, 20, 30, 0.8);
+      backdrop-filter: blur(4px);
+      border-top: 1px solid rgba(0, 255, 255, 0.2);
+    }
+
+    .newsletter-container {
+      max-width: 800px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .newsletter-container h2 {
+      font-size: clamp(2rem, 4vw, 2.5rem);
+      margin-bottom: 20px;
+      background: linear-gradient(135deg, #00ffff, #ff00ff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .newsletter-container p {
+      color: #b0d0ff;
+      line-height: 1.8;
+      margin-bottom: 30px;
+    }
+
+    .newsletter-form {
+      display: flex;
+      gap: 15px;
+      max-width: 500px;
+      margin: 0 auto;
+    }
+
+    .newsletter-form input {
+      flex: 1;
+      padding: 15px 20px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 2px solid rgba(0, 255, 255, 0.2);
+      border-radius: 50px;
+      color: white;
+      font-size: 1rem;
+      outline: none;
+    }
+
+    .newsletter-form input:focus {
+      border-color: #00ffff;
+      box-shadow: 0 0 30px rgba(0, 255, 255, 0.3);
+    }
+
+    .newsletter-form button {
+      padding: 15px 30px;
+      border: none;
+      background: linear-gradient(135deg, #00ffff, #ff00ff);
+      color: #0a0f1a;
+      font-weight: 700;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: 0.3s;
+      white-space: nowrap;
+    }
+
+    .newsletter-form button:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 30px rgba(0, 255, 255, 0.4);
+    }
+
+    /* ========== FOOTER ========== */
+    footer {
+      background: #0a1420;
+      padding: 60px 5% 30px;
+      border-top: 3px solid rgba(0, 255, 255, 0.3);
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 40px;
+      max-width: 1400px;
+      margin: 0 auto 40px;
+    }
+
+    .footer-col {
+      width: 100%;
+    }
+
+    .footer-col h4 {
+      font-size: 1.3rem;
+      margin-bottom: 25px;
+      color: #00ffff;
+      letter-spacing: 1px;
+      text-align: left;
+    }
+
+    .footer-col ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .footer-col ul li {
+      margin-bottom: 12px;
+      text-align: left;
+    }
+
+    .footer-col ul li a {
+      color: #b0d0ff;
+      text-decoration: none;
+      transition: 0.3s;
+      font-size: 0.95rem;
+      display: inline-block;
+    }
+
+    .footer-col ul li a:hover {
+      color: #00ffff;
+      padding-left: 5px;
+    }
+
+    .footer-col p {
+      color: #b0d0ff;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-align: left;
+    }
+
+    .footer-col i {
+      color: #00ffff;
+      width: 20px;
+      text-align: center;
+    }
+
+    .social-icons {
+      display: flex;
+      gap: 15px;
+      margin-top: 20px;
+      justify-content: flex-start;
+    }
+
+    .social-icons a {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      background: rgba(0, 255, 255, 0.1);
+      border-radius: 50%;
+      color: #00ffff;
+      transition: 0.3s;
+      text-decoration: none;
+    }
+
+    .social-icons a i {
+      width: auto;
+      margin: 0;
+    }
+
+    .social-icons a:hover {
+      background: #00ffff;
+      color: #0a1420;
+      transform: translateY(-3px);
+    }
+
+    .footer-bottom {
+      text-align: center;
+      padding-top: 30px;
+      border-top: 1px solid rgba(0, 255, 255, 0.1);
+      color: #b0d0ff;
+    }
+
+    .footer-bottom i {
+      margin: 0 5px;
+    }
+
+    /* ========== RESPONSIVE MEDIA QUERIES ========== */
+    @media screen and (max-width: 992px) {
+      nav ul {
+        gap: 18px;
+      }
+      
+      .signup-btn {
+        padding: 8px 20px !important;
+        font-size: 0.85rem !important;
+      }
+
+      .footer-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 30px;
+      }
+      
+      .form-row {
+        flex-direction: column;
+        gap: 0;
+      }
+
+      .newsletter-form {
+        flex-direction: column;
+      }
+    }
+
+    @media screen and (max-width: 768px) {
+      .menu-btn {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      nav ul {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        flex-direction: column;
+        background: rgba(10, 25, 40, 0.98);
+        backdrop-filter: blur(15px);
+        width: 280px;
+        height: 100vh;
+        padding: 0;
+        transition: right 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        gap: 5px;
+        border-left: 2px solid #00ffff;
+        z-index: 1000;
+        margin: 0;
+        overflow-y: auto;
+        box-shadow: -10px 0 30px rgba(0, 0, 0, 0.5);
+        align-items: stretch;
+      }
+
+      nav ul.active {
+        right: 0;
+      }
+
+      .mobile-menu-header {
+        display: flex;
+      }
+
+      nav ul li {
+        width: 100%;
+        opacity: 1;
+        transform: none;
+        margin: 0;
+        padding: 0 20px;
+      }
+
+      nav ul li a {
+        font-size: 1rem;
+        display: block;
+        padding: 14px 0;
+        border-bottom: 1px solid rgba(0, 255, 255, 0.1);
+        width: 100%;
+      }
+
+      nav ul li a::after {
+        display: none;
+      }
+
+      nav ul li a:hover {
+        background: rgba(0, 255, 255, 0.1);
+        color: #00ffff;
+        padding-left: 10px;
+      }
+
+      .signup-li {
+        margin: 10px 20px !important;
+        padding: 0 !important;
+      }
+
+      .signup-btn {
+        margin: 0 !important;
+        display: flex !important;
+        justify-content: center;
+        align-items: center;
+        width: 100%;
+        padding: 12px 20px !important;
+        font-size: 0.95rem !important;
+      }
+
+      /* Mobile dropdown */
+      .home-dropdown {
+        position: static;
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .dropdown-toggle {
+        display: flex !important;
+        justify-content: space-between;
+        align-items: center;
+        width: 100%;
+        padding-right: 0 !important;
+      }
+
+      .dropdown-toggle i {
+        transition: transform 0.3s;
+      }
+
+      .home-dropdown.active .dropdown-toggle i {
+        transform: rotate(180deg);
+      }
+
+      .dropdown-menu {
+        position: static;
+        background: rgba(0, 0, 0, 0.3);
+        border: none;
+        border-radius: 0;
+        padding: 0;
+        opacity: 1;
+        visibility: visible;
+        transform: none;
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.3s ease-out;
+        box-shadow: none;
+        width: 100%;
+        margin-top: 0;
+      }
+
+      .home-dropdown.active .dropdown-menu {
+        max-height: 200px;
+      }
+
+      .dropdown-menu a {
+        padding: 12px 20px 12px 30px;
+        border-bottom: 1px solid rgba(0, 255, 255, 0.1);
+        font-size: 0.9rem;
+      }
+
+      .dropdown-menu a:hover {
+        background: rgba(0, 255, 255, 0.15);
+        padding-left: 35px;
+      }
+
+      .form-container {
+        flex-direction: column;
+      }
+
+      .form-image {
+        height: 400px;
+      }
+
+      .image-overlay {
+        left: 20px;
+        right: 20px;
+      }
+
+      .faq-grid {
+        grid-template-columns: 1fr;
+      }
+
+      /* Footer mobile alignment */
+      .footer-col h4 {
+        text-align: left;
+      }
+
+      .footer-col p {
+        justify-content: flex-start;
+      }
+
+      .footer-col ul li {
+        text-align: left;
+      }
+
+      .social-icons {
+        justify-content: flex-start;
+      }
+    }
+
+    @media screen and (max-width: 580px) {
+      header {
+        padding: 10px 4%;
+      }
+
+      .logo a {
+        font-size: 1.2rem;
+      }
+
+      .logo a::before {
+        font-size: 1.1rem;
+      }
+
+      .menu-btn {
+        font-size: 24px;
+      }
+
+      nav ul {
+        width: 260px;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+
+      .footer-col h4 {
+        text-align: left;
+        font-size: 1.2rem;
+      }
+
+      .footer-col p {
+        text-align: left;
+        justify-content: flex-start;
+      }
+
+      .footer-col ul li {
+        text-align: left;
+      }
+
+      .social-icons {
+        justify-content: flex-start;
+      }
+
+      .info-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .contact-form {
+        padding: 30px 20px;
+      }
+
+      .checkbox-group {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+      }
+
+      .map-container {
+        height: 300px;
+      }
+
+      .image-overlay {
+        padding: 15px;
+      }
+    }
+
+    @media screen and (max-width: 380px) {
+      .logo a {
+        font-size: 1.1rem;
+      }
+
+      .logo a::before {
+        font-size: 1rem;
+      }
+
+      nav ul {
+        width: 240px;
+      }
+
+      .page-header h1 {
+        font-size: 2rem;
+      }
+
+      .form-image {
+        height: 350px;
+      }
+
+      .newsletter-form button {
+        width: 100%;
+      }
+    }
+
+    /* Touch device optimizations */
+    @media (hover: none) and (pointer: coarse) {
+      .info-card:hover,
+      .faq-item:hover,
+      .submit-btn:hover,
+      .signup-btn:hover {
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<!-- EV ANIME BACKGROUND -->
+<div class="anime-bg">
+  <div class="grid"></div>
+  <div class="particles">
+    <span></span><span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span><span></span>
+  </div>
+  <div class="arcs">
+    <svg viewBox="0 0 1000 600" preserveAspectRatio="none">
+      <path d="M0,300 Q250,100 500,300 T1000,300" stroke="#00ffff" stroke-width="2" fill="none" stroke-dasharray="15 15" opacity="0.15"/>
+      <path d="M0,400 Q300,600 600,400 T1200,400" stroke="#ff00ff" stroke-width="2" fill="none" stroke-dasharray="20 20" opacity="0.15"/>
+      <path d="M-200,200 Q150,50 500,200 T1200,200" stroke="#ffff00" stroke-width="2" fill="none" stroke-dasharray="10 10" opacity="0.15"/>
+      <path d="M200,0 Q400,200 600,0 T1000,0" stroke="#ff3366" stroke-width="2" fill="none" stroke-dasharray="12 12" opacity="0.15"/>
+      <path d="M100,500 Q300,300 500,500 T900,500" stroke="#00ff99" stroke-width="2" fill="none" stroke-dasharray="18 18" opacity="0.15"/>
+    </svg>
+  </div>
+  <div class="orbs">
+    <div></div>
+    <div></div>
+    <div></div>
+    <div></div>
+    <div></div>
+    <div></div>
+    <div></div>
+    <div></div>
+  </div>
+</div>
+
+<!-- HEADER with perfect alignment -->
+<header>
+  <div class="logo"><a href="index.html">Stackly EV</a></div>
+  <nav>
+    <ul id="menu">
+      <!-- Mobile menu header with close button -->
+      <div class="mobile-menu-header">
+        <span class="mobile-menu-title">Menu</span>
+        <button class="close-menu-btn" onclick="toggleMenu()">✕</button>
+      </div>
+      
+      <li class="home-dropdown" style="--i:1">
+        <a href="index.html" class="dropdown-toggle">Home <i class="fas fa-chevron-down"></i></a>
+        <div class="dropdown-menu">
+          <a href="index.html">Home 1</a>
+          <a href="home2.html">Home 2</a>
+        </div>
+      </li>
+      <li style="--i:2"><a href="models.html">Models</a></li>
+      <li style="--i:3"><a href="technology.html">Technology</a></li>
+      <li style="--i:4"><a href="about.html">About</a></li>
+      <li style="--i:5"><a href="contact.html" class="active">Contact</a></li>
+      <li style="--i:6"><a href="Dashboard.html">Dashboard</a></li>
+      <li style="--i:7" class="signup-li"><a href="sign up.html" class="signup-btn">Sign Up <i class="fas fa-bolt"></i></a></li>
+    </ul>
+    <div class="menu-btn" onclick="toggleMenu()">☰</div>
+  </nav>
+</header>
+
+<!-- Menu Overlay -->
+<div class="menu-overlay" onclick="toggleMenu()"></div>
+
+<!-- PAGE HEADER -->
+<section class="page-header">
+  <h1 data-aos="fade-down">CONTACT US</h1>
+  <p data-aos="fade-up" data-aos-delay="100">Get in touch with our team. We're here to answer all your questions about electric mobility.</p>
+</section>
+
+<!-- CONTACT INFO SECTION -->
+<section class="contact-info-section">
+  <div class="info-grid">
+    <div class="info-card" data-aos="fade-up" data-aos-delay="100">
+      <div class="info-icon">
+        <i class="fas fa-map-marker-alt"></i>
+      </div>
+      <h3>Visit Us</h3>
+      <p>Stackly EV Headquarters<br>No. 42, EV Tech Park<br>Salem - 636001<br>Tamil Nadu, India</p>
+    </div>
+
+    <div class="info-card" data-aos="fade-up" data-aos-delay="200">
+      <div class="info-icon">
+        <i class="fas fa-phone-alt"></i>
+      </div>
+      <h3>Call Us</h3>
+      <p>Sales: +91 80565 *****<br>Support: +91 80565 *****<br>Service: +91 80565 *****<br>Mon-Sat: 9AM - 8PM</p>
+    </div>
+
+    <div class="info-card" data-aos="fade-up" data-aos-delay="300">
+      <div class="info-icon">
+        <i class="fas fa-envelope"></i>
+      </div>
+      <h3>Email Us</h3>
+      <p>General: hello@stackly.io<br>Sales: sales@stackly.io<br>Support: support@stackly.io<br>Careers: careers@stackly.io</p>
+    </div>
+
+    <div class="info-card" data-aos="fade-up" data-aos-delay="400">
+      <div class="info-icon">
+        <i class="fas fa-clock"></i>
+      </div>
+      <h3>Working Hours</h3>
+      <p>Monday - Friday: 9AM - 8PM<br>Saturday: 10AM - 6PM<br>Sunday: 10AM - 2PM<br>24/7 Online Support</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT FORM SECTION -->
+<section class="contact-form-section">
+  <div class="form-container">
+    <div class="form-content" data-aos="fade-right">
+      <h2>Send Us a Message</h2>
+      <p>Have questions about our electric vehicles? Want to schedule a test drive? Our team is ready to assist you.</p>
+      
+      <form class="contact-form" action="404.html" method="GET" onsubmit="return validateForm()">
+        <div class="form-row">
+          <div class="form-group">
+            <label>First Name *</label>
+            <input type="text" name="firstname" placeholder="John" required>
+          </div>
+          <div class="form-group">
+            <label>Last Name *</label>
+            <input type="text" name="lastname" placeholder="Doe" required>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Email Address *</label>
+            <input type="email" name="email" placeholder="john@example.com" required>
+          </div>
+          <div class="form-group">
+            <label>Phone Number</label>
+            <input type="tel" name="phone" placeholder="+91 80565 12345">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Subject *</label>
+          <select name="subject" required>
+            <option value="" disabled selected>Select a subject</option>
+            <option value="sales">Sales Inquiry</option>
+            <option value="support">Technical Support</option>
+            <option value="test-drive">Schedule Test Drive</option>
+            <option value="service">Service Booking</option>
+            <option value="charging">Charging Questions</option>
+            <option value="partnership">Partnership Opportunities</option>
+            <option value="other">Other</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Your Message *</label>
+          <textarea name="message" placeholder="Tell us how we can help you..." required></textarea>
+        </div>
+
+        <div class="checkbox-group">
+          <input type="checkbox" name="updates" id="updates" checked>
+          <label for="updates">I'd like to receive updates about new models, offers, and EV news</label>
+        </div>
+
+        <div class="checkbox-group">
+          <input type="checkbox" name="privacy" id="privacy" required>
+          <label for="privacy">I agree to the <a href="404.html">Privacy Policy</a> and consent to having my data processed *</label>
+        </div>
+
+        <button type="submit" class="submit-btn">
+          <i class="fas fa-paper-plane"></i> Send Message
+        </button>
+      </form>
+    </div>
+
+    <div class="form-image" data-aos="fade-left">
+      <img src="EV CHARGE.webp" alt="EV Customer Support">
+      <div class="image-overlay">
+        <h3><i class="fas fa-headset"></i> 24/7 Support</h3>
+        <p>Our customer support team is available around the clock to assist you with any questions about your electric vehicle journey.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MAP SECTION -->
+<section class="map-section">
+  <div class="map-container" data-aos="zoom-in">
+    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3916.363377566725!2d78.15864731480085!3d11.664257191775!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3babf1f1f1f1f1f1%3A0x123456789abcdef!2sSalem%2C%20Tamil%20Nadu!5e0!3m2!1sen!2sin!4v1620000000000!5m2!1sen!2sin" allowfullscreen loading="lazy"></iframe>
+  </div>
+</section>
+
+<!-- FAQ SECTION -->
+<section class="faq-section">
+  <h2 class="section-title" data-aos="fade-up">Frequently Asked <span>Questions</span></h2>
+  
+  <div class="faq-grid">
+    <div class="faq-item" data-aos="fade-up" data-aos-delay="100">
+      <h3><i class="fas fa-bolt"></i> How long does charging take?</h3>
+      <p>With our 350kW ultra-fast charging, you can charge from 10% to 80% in just 15-20 minutes. Home charging with a 22kW wallbox takes 4-6 hours for a full charge.</p>
+    </div>
+
+    <div class="faq-item" data-aos="fade-up" data-aos-delay="150">
+      <h3><i class="fas fa-car"></i> Can I schedule a test drive?</h3>
+      <p>Absolutely! Fill out our contact form or call us directly to schedule a test drive at your convenience. We offer both virtual and in-person test drives.</p>
+    </div>
+
+    <div class="faq-item" data-aos="fade-up" data-aos-delay="200">
+      <h3><i class="fas fa-battery-full"></i> What is the battery warranty?</h3>
+      <p>All Stackly EV models come with an 8-year or 160,000 km battery warranty, whichever comes first, guaranteeing at least 70% battery capacity retention.</p>
+    </div>
+
+    <div class="faq-item" data-aos="fade-up" data-aos-delay="250">
+      <h3><i class="fas fa-tools"></i> Do you have service centers?</h3>
+      <p>Yes, we have authorized service centers in major cities across India. Our mobile service vans can also come to your location for routine maintenance.</p>
+    </div>
+
+    <div class="faq-item" data-aos="fade-up" data-aos-delay="300">
+      <h3><i class="fas fa-charging-station"></i> How do I find charging stations?</h3>
+      <p>Our mobile app shows all charging stations compatible with Stackly EVs, including real-time availability, pricing, and charging speed information.</p>
+    </div>
+
+    <div class="faq-item" data-aos="fade-up" data-aos-delay="350">
+      <h3><i class="fas fa-home"></i> Do you offer home charging installation?</h3>
+      <p>Yes, we partner with certified electricians to install home charging stations. Our team can assess your home and provide a customized installation quote.</p>
+    </div>
+  </div>
+</section>
+
+<!-- NEWSLETTER SECTION -->
+<section class="newsletter-section">
+  <div class="newsletter-container" data-aos="fade-up">
+    <h2>Stay <span>Charged</span> with Updates</h2>
+    <p>Subscribe to our newsletter for the latest EV news, new model announcements, exclusive offers, and charging tips.</p>
+    
+    <form class="newsletter-form" action="404.html" method="GET" onsubmit="return validateNewsletter()">
+      <input type="email" name="newsletter_email" placeholder="Enter your email address" required>
+      <button type="submit"><i class="fas fa-bolt"></i> Subscribe</button>
+    </form>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-col">
+      <h4>Stackly EV</h4>
+      <p><i class="fas fa-map-marker-alt"></i> Salem, Tamil Nadu</p>
+      <p><i class="fas fa-phone-alt"></i> +91 80565 *****</p>
+      <p><i class="fas fa-envelope"></i> hello@stackly.io</p>
+      <div class="social-icons">
+        <a href="404.html" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+        <a href="404.html" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+        <a href="404.html" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+        <a href="404.html" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+        <a href="404.html" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="models.html">Models</a></li>
+        <li><a href="technology.html">Technology</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Support</h4>
+      <ul>
+        <li><a href="404.html">FAQ</a></li>
+        <li><a href="404.html">Service Centers</a></li>
+        <li><a href="404.html">Charging Network</a></li>
+        <li><a href="404.html">Software Updates</a></li>
+        <li><a href="404.html">User Manuals</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Legal</h4>
+      <ul>
+        <li><a href="404.html">Privacy Policy</a></li>
+        <li><a href="404.html">Terms of Service</a></li>
+        <li><a href="404.html">Cookie Policy</a></li>
+        <li><a href="404.html">Careers</a></li>
+        <li><a href="404.html">Press Kit</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <i class="fas fa-bolt"></i> 2025 Stackly EV · All rights reserved · Made with <i class="fas fa-heart" style="color: #ff6b6b;"></i> in Salem · <i class="fas fa-leaf"></i> zero‑emission
+  </div>
+</footer>
+
+<!-- Scripts -->
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+  // Initialize AOS
+  AOS.init({
+    duration: 800,
+    once: true,
+    offset: 100
+  });
+
+  // Contact Form validation function
+  function validateForm() {
+    // Get form inputs
+    const firstName = document.querySelector('input[name="firstname"]');
+    const lastName = document.querySelector('input[name="lastname"]');
+    const email = document.querySelector('input[name="email"]');
+    const subject = document.querySelector('select[name="subject"]');
+    const message = document.querySelector('textarea[name="message"]');
+    const privacy = document.querySelector('input[name="privacy"]');
+
+    // Basic validation
+    if (!firstName.value.trim()) {
+      alert('Please enter your first name');
+      firstName.focus();
+      return false;
+    }
+
+    if (!lastName.value.trim()) {
+      alert('Please enter your last name');
+      lastName.focus();
+      return false;
+    }
+
+    if (!email.value.trim()) {
+      alert('Please enter your email address');
+      email.focus();
+      return false;
+    }
+
+    // Email format validation
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailPattern.test(email.value)) {
+      alert('Please enter a valid email address');
+      email.focus();
+      return false;
+    }
+
+    if (!subject.value) {
+      alert('Please select a subject');
+      subject.focus();
+      return false;
+    }
+
+    if (!message.value.trim()) {
+      alert('Please enter your message');
+      message.focus();
+      return false;
+    }
+
+    if (!privacy.checked) {
+      alert('Please agree to the Privacy Policy');
+      privacy.focus();
+      return false;
+    }
+
+    // Show success message
+    alert('Thank you for contacting us! Your message has been sent successfully. We will redirect you to the confirmation page.');
+    
+    // Allow form to submit to 404.html
+    return true;
+  }
+
+  // Newsletter validation function
+  function validateNewsletter() {
+    const email = document.querySelector('input[name="newsletter_email"]');
+    
+    if (!email.value.trim()) {
+      alert('Please enter your email address');
+      email.focus();
+      return false;
+    }
+    
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailPattern.test(email.value)) {
+      alert('Please enter a valid email address');
+      email.focus();
+      return false;
+    }
+    
+    alert('Thank you for subscribing to our newsletter! We will redirect you to the confirmation page.');
+    return true;
+  }
+
+  // Mobile menu toggle
+  function toggleMenu() {
+    const menu = document.getElementById('menu');
+    const overlay = document.querySelector('.menu-overlay');
+    
+    menu.classList.toggle('active');
+    
+    if (menu.classList.contains('active')) {
+      document.body.style.overflow = 'hidden';
+      overlay.classList.add('active');
+    } else {
+      document.body.style.overflow = 'auto';
+      overlay.classList.remove('active');
+    }
+  }
+
+  // Close menu when clicking on a link (except dropdown toggle)
+  document.querySelectorAll('#menu a').forEach(link => {
+    link.addEventListener('click', (e) => {
+      if (window.innerWidth <= 768) {
+        // Don't close if it's the dropdown toggle
+        if (link.classList.contains('dropdown-toggle')) {
+          e.preventDefault();
+          const homeDropdown = document.querySelector('.home-dropdown');
+          homeDropdown.classList.toggle('active');
+          return;
+        }
+        
+        // Don't close if it's a dropdown menu link (let it navigate)
+        if (link.closest('.dropdown-menu')) {
+          return;
+        }
+        
+        const menu = document.getElementById('menu');
+        const overlay = document.querySelector('.menu-overlay');
+        menu.classList.remove('active');
+        overlay.classList.remove('active');
+        document.body.style.overflow = 'auto';
+      }
+    });
+  });
+
+  // Close menu when clicking outside
+  document.addEventListener('click', (e) => {
+    const menu = document.getElementById('menu');
+    const menuBtn = document.querySelector('.menu-btn');
+    const overlay = document.querySelector('.menu-overlay');
+    
+    if (window.innerWidth <= 768) {
+      if (!menu.contains(e.target) && !menuBtn.contains(e.target) && menu.classList.contains('active')) {
+        menu.classList.remove('active');
+        overlay.classList.remove('active');
+        document.body.style.overflow = 'auto';
+      }
+    }
+  });
+
+  // Handle window resize
+  window.addEventListener('resize', () => {
+    const menu = document.getElementById('menu');
+    const overlay = document.querySelector('.menu-overlay');
+    
+    if (window.innerWidth > 768) {
+      menu.classList.remove('active');
+      overlay.classList.remove('active');
+      document.body.style.overflow = 'auto';
+    }
+  });
+
+  // Phone number formatting (optional)
+  document.querySelector('input[name="phone"]')?.addEventListener('input', function(e) {
+    let x = e.target.value.replace(/\D/g, '').match(/(\d{0,3})(\d{0,3})(\d{0,4})/);
+    e.target.value = !x[2] ? x[1] : '(' + x[1] + ') ' + x[2] + (x[3] ? '-' + x[3] : '');
+  });
+</script>
+</body>
+</html>

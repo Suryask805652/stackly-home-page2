@@ -1,0 +1,1332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+  <title>Stackly EV | Page Not Found</title>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+      width: 100%;
+      height: 100%;
+    }
+
+    body {
+      background: #0b1a1f;
+      color: white;
+      overflow-x: hidden;
+      width: 100%;
+      height: 100%;
+      position: relative;
+    }
+
+    /* ========== ENHANCED EV ANIME BACKGROUND ========== */
+    .anime-bg {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -2;
+      background: #0a1419;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    /* Electric grid lines */
+    .anime-bg::before {
+      content: "";
+      position: absolute;
+      width: 200%;
+      height: 200%;
+      background: 
+        repeating-linear-gradient(90deg, transparent, transparent 30px, #00ffae0a 30px, #00ffae15 32px, transparent 35px),
+        repeating-linear-gradient(0deg, transparent, transparent 30px, #00ffae0a 30px, #00ffae15 32px, transparent 35px);
+      transform: rotate(45deg);
+      animation: gridMove 20s linear infinite;
+      pointer-events: none;
+    }
+
+    /* Lightning bolts */
+    .anime-bg .lightning {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      background: 
+        radial-gradient(circle at 20% 30%, #00ffff20 0%, transparent 20%),
+        radial-gradient(circle at 80% 70%, #ff00ff20 0%, transparent 20%),
+        radial-gradient(circle at 30% 80%, #ffff0020 0%, transparent 25%),
+        radial-gradient(circle at 70% 20%, #00ffae20 0%, transparent 25%);
+      animation: lightningPulse 3s ease-in-out infinite;
+    }
+
+    /* Energy particles */
+    .anime-bg .particles {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+    }
+
+    .anime-bg .particles span {
+      position: absolute;
+      width: 4px;
+      height: 4px;
+      background: #00ffae;
+      border-radius: 50%;
+      box-shadow: 0 0 20px #00ffae, 0 0 40px #00aaff;
+      animation: floatParticle 8s linear infinite;
+      opacity: 0.6;
+    }
+
+    /* Electric arcs */
+    .anime-bg .arcs {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+    }
+
+    .anime-bg .arcs svg {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      opacity: 0.2;
+      animation: arcFlash 5s ease-in-out infinite;
+    }
+
+    /* Floating energy orbs */
+    .anime-bg .orbs {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+    }
+
+    .anime-bg .orbs div {
+      position: absolute;
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #00ffae30 0%, transparent 70%);
+      filter: blur(30px);
+      animation: orbFloat 15s ease-in-out infinite;
+    }
+
+    .orbs div:nth-child(1) { top: 10%; left: 10%; animation-delay: 0s; }
+    .orbs div:nth-child(2) { top: 60%; right: 15%; animation-delay: -5s; }
+    .orbs div:nth-child(3) { bottom: 20%; left: 20%; animation-delay: -10s; }
+    .orbs div:nth-child(4) { top: 30%; right: 30%; animation-delay: -7s; }
+
+    @keyframes gridMove {
+      0% { transform: rotate(45deg) translate(0, 0); }
+      100% { transform: rotate(45deg) translate(-30px, -30px); }
+    }
+
+    @keyframes lightningPulse {
+      0%, 100% { opacity: 0.3; }
+      50% { opacity: 0.8; }
+    }
+
+    @keyframes floatParticle {
+      0% {
+        transform: translateY(100vh) translateX(-20px) scale(1);
+        opacity: 0;
+      }
+      10% { opacity: 0.8; }
+      90% { opacity: 0.8; }
+      100% {
+        transform: translateY(-20vh) translateX(20px) scale(0.5);
+        opacity: 0;
+      }
+    }
+
+    @keyframes arcFlash {
+      0%, 100% { opacity: 0.1; transform: scale(1); }
+      50% { opacity: 0.3; transform: scale(1.02); }
+    }
+
+    @keyframes orbFloat {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      33% { transform: translate(30px, -30px) scale(1.2); }
+      66% { transform: translate(-20px, 20px) scale(0.9); }
+    }
+
+    /* Particle positions */
+    .particles span:nth-child(1) { left: 10%; animation-duration: 7s; }
+    .particles span:nth-child(2) { left: 30%; animation-duration: 9s; }
+    .particles span:nth-child(3) { left: 50%; animation-duration: 11s; }
+    .particles span:nth-child(4) { left: 70%; animation-duration: 8s; }
+    .particles span:nth-child(5) { left: 90%; animation-duration: 10s; }
+    .particles span:nth-child(6) { left: 20%; animation-duration: 12s; }
+    .particles span:nth-child(7) { left: 40%; animation-duration: 7.5s; }
+    .particles span:nth-child(8) { left: 60%; animation-duration: 9.5s; }
+    .particles span:nth-child(9) { left: 80%; animation-duration: 8.5s; }
+    .particles span:nth-child(10) { left: 15%; animation-duration: 10.5s; }
+    .particles span:nth-child(11) { left: 35%; animation-duration: 11.5s; }
+    .particles span:nth-child(12) { left: 55%; animation-duration: 7.2s; }
+    .particles span:nth-child(13) { left: 75%; animation-duration: 9.2s; }
+    .particles span:nth-child(14) { left: 95%; animation-duration: 10.2s; }
+    .particles span:nth-child(15) { left: 25%; animation-duration: 8.2s; }
+
+    /* ========== NAVBAR with DROPDOWN ========== */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 5%;
+      position: fixed;
+      width: 100%;
+      background: rgba(5, 20, 25, 0.95);
+      backdrop-filter: blur(12px);
+      z-index: 1000;
+      border-bottom: 1px solid #00ffae33;
+      top: 0;
+      left: 0;
+      right: 0;
+    }
+
+    .logo a {
+      font-size: clamp(20px, 5vw, 28px);
+      font-weight: 700;
+      color: #00ffae;
+      text-decoration: none;
+      animation: flow 4s infinite alternate;
+      letter-spacing: 1px;
+      text-shadow: 0 0 8px #00ffaecc;
+      white-space: nowrap;
+    }
+
+    @keyframes flow {
+      0% { letter-spacing: 1px; text-shadow: 0 0 5px #00ffae; }
+      100% { letter-spacing: 4px; text-shadow: 0 0 18px #aaffdd; }
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: clamp(15px, 3vw, 32px);
+      margin: 0;
+      padding: 0;
+      align-items: center;
+    }
+
+    nav ul li {
+      position: relative;
+    }
+
+    nav ul li a {
+      text-decoration: none;
+      color: white;
+      font-weight: 500;
+      transition: 0.3s;
+      position: relative;
+      font-size: clamp(14px, 2vw, 16px);
+      white-space: nowrap;
+    }
+
+    nav ul li a::after {
+      content: '';
+      position: absolute;
+      width: 0%;
+      height: 2px;
+      bottom: -6px;
+      left: 0;
+      background-color: #00ffae;
+      transition: 0.3s;
+      box-shadow: 0 0 8px #00ffae;
+    }
+
+    nav ul li a:hover {
+      color: #00ffae;
+    }
+
+    nav ul li a:hover::after {
+      width: 100%;
+    }
+
+    /* Sign Up Button Styles */
+    .signup-btn {
+      background: linear-gradient(135deg, #00ffae, #00aaff);
+      color: #0a1a1f !important;
+      padding: 8px 20px !important;
+      border-radius: 50px;
+      font-weight: 600 !important;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      font-size: 0.9rem !important;
+      box-shadow: 0 5px 15px #00ffae99;
+      transition: all 0.3s ease !important;
+      position: relative;
+      overflow: hidden;
+      border: 2px solid transparent;
+    }
+
+    .signup-btn::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+      transition: 0.5s;
+    }
+
+    .signup-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 25px #00c8ff;
+      border-color: white;
+    }
+
+    .signup-btn:hover::before {
+      left: 100%;
+    }
+
+    .signup-btn i {
+      margin-left: 5px;
+      font-size: 0.9rem;
+    }
+
+    .signup-btn::after {
+      display: none !important;
+    }
+
+    /* Dropdown menu */
+    .home-dropdown {
+      position: relative;
+    }
+
+    .dropdown-toggle {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .dropdown-toggle i {
+      font-size: 12px;
+      transition: transform 0.3s;
+    }
+
+    .dropdown-menu {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      background: rgba(5, 20, 25, 0.95);
+      backdrop-filter: blur(12px);
+      border-radius: 10px;
+      padding: 10px 0;
+      min-width: 140px;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(-10px);
+      transition: all 0.3s ease;
+      border: 1px solid #00ffae33;
+      box-shadow: 0 5px 20px rgba(0, 255, 174, 0.2);
+      z-index: 1001;
+    }
+
+    .home-dropdown:hover .dropdown-menu {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    .dropdown-menu a {
+      display: block;
+      padding: 10px 20px;
+      color: white;
+      text-decoration: none;
+      font-size: 14px;
+      transition: 0.3s;
+      white-space: nowrap;
+    }
+
+    .dropdown-menu a:hover {
+      background: #00ffae33;
+      color: #00ffae;
+      padding-left: 25px;
+    }
+
+    .dropdown-menu a::after {
+      display: none;
+    }
+
+    .menu-btn {
+      display: none;
+      font-size: 28px;
+      cursor: pointer;
+      color: white;
+      z-index: 1001;
+    }
+
+    /* Mobile menu header */
+    .mobile-menu-header {
+      display: none;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 1.5rem;
+      border-bottom: 1px solid #00ffae33;
+      margin-bottom: 1rem;
+    }
+
+    .mobile-menu-title {
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: #00ffae;
+    }
+
+    .close-menu-btn {
+      background: none;
+      border: none;
+      color: white;
+      font-size: 1.8rem;
+      cursor: pointer;
+      padding: 0 0.5rem;
+      line-height: 1;
+      transition: opacity 0.3s;
+    }
+
+    .close-menu-btn:hover {
+      opacity: 0.7;
+    }
+
+    /* ========== 404 MAIN SECTION ========== */
+    .error-section {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      text-align: center;
+      position: relative;
+      padding: 120px 20px 80px;
+      z-index: 1;
+      background: radial-gradient(circle at 30% 30%, #003344aa, #00151daa);
+      backdrop-filter: blur(2px);
+      width: 100%;
+    }
+
+    .error-content {
+      max-width: 800px;
+      width: 100%;
+      animation: fadeInUp 1s ease;
+    }
+
+    .error-number {
+      font-size: clamp(6rem, 20vw, 15rem);
+      font-weight: 800;
+      line-height: 1;
+      margin-bottom: 20px;
+      color: transparent;
+      -webkit-text-stroke: 4px #00ffae;
+      text-stroke: 4px #00ffae;
+      text-shadow: 0 0 50px #00ffae, 0 0 100px #00aaff;
+      letter-spacing: 10px;
+      animation: glitch 3s infinite;
+    }
+
+    .error-number span {
+      display: inline-block;
+      animation: glitchNumber 3s infinite;
+    }
+
+    .error-number span:nth-child(2) {
+      animation-delay: 0.2s;
+    }
+
+    .error-number span:nth-child(3) {
+      animation-delay: 0.4s;
+    }
+
+    @keyframes glitchNumber {
+      0%, 100% { transform: translate(0); }
+      33% { transform: translate(-5px, 3px); }
+      66% { transform: translate(5px, -3px); }
+    }
+
+    .error-title {
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      color: #fff;
+      margin-bottom: 20px;
+      text-shadow: 0 0 20px #00aaff;
+    }
+
+    .error-title i {
+      color: #ffaa00;
+      animation: pulse 2s infinite;
+    }
+
+    .error-message {
+      font-size: clamp(1rem, 2.5vw, 1.3rem);
+      color: #e0f5ff;
+      margin-bottom: 30px;
+      line-height: 1.8;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+      background: rgba(0, 40, 60, 0.6);
+      padding: 20px;
+      border-radius: 20px;
+      backdrop-filter: blur(4px);
+      border: 1px solid #00ffae33;
+    }
+
+    .battery-status {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 15px;
+      margin: 30px 0;
+      flex-wrap: wrap;
+    }
+
+    .battery-icon {
+      font-size: 3rem;
+      color: #ff4444;
+      animation: batteryDrain 2s infinite;
+    }
+
+    .battery-text {
+      font-size: 1.2rem;
+      color: #ffaa00;
+      font-weight: 600;
+    }
+
+    .charging-icon {
+      font-size: 2rem;
+      color: #00ffae;
+      animation: chargingPulse 1s infinite;
+    }
+
+    .btn-container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 20px;
+      margin: 40px 0 20px;
+      width: 100%;
+      padding: 0 15px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 14px 30px;
+      border: none;
+      background: #00c8ff;
+      color: #001a1f;
+      font-weight: 600;
+      border-radius: 40px;
+      cursor: pointer;
+      transition: 0.3s;
+      font-size: clamp(0.9rem, 2.5vw, 1rem);
+      box-shadow: 0 8px 25px #00c8ff99;
+      min-width: 200px;
+      text-decoration: none;
+    }
+
+    .btn i {
+      margin-right: 8px;
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 2px solid #00c8ff;
+      color: #00c8ff;
+      box-shadow: none;
+    }
+
+    .btn-outline:hover {
+      background: #00c8ff;
+      color: #001a1f;
+      transform: scale(1.05);
+    }
+
+    .btn:hover {
+      transform: scale(1.05);
+      background: #a0e0ff;
+    }
+
+    /* Back button specific styling */
+    .back-btn {
+      background: transparent;
+      border: 2px solid #ffaa00;
+      color: #ffaa00;
+      box-shadow: none;
+    }
+
+    .back-btn:hover {
+      background: #ffaa00;
+      color: #001a1f;
+      border-color: #ffaa00;
+    }
+
+    .search-container {
+      margin: 30px 0;
+      width: 100%;
+      max-width: 500px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .search-box {
+      display: flex;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 50px;
+      padding: 5px;
+      border: 1px solid #00ffae33;
+      backdrop-filter: blur(4px);
+    }
+
+    .search-box input {
+      flex: 1;
+      background: transparent;
+      border: none;
+      padding: 12px 20px;
+      color: white;
+      font-size: 1rem;
+      outline: none;
+    }
+
+    .search-box input::placeholder {
+      color: #9ac9ff;
+    }
+
+    .search-box button {
+      background: #00c8ff;
+      border: none;
+      padding: 12px 25px;
+      border-radius: 50px;
+      color: #001a1f;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.3s;
+      white-space: nowrap;
+    }
+
+    .search-box button:hover {
+      background: #a0e0ff;
+    }
+
+    .quick-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 15px;
+      margin: 30px 0;
+    }
+
+    .quick-links a {
+      color: #9ac9ff;
+      text-decoration: none;
+      padding: 8px 15px;
+      border: 1px solid #00ffae33;
+      border-radius: 30px;
+      transition: 0.3s;
+      font-size: 0.95rem;
+    }
+
+    .quick-links a:hover {
+      background: #00ffae33;
+      color: #00ffae;
+      transform: translateY(-2px);
+    }
+
+    .error-footer {
+      margin-top: 40px;
+      font-size: 1rem;
+      color: #9ac9ff;
+    }
+
+    .error-footer a {
+      color: #00ffae;
+      text-decoration: none;
+      transition: 0.3s;
+      margin: 0 10px;
+    }
+
+    .error-footer a:hover {
+      text-decoration: underline;
+      color: #ffaa00;
+    }
+
+    /* ========== FOOTER - UPDATED ALIGNMENT ========== */
+    footer {
+      background: #02131f;
+      padding: 50px 5% 30px;
+      border-top: 3px solid #00ffae;
+      width: 100%;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 40px;
+      max-width: 1400px;
+      margin: 0 auto 40px;
+    }
+
+    .footer-col {
+      width: 100%;
+    }
+
+    .footer-col h4 {
+      font-size: 1.2rem;
+      margin-bottom: 20px;
+      color: #00ffae;
+      letter-spacing: 1px;
+      text-align: left;
+    }
+
+    .footer-col ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .footer-col ul li {
+      margin-bottom: 12px;
+      text-align: left;
+    }
+
+    .footer-col ul li a {
+      text-decoration: none;
+      color: #b0daff;
+      font-size: 0.95rem;
+      transition: 0.3s;
+      display: inline-block;
+    }
+
+    .footer-col ul li a:hover {
+      color: #00ffae;
+      padding-left: 5px;
+    }
+
+    .footer-col p {
+      color: #b0daff;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-align: left;
+    }
+
+    .footer-col i {
+      color: #00ffae;
+      width: 20px;
+      text-align: center;
+    }
+
+    .social-icons {
+      display: flex;
+      gap: 15px;
+      margin-top: 20px;
+      justify-content: flex-start;
+    }
+
+    .social-icons a {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 38px;
+      height: 38px;
+      background: #0f3f5e;
+      border-radius: 50%;
+      color: white;
+      transition: 0.3s;
+      text-decoration: none;
+    }
+
+    .social-icons a i {
+      width: auto;
+      margin: 0;
+    }
+
+    .social-icons a:hover {
+      background: #00ffae;
+      color: #0b1a1f;
+      transform: translateY(-3px);
+    }
+
+    .footer-bottom {
+      text-align: center;
+      padding-top: 30px;
+      border-top: 1px solid #00ffae33;
+      color: #90b8d1;
+      font-size: 0.9rem;
+    }
+
+    .footer-bottom i {
+      margin: 0 5px;
+    }
+
+    .footer-bottom .fa-heart {
+      color: #ff6b6b;
+      animation: heartbeat 1.5s infinite;
+    }
+
+    @keyframes heartbeat {
+      0%, 100% { transform: scale(1); }
+      30% { transform: scale(1.2); }
+      50% { transform: scale(1); }
+      70% { transform: scale(1.1); }
+    }
+
+    /* ========== RESPONSIVE MEDIA QUERIES ========== */
+    @media screen and (max-width: 992px) {
+      .footer-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 30px;
+      }
+    }
+
+    @media screen and (max-width: 768px) {
+      .menu-btn {
+        display: block;
+      }
+
+      nav ul {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        flex-direction: column;
+        background: rgba(5, 25, 30, 0.98);
+        backdrop-filter: blur(15px);
+        width: 280px;
+        height: 100vh;
+        padding: 0;
+        transition: right 0.4s ease;
+        gap: 0;
+        border-left: 2px solid #00ffae77;
+        z-index: 1000;
+        margin: 0;
+        overflow-y: auto;
+        box-shadow: -5px 0 15px rgba(0,0,0,0.3);
+      }
+
+      nav ul.active {
+        right: 0;
+      }
+
+      .mobile-menu-header {
+        display: flex;
+      }
+
+      nav ul li {
+        width: 100%;
+        opacity: 1;
+        transform: none;
+        margin: 0;
+      }
+
+      nav ul li a {
+        font-size: 1rem;
+        display: block;
+        padding: 15px 20px;
+        border-bottom: 1px solid #00ffae33;
+      }
+
+      nav ul li a::after {
+        display: none;
+      }
+
+      nav ul li a:hover {
+        background: #00ffae33;
+        color: #00ffae;
+      }
+
+      /* Mobile dropdown */
+      .home-dropdown {
+        position: static;
+      }
+
+      .dropdown-toggle {
+        display: flex !important;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .dropdown-toggle i {
+        transition: transform 0.3s;
+      }
+
+      .home-dropdown.active .dropdown-toggle i {
+        transform: rotate(180deg);
+      }
+
+      .dropdown-menu {
+        position: static;
+        background: rgba(0, 0, 0, 0.3);
+        border: none;
+        border-radius: 0;
+        padding: 0;
+        opacity: 1;
+        visibility: visible;
+        transform: none;
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.3s ease-out;
+        box-shadow: none;
+        width: 100%;
+      }
+
+      .home-dropdown.active .dropdown-menu {
+        max-height: 200px;
+      }
+
+      .dropdown-menu a {
+        padding: 12px 20px 12px 35px;
+        border-bottom: 1px solid #00ffae33;
+        font-size: 0.95rem;
+      }
+
+      .dropdown-menu a:hover {
+        background: #00ffae33;
+        padding-left: 40px;
+      }
+
+      .signup-btn {
+        margin: 15px 20px !important;
+        display: block !important;
+        text-align: center;
+      }
+
+      .error-section {
+        padding: 100px 15px 60px;
+      }
+
+      .battery-status {
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .search-box {
+        flex-direction: column;
+        gap: 10px;
+        background: transparent;
+      }
+
+      .search-box input {
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 50px;
+      }
+
+      .search-box button {
+        width: 100%;
+      }
+
+      /* Footer mobile alignment */
+      .footer-col h4 {
+        text-align: left;
+      }
+
+      .footer-col p {
+        justify-content: flex-start;
+      }
+
+      .footer-col ul li {
+        text-align: left;
+      }
+
+      .social-icons {
+        justify-content: flex-start;
+      }
+    }
+
+    @media screen and (max-width: 580px) {
+      .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+
+      .footer-col h4 {
+        text-align: left;
+        font-size: 1.2rem;
+      }
+
+      .footer-col p {
+        text-align: left;
+        justify-content: flex-start;
+      }
+
+      .footer-col ul li {
+        text-align: left;
+      }
+
+      .social-icons {
+        justify-content: flex-start;
+      }
+
+      .btn-container {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .btn {
+        width: 100%;
+        max-width: 280px;
+      }
+
+      .quick-links {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .quick-links a {
+        width: 100%;
+        max-width: 200px;
+        text-align: center;
+      }
+
+      .error-number {
+        -webkit-text-stroke: 3px #00ffae;
+        letter-spacing: 5px;
+      }
+    }
+
+    @media screen and (max-width: 380px) {
+      .error-number {
+        -webkit-text-stroke: 2px #00ffae;
+        letter-spacing: 3px;
+      }
+
+      .btn {
+        max-width: 240px;
+        font-size: 0.85rem;
+      }
+    }
+
+    /* Menu overlay */
+    .menu-overlay {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.5);
+      z-index: 999;
+      opacity: 0;
+      transition: opacity 0.3s ease-in-out;
+    }
+
+    .menu-overlay.active {
+      display: block;
+      opacity: 1;
+    }
+
+    /* Touch device optimizations */
+    @media (hover: none) and (pointer: coarse) {
+      .btn:hover,
+      .quick-links a:hover,
+      .social-icons a:hover {
+        transform: none;
+      }
+    }
+
+    /* Animations */
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes glitch {
+      0%, 100% { text-shadow: 0 0 50px #00ffae, 0 0 100px #00aaff; }
+      33% { text-shadow: -10px 0 50px #ff00aa, 10px 0 100px #00aaff; }
+      66% { text-shadow: 10px 0 50px #00ffae, -10px 0 100px #ffaa00; }
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.2); opacity: 0.8; }
+    }
+
+    @keyframes batteryDrain {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(0.9); }
+    }
+
+    @keyframes chargingPulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(1.2); }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ENHANCED ELECTRIC EV ANIME BACKGROUND -->
+<div class="anime-bg">
+  <div class="lightning"></div>
+  <div class="particles">
+    <span></span><span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span><span></span>
+  </div>
+  <div class="arcs">
+    <svg viewBox="0 0 1000 600" preserveAspectRatio="none">
+      <path d="M0,300 Q250,100 500,300 T1000,300" stroke="#00ffae" stroke-width="2" fill="none" stroke-dasharray="10,10" opacity="0.3"/>
+      <path d="M0,400 Q300,600 600,400 T1200,400" stroke="#00aaff" stroke-width="1.5" fill="none" stroke-dasharray="15,15" opacity="0.2"/>
+      <path d="M-200,200 Q150,50 500,200 T1200,200" stroke="#ff00aa" stroke-width="2" fill="none" stroke-dasharray="8,8" opacity="0.2"/>
+    </svg>
+  </div>
+  <div class="orbs">
+    <div></div>
+    <div></div>
+    <div></div>
+    <div></div>
+  </div>
+</div>
+
+<!-- HEADER with dropdown -->
+<header>
+  <div class="logo"><a href="index.html">Stackly EV</a></div>
+  <nav>
+    <ul id="menu">
+      <!-- Mobile menu header with close button -->
+      <div class="mobile-menu-header">
+        <span class="mobile-menu-title">Menu</span>
+        <button class="close-menu-btn" onclick="toggleMenu()">✕</button>
+      </div>
+      
+      <li class="home-dropdown" style="--i:1">
+        <a href="index.html" class="dropdown-toggle">Home <i class="fas fa-chevron-down"></i></a>
+        <div class="dropdown-menu">
+          <a href="index.html">Home 1</a>
+          <a href="home2.html">Home 2</a>
+        </div>
+      </li>
+      <li style="--i:2"><a href="Models.html">Models</a></li>
+      <li style="--i:3"><a href="Technology.html">Technology</a></li>
+      <li style="--i:4"><a href="about.html">About</a></li>
+      <li style="--i:5"><a href="contact.html">Contact</a></li>
+      <li style="--i:6"><a href="sign up.html" class="signup-btn">Sign Up <i class="fas fa-bolt"></i></a></li>
+    </ul>
+    <div class="menu-btn" onclick="toggleMenu()">☰</div>
+  </nav>
+</header>
+
+<!-- 404 MAIN SECTION -->
+<section class="error-section">
+  <div class="error-content">
+    <div class="error-number">
+      <span>4</span><span>0</span><span>4</span>
+    </div>
+    
+    <h1 class="error-title">
+      <i class="fas fa-bolt"></i> CHARGING FAILED <i class="fas fa-bolt"></i>
+    </h1>
+    
+    <div class="error-message">
+      <p>Looks like you've taken a wrong turn and your battery's run out!</p>
+      <p style="margin-top: 10px;">The page you're looking for has been disconnected or doesn't exist.</p>
+    </div>
+
+    <div class="battery-status">
+      <i class="fas fa-battery-empty battery-icon"></i>
+      <span class="battery-text">LOW BATTERY - PAGE NOT FOUND</span>
+      <i class="fas fa-plug charging-icon"></i>
+    </div>
+
+    <div class="btn-container">
+      <a href="index.html" class="btn"><i class="fas fa-home"></i> Return to Home</a>
+      <a href="models.html" class="btn btn-outline"><i class="fas fa-car"></i> Explore Models</a>
+      <!-- Working Back Button -->
+      <a href="javascript:history.back()" class="btn back-btn"><i class="fas fa-arrow-left"></i> Go Back</a>
+    </div>
+
+    <div class="search-container">
+      <div class="search-box">
+        <input type="text" id="searchInput" placeholder="Search for pages...">
+        <button onclick="performSearch()"><i class="fas fa-search"></i> Search</button>
+      </div>
+    </div>
+
+    <div class="quick-links">
+      <a href="index.html"><i class="fas fa-home"></i> Home</a>
+      <a href="models.html"><i class="fas fa-car"></i> Models</a>
+      <a href="technology.html"><i class="fas fa-microchip"></i> Technology</a>
+      <a href="about.html"><i class="fas fa-info-circle"></i> About</a>
+      <a href="contact.html"><i class="fas fa-envelope"></i> Contact</a>
+    </div>
+
+    <div class="error-footer">
+      <i class="fas fa-heart"></i> Don't worry, our support team is always charged up to help! 
+      <br><br>
+      <a href="contact.html">Contact Support</a> | 
+      <a href="javascript:history.back()"><i class="fas fa-arrow-left"></i> Go Back</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-col">
+      <h4>Stackly EV</h4>
+      <p><i class="fas fa-map-marker-alt"></i> Salem, Tamil Nadu</p>
+      <p><i class="fas fa-phone-alt"></i> +91 80565 12345</p>
+      <p><i class="fas fa-envelope"></i> hello@stackly.io</p>
+      <div class="social-icons">
+        <a href="404.html" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+        <a href="404.html" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+        <a href="404.html" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+        <a href="404.html" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+        <a href="404.html" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="models.html">Models</a></li>
+        <li><a href="technology.html">Technology</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Support</h4>
+      <ul>
+        <li><a href="404.html">FAQ</a></li>
+        <li><a href="404.html">Service Centers</a></li>
+        <li><a href="404.html">Charging Network</a></li>
+        <li><a href="404.html">Software Updates</a></li>
+        <li><a href="404.html">User Manuals</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Legal</h4>
+      <ul>
+        <li><a href="404.html">Privacy Policy</a></li>
+        <li><a href="404.html">Terms of Service</a></li>
+        <li><a href="404.html">Cookie Policy</a></li>
+        <li><a href="404.html">Careers</a></li>
+        <li><a href="404.html">Press Kit</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <i class="fas fa-bolt"></i> 2025 Stackly EV · All rights reserved · Made with <i class="fas fa-heart"></i> in Salem · <i class="fas fa-leaf"></i> zero‑emission
+  </div>
+</footer>
+
+<script>
+  function toggleMenu() {
+    const menu = document.getElementById("menu");
+    menu.classList.toggle("active");
+    
+    // Create or toggle overlay
+    let overlay = document.querySelector('.menu-overlay');
+    if (!overlay) {
+      overlay = document.createElement('div');
+      overlay.className = 'menu-overlay';
+      overlay.onclick = toggleMenu;
+      document.body.appendChild(overlay);
+    }
+    
+    if (menu.classList.contains("active")) {
+      document.body.style.overflow = "hidden";
+      setTimeout(() => overlay.classList.add('active'), 10);
+    } else {
+      document.body.style.overflow = "auto";
+      overlay.classList.remove('active');
+    }
+  }
+
+  // Close menu when clicking on a link (except dropdown toggle)
+  document.querySelectorAll('#menu a').forEach(link => {
+    link.addEventListener('click', (e) => {
+      if (window.innerWidth <= 768) {
+        // Don't close if it's the dropdown toggle
+        if (link.classList.contains('dropdown-toggle')) {
+          e.preventDefault();
+          const homeDropdown = document.querySelector('.home-dropdown');
+          homeDropdown.classList.toggle('active');
+          return;
+        }
+        
+        const menu = document.getElementById("menu");
+        menu.classList.remove("active");
+        document.body.style.overflow = "auto";
+        
+        const overlay = document.querySelector('.menu-overlay');
+        if (overlay) overlay.classList.remove('active');
+      }
+    });
+  });
+
+  // Close menu when clicking outside
+  document.addEventListener('click', (e) => {
+    const menu = document.getElementById("menu");
+    const menuBtn = document.querySelector('.menu-btn');
+    
+    if (window.innerWidth <= 768) {
+      if (!menu.contains(e.target) && !menuBtn.contains(e.target) && menu.classList.contains('active')) {
+        menu.classList.remove('active');
+        document.body.style.overflow = "auto";
+        
+        const overlay = document.querySelector('.menu-overlay');
+        if (overlay) overlay.classList.remove('active');
+      }
+    }
+  });
+
+  // Handle window resize
+  window.addEventListener('resize', () => {
+    const menu = document.getElementById("menu");
+    if (window.innerWidth > 768) {
+      menu.classList.remove('active');
+      document.body.style.overflow = "auto";
+      
+      const overlay = document.querySelector('.menu-overlay');
+      if (overlay) overlay.classList.remove('active');
+    }
+  });
+
+  // Search functionality
+  function performSearch() {
+    const searchInput = document.getElementById('searchInput');
+    const searchTerm = searchInput.value.trim();
+    
+    if (searchTerm) {
+      alert('Searching for: "' + searchTerm + '"\nThis is a demo feature. In a real implementation, this would search the website.');
+    } else {
+      alert('Please enter a search term');
+    }
+  }
+
+  document.getElementById('searchInput')?.addEventListener('keypress', function(e) {
+    if (e.key === 'Enter') {
+      performSearch();
+    }
+  });
+
+  // Working back button is already implemented with javascript:history.back()
+  // No additional code needed
+</script>
+
+</body>
+</html>

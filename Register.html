@@ -1,0 +1,1603 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+  <title>Stackly EV | Register · create account</title>
+
+  <!-- Google Font: Inter (clean & professional) -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+  <!-- AOS animation -->
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', sans-serif;
+    }
+
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --primary-light: #60a5fa;
+      --secondary: #0d9488;
+      --secondary-dark: #0f766e;
+      --secondary-light: #2dd4bf;
+      --accent: #7c3aed;
+      --accent-light: #a78bfa;
+      --deep-navy: #0b1e33;
+      --teal-accent: #1ab2b0;
+      --teal-soft: #d6f0f0;
+      --electric-blue: #3b82f6;
+      --electric-purple: #8b5cf6;
+      --energy-yellow: #f59e0b;
+      --slate: #2e405b;
+      --pure-white: #ffffff;
+      --off-white: #f4f7fc;
+      --neutral-50: #f8fafc;
+      --neutral-100: #f1f5f9;
+      --neutral-200: #e2e8f0;
+      --neutral-300: #cbd5e1;
+      --neutral-400: #94a3b8;
+      --neutral-500: #64748b;
+      --neutral-600: #475569;
+      --neutral-700: #334155;
+      --neutral-800: #1e293b;
+      --neutral-900: #0f172a;
+      --gradient-1: linear-gradient(135deg, #2563eb, #7c3aed);
+      --gradient-2: linear-gradient(135deg, #0d9488, #2563eb);
+      --gradient-3: linear-gradient(135deg, #f59e0b, #ef4444);
+      --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+      --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+      --shadow-md: 0 10px 15px -3px rgb(0 0 0 / 0.1);
+      --shadow-lg: 0 20px 25px -5px rgb(0 0 0 / 0.1);
+      --shadow-xl: 0 25px 50px -12px rgb(0 0 0 / 0.25);
+    }
+
+    body {
+      background: var(--neutral-50);
+      color: var(--neutral-800);
+      overflow-x: hidden;
+      line-height: 1.5;
+    }
+
+    /* ========== DIFFERENT ELECTRICAL EV ANIME BACKGROUND ========== */
+    .register-bg {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -2;
+      background: linear-gradient(145deg, #0a1a2f 0%, #1a2f45 50%, #0d2a3a 100%);
+      overflow: hidden;
+    }
+
+    /* Energy pulse waves */
+    .register-bg .pulse-waves {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      background: 
+        radial-gradient(circle at 20% 30%, rgba(37, 99, 235, 0.15) 0%, transparent 30%),
+        radial-gradient(circle at 80% 70%, rgba(26, 178, 176, 0.15) 0%, transparent 30%),
+        radial-gradient(circle at 40% 80%, rgba(124, 58, 237, 0.1) 0%, transparent 40%);
+      animation: pulseWave 12s ease-in-out infinite;
+    }
+
+    /* Flowing energy streams */
+    .register-bg .energy-streams {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      background: 
+        repeating-linear-gradient(
+          90deg,
+          transparent,
+          transparent 50px,
+          rgba(26, 178, 176, 0.08) 50px,
+          rgba(59, 130, 246, 0.08) 100px
+        );
+      animation: streamFlow 18s linear infinite;
+    }
+
+    /* Rotating circuit hexagons */
+    .register-bg .circuit-hexagons {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      background-image: 
+        repeating-linear-gradient(
+          60deg,
+          transparent,
+          transparent 40px,
+          rgba(37, 99, 235, 0.05) 40px,
+          rgba(124, 58, 237, 0.05) 80px
+        );
+      mask-image: radial-gradient(ellipse at 50% 50%, black 40%, transparent 80%);
+      animation: hexagonRotate 30s linear infinite;
+    }
+
+    /* Floating EV charging symbols */
+    .register-bg .charge-symbol {
+      position: absolute;
+      color: rgba(26, 178, 176, 0.15);
+      font-size: 4rem;
+      animation: chargeFloat 20s infinite alternate;
+    }
+
+    .register-bg .charge1 {
+      top: 15%;
+      left: 10%;
+      animation-duration: 18s;
+    }
+    .register-bg .charge2 {
+      bottom: 20%;
+      right: 12%;
+      animation-duration: 22s;
+      animation-delay: -5s;
+    }
+    .register-bg .charge3 {
+      top: 60%;
+      left: 80%;
+      animation-duration: 25s;
+      animation-delay: -2s;
+    }
+    .register-bg .charge4 {
+      top: 30%;
+      right: 20%;
+      animation-duration: 20s;
+      animation-delay: -8s;
+    }
+
+    /* Electric sparks */
+    .register-bg .spark {
+      position: absolute;
+      width: 3px;
+      height: 3px;
+      background: var(--energy-yellow);
+      border-radius: 50%;
+      box-shadow: 0 0 15px var(--energy-yellow), 0 0 30px var(--electric-blue);
+      animation: sparkFloat 5s infinite ease-in-out;
+    }
+
+    /* Floating orbs */
+    .register-bg .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(50px);
+      animation: orbFloat 20s infinite alternate;
+    }
+
+    .register-bg .orb1 {
+      width: 400px;
+      height: 400px;
+      top: -150px;
+      right: -100px;
+      background: radial-gradient(circle at 30% 30%, rgba(37, 99, 235, 0.2), rgba(124, 58, 237, 0.1));
+      animation-duration: 22s;
+    }
+    .register-bg .orb2 {
+      width: 350px;
+      height: 350px;
+      bottom: -100px;
+      left: -50px;
+      background: radial-gradient(circle at 70% 70%, rgba(26, 178, 176, 0.2), rgba(59, 130, 246, 0.1));
+      animation-duration: 18s;
+      animation-delay: -5s;
+    }
+
+    /* Animations */
+    @keyframes pulseWave {
+      0%, 100% { opacity: 0.4; transform: scale(1); }
+      50% { opacity: 0.8; transform: scale(1.05); }
+    }
+
+    @keyframes streamFlow {
+      0% { transform: translateX(-100%) translateY(-20%); opacity: 0; }
+      50% { opacity: 0.6; }
+      100% { transform: translateX(100%) translateY(20%); opacity: 0; }
+    }
+
+    @keyframes hexagonRotate {
+      0% { transform: rotate(0deg) scale(1); }
+      100% { transform: rotate(360deg) scale(1.5); }
+    }
+
+    @keyframes chargeFloat {
+      0% { transform: translate(0, 0) rotate(0deg); opacity: 0.1; }
+      100% { transform: translate(30px, -30px) rotate(15deg); opacity: 0.3; }
+    }
+
+    @keyframes sparkFloat {
+      0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.3; }
+      50% { transform: translate(-30px, -60px) scale(2); opacity: 0.8; }
+    }
+
+    @keyframes orbFloat {
+      0% { transform: translate(0, 0) scale(1); opacity: 0.4; }
+      100% { transform: translate(40px, -30px) scale(1.3); opacity: 0.7; }
+    }
+
+    /* Spark positions */
+    .spark:nth-child(1) { top: 20%; left: 15%; animation-delay: 0s; }
+    .spark:nth-child(2) { top: 45%; left: 75%; animation-delay: 0.8s; }
+    .spark:nth-child(3) { top: 70%; left: 30%; animation-delay: 1.5s; }
+    .spark:nth-child(4) { top: 35%; left: 85%; animation-delay: 2.2s; }
+    .spark:nth-child(5) { top: 80%; left: 60%; animation-delay: 0.3s; }
+    .spark:nth-child(6) { top: 55%; left: 45%; animation-delay: 1.9s; }
+    .spark:nth-child(7) { top: 15%; left: 90%; animation-delay: 2.5s; }
+    .spark:nth-child(8) { top: 90%; left: 20%; animation-delay: 1.2s; }
+    .spark:nth-child(9) { top: 40%; left: 10%; animation-delay: 0.5s; }
+    .spark:nth-child(10) { top: 65%; left: 95%; animation-delay: 1.7s; }
+
+    /* ========== HEADER (matches home page) ========== */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 5%;
+      position: fixed;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.8);
+      backdrop-filter: blur(12px);
+      z-index: 1000;
+      border-bottom: 1px solid rgba(37, 99, 235, 0.1);
+      top: 0;
+      left: 0;
+      right: 0;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.02);
+    }
+
+    .logo a {
+      font-size: 1.8rem;
+      font-weight: 700;
+      background: var(--gradient-1);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      text-decoration: none;
+      letter-spacing: -0.5px;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 2rem;
+      margin: 0;
+      padding: 0;
+      align-items: center;
+    }
+
+    nav ul li {
+      position: relative;
+    }
+
+    nav ul li a {
+      text-decoration: none;
+      color: var(--neutral-700);
+      font-weight: 500;
+      font-size: 1rem;
+      transition: 0.3s;
+      padding: 0.5rem 0;
+      position: relative;
+    }
+
+    nav ul li a::after {
+      content: '';
+      position: absolute;
+      width: 0;
+      height: 2px;
+      bottom: 0;
+      left: 0;
+      background: var(--gradient-1);
+      transition: width 0.3s ease;
+      border-radius: 2px;
+    }
+
+    nav ul li a:hover {
+      color: var(--primary);
+    }
+
+    nav ul li a:hover::after {
+      width: 100%;
+    }
+
+    nav ul li a.active {
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    nav ul li a.active::after {
+      width: 100%;
+    }
+
+    /* Register Button Style (matches home page) */
+    .register-btn {
+      background: var(--gradient-1);
+      color: white !important;
+      padding: 0.6rem 1.5rem !important;
+      border-radius: 100px;
+      font-weight: 600 !important;
+      font-size: 0.95rem !important;
+      box-shadow: 0 4px 15px rgba(37, 99, 235, 0.3);
+      transition: all 0.3s ease !important;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .register-btn::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+      transition: left 0.5s ease;
+    }
+
+    .register-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(124, 58, 237, 0.4);
+    }
+
+    .register-btn:hover::before {
+      left: 100%;
+    }
+
+    .register-btn i {
+      margin-left: 0.5rem;
+      font-size: 0.9rem;
+    }
+
+    /* Dropdown menu */
+    .home-dropdown {
+      position: relative;
+    }
+
+    .dropdown-toggle {
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+
+    .dropdown-toggle i {
+      font-size: 0.8rem;
+      transition: transform 0.3s;
+      color: var(--neutral-500);
+    }
+
+    .dropdown-menu {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      background: white;
+      backdrop-filter: blur(12px);
+      border-radius: 16px;
+      padding: 0.5rem 0;
+      min-width: 180px;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(-10px);
+      transition: all 0.3s ease;
+      border: 1px solid var(--neutral-200);
+      box-shadow: var(--shadow-lg);
+      z-index: 1001;
+    }
+
+    .home-dropdown:hover .dropdown-menu {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    .dropdown-menu a {
+      display: block;
+      padding: 0.75rem 1.5rem;
+      color: var(--neutral-700);
+      text-decoration: none;
+      font-size: 0.95rem;
+      transition: 0.3s;
+    }
+
+    .dropdown-menu a:hover {
+      background: var(--neutral-100);
+      color: var(--primary);
+      padding-left: 2rem;
+    }
+
+    .menu-btn {
+      display: none;
+      font-size: 1.8rem;
+      cursor: pointer;
+      color: var(--primary);
+      background: rgba(255,255,255,0.9);
+      width: 45px;
+      height: 45px;
+      border-radius: 50%;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--shadow);
+    }
+
+    /* Mobile menu header */
+    .mobile-menu-header {
+      display: none;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.5rem;
+      border-bottom: 1px solid var(--neutral-200);
+    }
+
+    .mobile-menu-title {
+      font-size: 1.3rem;
+      font-weight: 700;
+      background: var(--gradient-1);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .close-menu-btn {
+      background: none;
+      border: none;
+      color: var(--neutral-700);
+      font-size: 1.8rem;
+      cursor: pointer;
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      transition: 0.3s;
+    }
+
+    .close-menu-btn:hover {
+      background: var(--neutral-100);
+    }
+
+    /* Menu overlay */
+    .menu-overlay {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.5);
+      z-index: 999;
+      opacity: 0;
+      transition: opacity 0.3s ease-in-out;
+    }
+
+    .menu-overlay.active {
+      display: block;
+      opacity: 1;
+    }
+
+    /* ========== MAIN REGISTER SECTION ========== */
+    .register-section {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 120px 5% 80px;
+      position: relative;
+    }
+
+    .register-container {
+      max-width: 1200px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    .register-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: center;
+    }
+
+    /* Left Content */
+    .register-content {
+      color: white;
+      padding-right: 2rem;
+    }
+
+    .register-badge {
+      display: inline-block;
+      background: rgba(26, 178, 176, 0.2);
+      border: 1px solid var(--teal-accent);
+      color: var(--teal-accent);
+      padding: 0.5rem 1.5rem;
+      border-radius: 100px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      margin-bottom: 2rem;
+      backdrop-filter: blur(5px);
+    }
+
+    .register-content h1 {
+      font-size: clamp(2.5rem, 4vw, 3.5rem);
+      font-weight: 700;
+      line-height: 1.2;
+      margin-bottom: 1.5rem;
+    }
+
+    .register-content h1 span {
+      color: var(--teal-accent);
+      border-bottom: 3px solid var(--teal-accent);
+    }
+
+    .register-content p {
+      font-size: 1.1rem;
+      color: rgba(255, 255, 255, 0.8);
+      margin-bottom: 2rem;
+      line-height: 1.8;
+    }
+
+    .feature-list {
+      list-style: none;
+      margin-bottom: 3rem;
+    }
+
+    .feature-list li {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1rem;
+      color: rgba(255, 255, 255, 0.9);
+    }
+
+    .feature-list li i {
+      color: var(--teal-accent);
+      font-size: 1.2rem;
+      width: 24px;
+    }
+
+    .stats-mini {
+      display: flex;
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+
+    .stat-mini-item .number {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--teal-accent);
+    }
+
+    .stat-mini-item .label {
+      color: rgba(255, 255, 255, 0.7);
+      font-size: 0.9rem;
+    }
+
+    /* Right Form */
+    .register-form-container {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      border-radius: 32px;
+      padding: 2.5rem;
+      box-shadow: var(--shadow-xl);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .form-header {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+
+    .form-header h2 {
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--neutral-800);
+      margin-bottom: 0.5rem;
+    }
+
+    .form-header p {
+      color: var(--neutral-600);
+    }
+
+    .form-header p a {
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .form-header p a:hover {
+      text-decoration: underline;
+    }
+
+    .form-group {
+      margin-bottom: 1.5rem;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 0.5rem;
+      color: var(--neutral-700);
+      font-weight: 500;
+      font-size: 0.95rem;
+    }
+
+    .input-wrapper {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .input-wrapper i {
+      position: absolute;
+      left: 1rem;
+      color: var(--neutral-400);
+      font-size: 1.1rem;
+    }
+
+    .input-wrapper input {
+      width: 100%;
+      padding: 1rem 1rem 1rem 2.8rem;
+      border: 2px solid var(--neutral-200);
+      border-radius: 12px;
+      font-size: 1rem;
+      transition: all 0.3s;
+      background: white;
+    }
+
+    .input-wrapper input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.1);
+    }
+
+    .input-wrapper input::placeholder {
+      color: var(--neutral-400);
+    }
+
+    /* Phone number input - only numbers allowed */
+    .input-wrapper input[type="tel"] {
+      -moz-appearance: textfield;
+    }
+    
+    .input-wrapper input[type="tel"]::-webkit-outer-spin-button,
+    .input-wrapper input[type="tel"]::-webkit-inner-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+
+    .password-strength {
+      margin-top: 0.5rem;
+      height: 4px;
+      background: var(--neutral-200);
+      border-radius: 2px;
+      overflow: hidden;
+    }
+
+    .strength-bar {
+      height: 100%;
+      width: 0%;
+      background: var(--gradient-1);
+      transition: width 0.3s;
+    }
+
+    .strength-text {
+      font-size: 0.8rem;
+      color: var(--neutral-500);
+      margin-top: 0.3rem;
+    }
+
+    .terms-check {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      margin: 1.5rem 0;
+    }
+
+    .terms-check input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      cursor: pointer;
+      accent-color: var(--primary);
+    }
+
+    .terms-check label {
+      color: var(--neutral-600);
+      font-size: 0.95rem;
+    }
+
+    .terms-check a {
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .terms-check a:hover {
+      text-decoration: underline;
+    }
+
+    .btn-register {
+      width: 100%;
+      background: var(--gradient-1);
+      color: white;
+      border: none;
+      padding: 1rem;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all 0.3s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .btn-register:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px rgba(37, 99, 235, 0.4);
+    }
+
+    .social-register {
+      text-align: center;
+    }
+
+    .social-register p {
+      color: var(--neutral-500);
+      margin-bottom: 1rem;
+      position: relative;
+    }
+
+    .social-register p::before,
+    .social-register p::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      width: 30%;
+      height: 1px;
+      background: var(--neutral-200);
+    }
+
+    .social-register p::before {
+      left: 0;
+    }
+
+    .social-register p::after {
+      right: 0;
+    }
+
+    .social-buttons {
+      display: flex;
+      gap: 1rem;
+    }
+
+    .social-btn {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.8rem;
+      border: 2px solid var(--neutral-200);
+      border-radius: 12px;
+      background: white;
+      color: var(--neutral-700);
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.3s;
+      text-decoration: none;
+    }
+
+    .social-btn:hover {
+      background: var(--neutral-100);
+      transform: translateY(-2px);
+      border-color: var(--primary);
+    }
+
+    .social-btn.google:hover {
+      border-color: #DB4437;
+    }
+
+    .social-btn.facebook:hover {
+      border-color: #4267B2;
+    }
+
+    .social-btn.apple:hover {
+      border-color: #000000;
+    }
+
+    .social-btn i {
+      font-size: 1.2rem;
+    }
+
+    .social-btn.google i {
+      color: #DB4437;
+    }
+
+    .social-btn.facebook i {
+      color: #4267B2;
+    }
+
+    .social-btn.apple i {
+      color: #000000;
+    }
+
+    /* ========== REDESIGNED FOOTER (matches home page) ========== */
+    footer {
+      background: var(--neutral-900);
+      padding: 60px 5% 30px;
+      color: var(--neutral-400);
+      position: relative;
+    }
+
+    .footer-main {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1.5fr;
+      gap: 40px;
+      margin-bottom: 50px;
+    }
+
+    .footer-brand h3 {
+      font-size: 1.8rem;
+      font-weight: 700;
+      background: var(--gradient-1);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 20px;
+    }
+
+    .footer-brand p {
+      color: var(--neutral-500);
+      line-height: 1.7;
+      margin-bottom: 25px;
+      max-width: 300px;
+    }
+
+    .social-links {
+      display: flex;
+      gap: 12px;
+    }
+
+    .social-links a {
+      width: 40px;
+      height: 40px;
+      background: var(--neutral-800);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--neutral-400);
+      transition: all 0.3s;
+      text-decoration: none;
+      font-size: 1.1rem;
+    }
+
+    .social-links a:hover {
+      background: var(--gradient-1);
+      color: white;
+      transform: translateY(-3px);
+    }
+
+    .footer-col h4 {
+      color: white;
+      font-size: 1.2rem;
+      font-weight: 600;
+      margin-bottom: 25px;
+      position: relative;
+    }
+
+    .footer-col h4::after {
+      content: '';
+      position: absolute;
+      bottom: -8px;
+      left: 0;
+      width: 40px;
+      height: 2px;
+      background: var(--gradient-1);
+      border-radius: 2px;
+    }
+
+    .footer-col ul {
+      list-style: none;
+    }
+
+    .footer-col ul li {
+      margin-bottom: 12px;
+    }
+
+    .footer-col ul li a {
+      color: var(--neutral-500);
+      text-decoration: none;
+      transition: 0.3s;
+      font-size: 0.95rem;
+    }
+
+    .footer-col ul li a:hover {
+      color: white;
+      padding-left: 5px;
+    }
+
+    .footer-col i {
+      color: var(--primary);
+      width: 20px;
+      margin-right: 10px;
+    }
+
+    .footer-bottom {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding-top: 30px;
+      border-top: 1px solid var(--neutral-800);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .footer-bottom p {
+      color: var(--neutral-500);
+      font-size: 0.9rem;
+    }
+
+    .footer-bottom i {
+      color: var(--primary);
+      margin: 0 4px;
+    }
+
+    .footer-bottom .fa-heart {
+      color: #ef4444;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 30px;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a {
+      color: var(--neutral-500);
+      text-decoration: none;
+      font-size: 0.9rem;
+      transition: 0.3s;
+    }
+
+    .footer-links a:hover {
+      color: white;
+    }
+
+    /* ========== RESPONSIVE MEDIA QUERIES ========== */
+    @media screen and (max-width: 1200px) {
+      .footer-main {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media screen and (max-width: 1024px) {
+      .register-grid {
+        gap: 2rem;
+      }
+      
+      .register-content {
+        padding-right: 1rem;
+      }
+    }
+
+    @media screen and (max-width: 900px) {
+      .menu-btn {
+        display: flex;
+      }
+      
+      nav ul {
+        position: fixed; 
+        top: 0; 
+        right: -320px; 
+        flex-direction: column;
+        background: white; 
+        width: 300px; 
+        height: 100vh; 
+        padding: 0;
+        transition: right 0.4s ease; 
+        gap: 0;
+        border-left: 1px solid var(--neutral-200);
+        z-index: 1000; 
+        margin: 0; 
+        overflow-y: auto;
+        box-shadow: var(--shadow-xl);
+      }
+      
+      nav ul.active { 
+        right: 0; 
+      }
+      
+      .mobile-menu-header {
+        display: flex;
+      }
+      
+      nav ul li {
+        width: 100%;
+        margin: 0;
+      }
+      
+      nav ul li a { 
+        display: block; 
+        padding: 15px 25px;
+        border-bottom: 1px solid var(--neutral-200);
+      }
+      
+      nav ul li a::after {
+        display: none;
+      }
+      
+      nav ul li a:hover {
+        background: var(--neutral-100);
+        color: var(--primary);
+      }
+      
+      /* Mobile dropdown */
+      .home-dropdown {
+        position: static;
+      }
+      
+      .dropdown-toggle {
+        display: flex !important;
+        justify-content: space-between;
+        align-items: center;
+      }
+      
+      .dropdown-menu {
+        position: static;
+        background: var(--neutral-100);
+        border: none;
+        border-radius: 0;
+        padding: 0;
+        opacity: 1;
+        visibility: visible;
+        transform: none;
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.3s ease-out;
+        box-shadow: none;
+        width: 100%;
+      }
+      
+      .home-dropdown.active .dropdown-menu {
+        max-height: 200px;
+      }
+      
+      .dropdown-menu a { 
+        padding: 12px 25px 12px 40px; 
+        font-size: 0.95rem; 
+        border-bottom: 1px solid var(--neutral-200);
+      }
+      
+      .register-btn {
+        margin: 15px 20px !important;
+        text-align: center;
+      }
+      
+      .register-grid {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+      }
+      
+      .register-content {
+        text-align: center;
+        padding-right: 0;
+      }
+      
+      .feature-list li {
+        justify-content: center;
+      }
+      
+      .stats-mini {
+        justify-content: center;
+      }
+      
+      .footer-main {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media screen and (max-width: 768px) {
+      .register-section {
+        padding: 100px 5% 60px;
+      }
+      
+      .register-form-container {
+        padding: 2rem;
+      }
+      
+      .social-buttons {
+        flex-direction: column;
+      }
+      
+      .footer-bottom {
+        flex-direction: column;
+        text-align: center;
+      }
+      
+      .footer-links {
+        justify-content: center;
+      }
+    }
+
+    @media screen and (max-width: 580px) {
+      .register-content h1 {
+        font-size: 2.2rem;
+      }
+      
+      .stats-mini {
+        flex-wrap: wrap;
+        gap: 1rem;
+      }
+      
+      .stat-mini-item {
+        flex: 1 1 120px;
+      }
+      
+      .footer-main {
+        gap: 30px;
+      }
+      
+      .footer-col h4 {
+        text-align: left;
+      }
+    }
+
+    @media screen and (max-width: 480px) {
+      .register-form-container {
+        padding: 1.5rem;
+      }
+      
+      .form-header h2 {
+        font-size: 1.8rem;
+      }
+      
+      .terms-check {
+        flex-wrap: wrap;
+      }
+      
+      .btn-register {
+        padding: 0.9rem;
+      }
+    }
+
+    /* Touch optimization */
+    @media (hover: none) and (pointer: coarse) {
+      .btn:hover,
+      .social-btn:hover,
+      .register-btn:hover,
+      .social-links a:hover { 
+        transform: none; 
+      }
+    }
+  </style>
+</head>
+<body>
+
+<!-- DIFFERENT ELECTRICAL EV ANIME BACKGROUND -->
+<div class="register-bg">
+  <div class="pulse-waves"></div>
+  <div class="energy-streams"></div>
+  <div class="circuit-hexagons"></div>
+  
+  <!-- Charge symbols -->
+  <div class="charge-symbol charge1"><i class="fas fa-bolt"></i></div>
+  <div class="charge-symbol charge2"><i class="fas fa-battery-full"></i></div>
+  <div class="charge-symbol charge3"><i class="fas fa-charging-station"></i></div>
+  <div class="charge-symbol charge4"><i class="fas fa-car"></i></div>
+  
+  <!-- Electric sparks -->
+  <div class="spark"></div>
+  <div class="spark"></div>
+  <div class="spark"></div>
+  <div class="spark"></div>
+  <div class="spark"></div>
+  <div class="spark"></div>
+  <div class="spark"></div>
+  <div class="spark"></div>
+  <div class="spark"></div>
+  <div class="spark"></div>
+  
+  <!-- Floating orbs -->
+  <div class="orb orb1"></div>
+  <div class="orb orb2"></div>
+</div>
+
+<!-- HEADER (matches home page) -->
+<header>
+  <div class="logo"><a href="home2.html">Stackly EV</a></div>
+  <nav>
+    <ul id="menu">
+      <!-- Mobile menu header with close button -->
+      <div class="mobile-menu-header">
+        <span class="mobile-menu-title">Menu</span>
+        <button class="close-menu-btn" onclick="toggleMenu()">✕</button>
+      </div>
+      
+      <li class="home-dropdown">
+        <a href="javascript:void(0);" class="dropdown-toggle">Home2 <i class="fas fa-chevron-down"></i></a>
+        <div class="dropdown-menu">
+          <a href="index.html">Home1</a>
+          <a href="home2.html">Home2</a>
+        </div>
+      </li>
+      <li><a href="Vehicles.html">Vehicles</a></li>
+      <li><a href="Innovations.html">Innovations</a></li>
+      <li><a href="Company.html">Company</a></li>
+      <li><a href="Support.html">Support</a></li>
+      <li><a href="Owners.html">Owners</a></li>
+      <li><a href="register.html" class="register-btn active">Register <i class="fas fa-bolt"></i></a></li>
+    </ul>
+    <div class="menu-btn" onclick="toggleMenu()">☰</div>
+  </nav>
+</header>
+<div class="menu-overlay" onclick="toggleMenu()"></div>
+
+<!-- MAIN REGISTER SECTION -->
+<section class="register-section">
+  <div class="register-container">
+    <div class="register-grid">
+      <!-- Left Content -->
+      <div class="register-content" data-aos="fade-right">
+        <div class="register-badge">
+          <i class="fas fa-bolt"></i> JOIN THE REVOLUTION
+        </div>
+        <h1>Drive the <span>future</span> with Stackly EV</h1>
+        <p>Create your account to access exclusive owner benefits, track your vehicle, and be part of the electric mobility community.</p>
+        
+        <ul class="feature-list">
+          <li><i class="fas fa-check-circle"></i> <span>Manage your vehicles and charging</span></li>
+          <li><i class="fas fa-check-circle"></i> <span>Schedule service appointments</span></li>
+          <li><i class="fas fa-check-circle"></i> <span>Access owner-exclusive content</span></li>
+          <li><i class="fas fa-check-circle"></i> <span>Get software updates and news</span></li>
+        </ul>
+        
+        <div class="stats-mini">
+          <div class="stat-mini-item">
+            <div class="number">50k+</div>
+            <div class="label">Happy owners</div>
+          </div>
+          <div class="stat-mini-item">
+            <div class="number">1.2B</div>
+            <div class="label">Clean km</div>
+          </div>
+          <div class="stat-mini-item">
+            <div class="number">25+</div>
+            <div class="label">Countries</div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Right Form -->
+      <div class="register-form-container" data-aos="fade-left">
+        <div class="form-header">
+          <h2>Create account</h2>
+          <p>Already have an account? <a href="login.html" id="signInLink">Sign in</a></p>
+        </div>
+        
+        <form id="registerForm">
+          <div class="form-group">
+            <label>Full name</label>
+            <div class="input-wrapper">
+              <i class="fas fa-user"></i>
+              <input type="text" id="fullName" placeholder="John Doe" required>
+            </div>
+          </div>
+          
+          <div class="form-group">
+            <label>Email address</label>
+            <div class="input-wrapper">
+              <i class="fas fa-envelope"></i>
+              <input type="email" id="email" placeholder="john@example.com" required>
+            </div>
+          </div>
+          
+          <div class="form-group">
+            <label>Phone number</label>
+            <div class="input-wrapper">
+              <i class="fas fa-phone"></i>
+              <input type="tel" id="phone" placeholder="9876543210" required 
+                     pattern="[0-9]{10}" 
+                     title="Please enter a valid 10-digit phone number"
+                     oninput="this.value = this.value.replace(/[^0-9]/g, '')"
+                     maxlength="10">
+            </div>
+          </div>
+          
+          <div class="form-group">
+            <label>Password</label>
+            <div class="input-wrapper">
+              <i class="fas fa-lock"></i>
+              <input type="password" id="password" placeholder="••••••••" required onkeyup="checkPasswordStrength()">
+            </div>
+            <div class="password-strength">
+              <div class="strength-bar" id="strengthBar"></div>
+            </div>
+            <div class="strength-text" id="strengthText">Enter a strong password</div>
+          </div>
+          
+          <div class="form-group">
+            <label>Confirm password</label>
+            <div class="input-wrapper">
+              <i class="fas fa-lock"></i>
+              <input type="password" id="confirmPassword" placeholder="••••••••" required>
+            </div>
+          </div>
+          
+          <div class="terms-check">
+            <input type="checkbox" id="terms" required>
+            <label for="terms">I agree to the <a href="404.html">Terms of Service</a> and <a href="404.html">Privacy Policy</a></label>
+          </div>
+          
+          <button type="button" class="btn-register" onclick="validateAndRegister()">
+            <i class="fas fa-bolt"></i> Register now
+          </button>
+        </form>
+        
+        <div class="social-register">
+          <p>or register with</p>
+          <div class="social-buttons">
+            <a href="404.html" class="social-btn google">
+              <i class="fab fa-google"></i> Google
+            </a>
+            <a href="404.html" class="social-btn facebook">
+              <i class="fab fa-facebook-f"></i> Facebook
+            </a>
+            <a href="404.html" class="social-btn apple">
+              <i class="fab fa-apple"></i> Apple
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REDESIGNED FOOTER (matches home page) -->
+<footer>
+  <div class="footer-main">
+    <div class="footer-brand">
+      <h3>Stackly EV</h3>
+      <p>Experience the perfect harmony of performance and sustainability with our cutting-edge electric vehicles.</p>
+      <div class="social-links">
+        <a href="404.html" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+        <a href="404.html" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+        <a href="404.html" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+        <a href="404.html" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+        <a href="404.html" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+      </div>
+    </div>
+
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="home2.html">Home</a></li>
+        <li><a href="models.html">Models</a></li>
+        <li><a href="technology.html">Technology</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Support</h4>
+      <ul>
+        <li><a href="404.html">FAQ</a></li>
+        <li><a href="404.html">Service Centers</a></li>
+        <li><a href="404.html">Charging Network</a></li>
+        <li><a href="404.html">Software Updates</a></li>
+        <li><a href="404.html">User Manuals</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul>
+        <li><i class="fas fa-map-marker-alt"></i> Salem, Tamil Nadu</li>
+        <li><i class="fas fa-phone-alt"></i> +91 80565 12345</li>
+        <li><i class="fas fa-envelope"></i> hello@stackly.io</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p><i class="fas fa-bolt"></i> 2025 Stackly EV · Made with <i class="fas fa-heart"></i> in Salem · <i class="fas fa-leaf"></i> zero‑emission</p>
+    <div class="footer-links">
+      <a href="404.html">Privacy Policy</a>
+      <a href="404.html">Terms of Service</a>
+      <a href="404.html">Cookie Policy</a>
+    </div>
+  </div>
+</footer>
+
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+  // Initialize AOS
+  AOS.init({
+    duration: 800,
+    once: true,
+    offset: 100
+  });
+
+  // Mobile menu toggle
+  function toggleMenu() {
+    const menu = document.getElementById('menu');
+    menu.classList.toggle('active');
+    
+    // Create or toggle overlay
+    let overlay = document.querySelector('.menu-overlay');
+    if (!overlay) {
+      overlay = document.createElement('div');
+      overlay.className = 'menu-overlay';
+      overlay.onclick = toggleMenu;
+      document.body.appendChild(overlay);
+    }
+    
+    if (menu.classList.contains('active')) {
+      document.body.style.overflow = 'hidden';
+      setTimeout(() => overlay.classList.add('active'), 10);
+    } else {
+      document.body.style.overflow = 'auto';
+      overlay.classList.remove('active');
+    }
+  }
+
+  // Close menu when clicking on a link (except dropdown toggle)
+  document.querySelectorAll('#menu a').forEach(link => {
+    link.addEventListener('click', (e) => {
+      if (window.innerWidth <= 900) {
+        // Don't close if it's the dropdown toggle
+        if (link.classList.contains('dropdown-toggle')) {
+          e.preventDefault();
+          const homeDropdown = document.querySelector('.home-dropdown');
+          homeDropdown.classList.toggle('active');
+          return;
+        }
+        
+        const menu = document.getElementById('menu');
+        menu.classList.remove('active');
+        document.body.style.overflow = 'auto';
+        
+        const overlay = document.querySelector('.menu-overlay');
+        if (overlay) overlay.classList.remove('active');
+      }
+    });
+  });
+
+  // Close menu when clicking outside
+  document.addEventListener('click', (e) => {
+    const menu = document.getElementById('menu');
+    const menuBtn = document.querySelector('.menu-btn');
+    
+    if (window.innerWidth <= 900) {
+      if (!menu.contains(e.target) && !menuBtn.contains(e.target) && menu.classList.contains('active')) {
+        menu.classList.remove('active');
+        document.body.style.overflow = 'auto';
+        
+        const overlay = document.querySelector('.menu-overlay');
+        if (overlay) overlay.classList.remove('active');
+      }
+    }
+  });
+
+  // Handle window resize
+  window.addEventListener('resize', () => {
+    const menu = document.getElementById('menu');
+    if (window.innerWidth > 900) {
+      menu.classList.remove('active');
+      document.body.style.overflow = 'auto';
+      
+      const overlay = document.querySelector('.menu-overlay');
+      if (overlay) overlay.classList.remove('active');
+    }
+  });
+
+  // Password strength checker
+  function checkPasswordStrength() {
+    const password = document.getElementById('password').value;
+    const strengthBar = document.getElementById('strengthBar');
+    const strengthText = document.getElementById('strengthText');
+    
+    let strength = 0;
+    
+    if (password.length >= 8) strength += 25;
+    if (password.match(/[a-z]+/)) strength += 25;
+    if (password.match(/[A-Z]+/)) strength += 25;
+    if (password.match(/[0-9]+/) || password.match(/[$@#&!]+/)) strength += 25;
+    
+    strengthBar.style.width = strength + '%';
+    
+    if (strength <= 25) {
+      strengthText.textContent = 'Weak password';
+      strengthText.style.color = '#ef4444';
+    } else if (strength <= 50) {
+      strengthText.textContent = 'Fair password';
+      strengthText.style.color = '#f59e0b';
+    } else if (strength <= 75) {
+      strengthText.textContent = 'Good password';
+      strengthText.style.color = '#3b82f6';
+    } else {
+      strengthText.textContent = 'Strong password';
+      strengthText.style.color = '#10b981';
+    }
+  }
+
+  // Validate and handle registration
+  function validateAndRegister() {
+    const fullName = document.getElementById('fullName').value;
+    const email = document.getElementById('email').value;
+    const phone = document.getElementById('phone').value;
+    const password = document.getElementById('password').value;
+    const confirmPassword = document.getElementById('confirmPassword').value;
+    const terms = document.getElementById('terms').checked;
+    
+    // Basic validation
+    if (!fullName || !email || !phone || !password || !confirmPassword) {
+      alert('Please fill in all fields');
+      return;
+    }
+    
+    // Phone number validation (already enforced by input pattern)
+    if (phone.length !== 10) {
+      alert('Please enter a valid 10-digit phone number');
+      return;
+    }
+    
+    // Email validation (simple)
+    if (!email.includes('@') || !email.includes('.')) {
+      alert('Please enter a valid email address');
+      return;
+    }
+    
+    // Password match validation
+    if (password !== confirmPassword) {
+      alert('Passwords do not match');
+      return;
+    }
+    
+    // Terms validation
+    if (!terms) {
+      alert('Please agree to the Terms of Service and Privacy Policy');
+      return;
+    }
+    
+    // If all validation passes, redirect to login page
+    window.location.href = 'login.html';
+  }
+
+  // Set active menu item
+  document.addEventListener('DOMContentLoaded', function() {
+    document.querySelectorAll('#menu a').forEach(a => {
+      if (a.textContent.trim() === 'Register' || a.classList.contains('register-btn')) {
+        a.classList.add('active');
+      }
+    });
+    
+    // Update sign in link to go to login.html
+    const signInLink = document.getElementById('signInLink');
+    if (signInLink) {
+      signInLink.href = 'login.html';
+    }
+  });
+</script>
+
+<!-- Note: This register page redirects to login.html after successful registration -->
+<!-- The login.html page should have a button that redirects to 404.html -->
+
+</body>
+</html>

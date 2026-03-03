@@ -1,0 +1,2315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+  <title>Stackly EV | Dashboard</title>
+  
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  
+  <!-- AOS -->
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', sans-serif;
+    }
+
+    :root {
+      --primary: #4361ee;
+      --primary-light: #4895ef;
+      --primary-dark: #3f37c9;
+      --secondary: #f72585;
+      --success: #4cc9f0;
+      --warning: #f8961e;
+      --danger: #f94144;
+      --dark: #1e293b;
+      --dark-light: #334155;
+      --light: #f8fafc;
+      --gray: #94a3b8;
+      --card-bg: rgba(255, 255, 255, 0.95);
+      --gradient-1: linear-gradient(135deg, #4361ee, #f72585);
+      --gradient-2: linear-gradient(135deg, #4cc9f0, #4361ee);
+      --gradient-3: linear-gradient(135deg, #f8961e, #f72585);
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+      --shadow-lg: 0 20px 40px rgba(0, 0, 0, 0.15);
+    }
+
+    body {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      padding: 20px;
+      font-family: 'Inter', sans-serif;
+      position: relative;
+      overflow-x: hidden;
+      padding-top: 80px;
+    }
+
+    /* Animated Background */
+    .bg-animation {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      overflow: hidden;
+    }
+
+    .bg-animation .circle {
+      position: absolute;
+      border-radius: 50%;
+      background: linear-gradient(135deg, rgba(255,255,255,0.1), rgba(255,255,255,0.05));
+      animation: float 20s infinite;
+    }
+
+    .bg-animation .circle:nth-child(1) {
+      width: 300px;
+      height: 300px;
+      top: -100px;
+      left: -100px;
+      animation-delay: 0s;
+    }
+
+    .bg-animation .circle:nth-child(2) {
+      width: 400px;
+      height: 400px;
+      bottom: -150px;
+      right: -150px;
+      animation-delay: -5s;
+    }
+
+    .bg-animation .circle:nth-child(3) {
+      width: 200px;
+      height: 200px;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      animation-delay: -10s;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      33% { transform: translate(30px, -30px) scale(1.1); }
+      66% { transform: translate(-20px, 20px) scale(0.9); }
+    }
+
+    /* Header Styles */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 5%;
+      position: fixed;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      z-index: 1000;
+      border-bottom: 1px solid rgba(67, 97, 238, 0.2);
+      top: 0;
+      left: 0;
+      right: 0;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    .logo a {
+      font-size: 24px;
+      font-weight: 700;
+      background: linear-gradient(135deg, #4361ee, #f72585);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-decoration: none;
+      letter-spacing: -0.5px;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 25px;
+      margin: 0;
+      padding: 0;
+      align-items: center;
+    }
+
+    nav ul li {
+      position: relative;
+    }
+
+    nav ul li a {
+      text-decoration: none;
+      color: var(--dark);
+      font-weight: 500;
+      font-size: 15px;
+      transition: 0.3s;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 0;
+    }
+
+    nav ul li a i {
+      color: var(--primary);
+      font-size: 1rem;
+      transition: 0.3s;
+    }
+
+    nav ul li a:hover {
+      color: var(--primary);
+    }
+
+    nav ul li a:hover i {
+      color: var(--secondary);
+    }
+
+    nav ul li a.active {
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    nav ul li a.active i {
+      color: var(--secondary);
+    }
+
+    /* Home Dropdown Styles */
+    .home-dropdown {
+      position: relative;
+    }
+
+    .dropdown-toggle {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .dropdown-toggle i.fa-chevron-down {
+      font-size: 12px;
+      transition: transform 0.3s ease;
+    }
+
+    .home-dropdown:hover .dropdown-toggle i.fa-chevron-down {
+      transform: rotate(180deg);
+    }
+
+    .dropdown-menu {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      background: white;
+      min-width: 160px;
+      border-radius: 12px;
+      padding: 8px 0;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(-10px);
+      transition: all 0.3s ease;
+      z-index: 1001;
+      border: 1px solid rgba(67, 97, 238, 0.1);
+    }
+
+    .home-dropdown:hover .dropdown-menu {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    .dropdown-menu a {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 20px;
+      color: var(--dark);
+      text-decoration: none;
+      font-size: 14px;
+      transition: 0.3s;
+      white-space: nowrap;
+    }
+
+    .dropdown-menu a i {
+      color: var(--primary);
+      font-size: 14px;
+      width: 20px;
+    }
+
+    .dropdown-menu a:hover {
+      background: linear-gradient(90deg, rgba(67, 97, 238, 0.1), rgba(247, 37, 133, 0.1));
+      color: var(--primary);
+      padding-left: 25px;
+    }
+
+    /* Dashboard Link */
+    .dashboard-link {
+      background: linear-gradient(135deg, rgba(67, 97, 238, 0.1), rgba(247, 37, 133, 0.1));
+      border-radius: 20px;
+      padding: 8px 16px !important;
+    }
+
+    .dashboard-link:hover {
+      background: var(--gradient-1) !important;
+      color: white !important;
+    }
+
+    .dashboard-link:hover i {
+      color: white !important;
+    }
+
+    /* Sign Up Button */
+    .signup-li {
+      margin-left: 5px;
+    }
+
+    .nav-signup-btn {
+      background: var(--gradient-1);
+      color: white !important;
+      padding: 10px 24px !important;
+      border-radius: 50px;
+      font-weight: 600 !important;
+      box-shadow: 0 4px 15px rgba(67, 97, 238, 0.3);
+      transition: all 0.3s ease !important;
+    }
+
+    .nav-signup-btn i {
+      color: white !important;
+      animation: boltPulse 1.5s infinite;
+    }
+
+    .nav-signup-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 25px rgba(247, 37, 133, 0.4);
+    }
+
+    @keyframes boltPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.2); }
+    }
+
+    /* Mobile menu button */
+    .menu-btn {
+      display: none;
+      font-size: 28px;
+      cursor: pointer;
+      color: var(--primary);
+      z-index: 1001;
+    }
+
+    /* Mobile menu header */
+    .mobile-menu-header {
+      display: none;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 20px;
+      border-bottom: 1px solid rgba(67, 97, 238, 0.2);
+      margin-bottom: 10px;
+    }
+
+    .mobile-menu-title {
+      font-size: 1.2rem;
+      font-weight: 600;
+      background: var(--gradient-1);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .close-menu-btn {
+      background: none;
+      border: none;
+      color: var(--dark);
+      font-size: 1.8rem;
+      cursor: pointer;
+      padding: 0 5px;
+      line-height: 1;
+      transition: opacity 0.3s;
+    }
+
+    .close-menu-btn:hover {
+      opacity: 0.7;
+    }
+
+    /* Menu overlay */
+    .menu-overlay {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.5);
+      z-index: 999;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .menu-overlay.active {
+      display: block;
+      opacity: 1;
+    }
+
+    /* Main Container */
+    .dashboard {
+      max-width: 1400px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Filter Section */
+    .filter-section {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      border-radius: 20px;
+      padding: 20px;
+      margin-bottom: 25px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 20px;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .filter-group {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    .filter-label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--dark);
+      font-weight: 500;
+      font-size: 0.9rem;
+    }
+
+    .filter-label i {
+      color: var(--primary);
+    }
+
+    .filter-buttons {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      padding: 8px 16px;
+      border: 1px solid var(--gray);
+      background: transparent;
+      border-radius: 20px;
+      cursor: pointer;
+      transition: 0.3s;
+      color: var(--dark);
+      font-size: 0.85rem;
+      font-weight: 500;
+    }
+
+    .filter-btn.active {
+      background: var(--gradient-1);
+      color: white;
+      border-color: transparent;
+    }
+
+    .filter-btn:hover {
+      background: var(--gradient-1);
+      color: white;
+      border-color: transparent;
+    }
+
+    .date-range {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-left: auto;
+    }
+
+    .date-input {
+      padding: 8px 15px;
+      border: 1px solid var(--gray);
+      border-radius: 20px;
+      font-size: 0.85rem;
+      outline: none;
+    }
+
+    .apply-filter-btn {
+      padding: 8px 20px;
+      background: var(--gradient-1);
+      color: white;
+      border: none;
+      border-radius: 20px;
+      cursor: pointer;
+      font-weight: 500;
+      font-size: 0.85rem;
+      transition: 0.3s;
+    }
+
+    .apply-filter-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow);
+    }
+
+    /* Stats Grid */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      margin-bottom: 25px;
+    }
+
+    .stat-card {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      border-radius: 20px;
+      padding: 25px;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      transition: 0.3s;
+      cursor: pointer;
+    }
+
+    .stat-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .stat-icon {
+      width: 60px;
+      height: 60px;
+      border-radius: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+      color: white;
+    }
+
+    .stat-icon.blue { background: linear-gradient(135deg, #4361ee, #4895ef); }
+    .stat-icon.pink { background: linear-gradient(135deg, #f72585, #b5179e); }
+    .stat-icon.green { background: linear-gradient(135deg, #4cc9f0, #4895ef); }
+    .stat-icon.orange { background: linear-gradient(135deg, #f8961e, #f72585); }
+
+    .stat-info h3 {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--dark);
+      line-height: 1.2;
+    }
+
+    .stat-info p {
+      color: var(--gray);
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+
+    .stat-info small {
+      color: var(--success);
+      font-size: 0.8rem;
+      display: block;
+      margin-top: 5px;
+    }
+
+    /* Main Content Grid */
+    .main-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 25px;
+      margin-bottom: 25px;
+    }
+
+    /* Battery Status Card */
+    .battery-card {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      border-radius: 20px;
+      padding: 25px;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+
+    .card-header h2 {
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: var(--dark);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .card-header h2 i {
+      color: var(--primary);
+    }
+
+    .time-range {
+      display: flex;
+      gap: 10px;
+    }
+
+    .time-range button {
+      padding: 8px 15px;
+      border: 1px solid var(--gray);
+      background: transparent;
+      border-radius: 20px;
+      cursor: pointer;
+      transition: 0.3s;
+      color: var(--dark);
+      font-size: 0.85rem;
+      font-weight: 500;
+    }
+
+    .time-range button.active,
+    .time-range button:hover {
+      background: var(--gradient-1);
+      color: white;
+      border-color: transparent;
+    }
+
+    .battery-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 30px;
+      align-items: center;
+    }
+
+    .battery-level {
+      flex: 1 1 200px;
+      text-align: center;
+    }
+
+    .battery-circle {
+      width: 200px;
+      height: 200px;
+      margin: 0 auto;
+      position: relative;
+    }
+
+    .battery-percentage {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      text-align: center;
+    }
+
+    .battery-percentage h3 {
+      font-size: 3rem;
+      font-weight: 700;
+      color: var(--dark);
+      line-height: 1;
+    }
+
+    .battery-percentage p {
+      color: var(--gray);
+      font-size: 0.9rem;
+    }
+
+    .battery-details {
+      flex: 2 1 300px;
+    }
+
+    .detail-item {
+      margin-bottom: 20px;
+    }
+
+    .detail-label {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 8px;
+      color: var(--dark);
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+
+    .progress-bar {
+      height: 10px;
+      background: var(--light);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .progress {
+      height: 100%;
+      border-radius: 10px;
+      transition: width 0.3s ease;
+    }
+
+    .progress.green { background: linear-gradient(90deg, #4cc9f0, #4361ee); }
+    .progress.blue { background: linear-gradient(90deg, #4361ee, #4895ef); }
+    .progress.orange { background: linear-gradient(90deg, #f8961e, #f72585); }
+
+    .detail-stats {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 20px;
+      padding-top: 20px;
+      border-top: 1px solid var(--light);
+    }
+
+    .detail-stats .stat {
+      text-align: center;
+    }
+
+    .detail-stats .stat .value {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--dark);
+    }
+
+    .detail-stats .stat .label {
+      font-size: 0.8rem;
+      color: var(--gray);
+    }
+
+    /* Energy Consumption Card */
+    .consumption-card {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      border-radius: 20px;
+      padding: 25px;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .chart-container {
+      height: 250px;
+      position: relative;
+    }
+
+    /* Bottom Grid */
+    .bottom-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 25px;
+      margin-bottom: 25px;
+    }
+
+    /* Trip Card */
+    .trip-card {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      border-radius: 20px;
+      padding: 25px;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .view-all-btn {
+      color: var(--primary);
+      font-size: 0.9rem;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      transition: 0.3s;
+    }
+
+    .view-all-btn:hover {
+      color: var(--secondary);
+      gap: 8px;
+    }
+
+    .trip-list {
+      margin-top: 20px;
+    }
+
+    .trip-item {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      padding: 15px 0;
+      border-bottom: 1px solid var(--light);
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .trip-item:hover {
+      background: linear-gradient(90deg, rgba(67, 97, 238, 0.05), transparent);
+      padding-left: 10px;
+    }
+
+    .trip-item:last-child {
+      border-bottom: none;
+    }
+
+    .trip-icon {
+      width: 45px;
+      height: 45px;
+      background: linear-gradient(135deg, rgba(67, 97, 238, 0.1), rgba(247, 37, 133, 0.1));
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--primary);
+      font-size: 1.2rem;
+    }
+
+    .trip-details {
+      flex: 1;
+    }
+
+    .trip-details h4 {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--dark);
+      margin-bottom: 5px;
+    }
+
+    .trip-details p {
+      font-size: 0.85rem;
+      color: var(--gray);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .trip-stats {
+      text-align: right;
+    }
+
+    .trip-stats .distance {
+      font-weight: 700;
+      color: var(--dark);
+      font-size: 1.1rem;
+    }
+
+    .trip-stats .consumption {
+      font-size: 0.8rem;
+      color: var(--gray);
+    }
+
+    /* Charging Stations */
+    .stations-card {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      border-radius: 20px;
+      padding: 25px;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .stations-list {
+      margin-top: 20px;
+    }
+
+    .station-item {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      padding: 15px 0;
+      border-bottom: 1px solid var(--light);
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .station-item:hover {
+      background: linear-gradient(90deg, rgba(67, 97, 238, 0.05), transparent);
+      padding-left: 10px;
+    }
+
+    .station-item:last-child {
+      border-bottom: none;
+    }
+
+    .station-status {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      position: relative;
+    }
+
+    .station-status.available { 
+      background: #4cc9f0; 
+      box-shadow: 0 0 10px #4cc9f0;
+    }
+    .station-status.busy { 
+      background: #f8961e; 
+      box-shadow: 0 0 10px #f8961e;
+    }
+    .station-status.maintenance { 
+      background: #f94144; 
+      box-shadow: 0 0 10px #f94144;
+    }
+
+    .station-info {
+      flex: 1;
+    }
+
+    .station-info h4 {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--dark);
+      margin-bottom: 5px;
+    }
+
+    .station-info p {
+      font-size: 0.85rem;
+      color: var(--gray);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .station-distance {
+      font-weight: 600;
+      color: var(--primary);
+      font-size: 0.95rem;
+    }
+
+    /* Efficiency Card */
+    .efficiency-card {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      border-radius: 20px;
+      padding: 25px;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .efficiency-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+      margin-top: 20px;
+    }
+
+    .efficiency-item {
+      text-align: center;
+      padding: 20px;
+      background: linear-gradient(135deg, rgba(67, 97, 238, 0.05), rgba(247, 37, 133, 0.05));
+      border-radius: 15px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .efficiency-item:hover {
+      transform: translateY(-5px);
+      background: var(--gradient-1);
+      color: white;
+    }
+
+    .efficiency-item i {
+      font-size: 2rem;
+      color: var(--primary);
+      margin-bottom: 10px;
+      transition: 0.3s;
+    }
+
+    .efficiency-item .value {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--dark);
+      transition: 0.3s;
+    }
+
+    .efficiency-item .label {
+      font-size: 0.85rem;
+      color: var(--gray);
+      transition: 0.3s;
+    }
+
+    /* Recent Activity */
+    .activity-card {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      border-radius: 20px;
+      padding: 25px;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      margin-bottom: 25px;
+    }
+
+    .activity-list {
+      margin-top: 20px;
+    }
+
+    .activity-item {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      padding: 15px 0;
+      border-bottom: 1px solid var(--light);
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .activity-item:hover {
+      background: linear-gradient(90deg, rgba(67, 97, 238, 0.05), transparent);
+      padding-left: 10px;
+    }
+
+    .activity-item:last-child {
+      border-bottom: none;
+    }
+
+    .activity-icon {
+      width: 45px;
+      height: 45px;
+      background: linear-gradient(135deg, rgba(67, 97, 238, 0.1), rgba(247, 37, 133, 0.1));
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--primary);
+    }
+
+    .activity-details {
+      flex: 1;
+    }
+
+    .activity-details h4 {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--dark);
+      margin-bottom: 5px;
+    }
+
+    .activity-details p {
+      font-size: 0.85rem;
+      color: var(--gray);
+    }
+
+    .activity-time {
+      font-size: 0.8rem;
+      color: var(--gray);
+    }
+
+    /* Quick Actions */
+    .actions-card {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      border-radius: 20px;
+      padding: 25px;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      margin-bottom: 25px;
+    }
+
+    .actions-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 15px;
+      margin-top: 20px;
+    }
+
+    .action-btn {
+      padding: 20px;
+      background: linear-gradient(135deg, rgba(67, 97, 238, 0.05), rgba(247, 37, 133, 0.05));
+      border: 1px solid rgba(67, 97, 238, 0.1);
+      border-radius: 15px;
+      cursor: pointer;
+      transition: 0.3s;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      color: var(--dark);
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+
+    .action-btn:hover {
+      background: var(--gradient-1);
+      color: white;
+      transform: translateY(-3px);
+      box-shadow: var(--shadow);
+    }
+
+    .action-btn i {
+      font-size: 1.5rem;
+    }
+
+    /* Vehicle Status Section */
+    .vehicle-status {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+      margin-bottom: 25px;
+    }
+
+    .status-item {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      border-radius: 15px;
+      padding: 15px;
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .status-icon {
+      width: 50px;
+      height: 50px;
+      background: linear-gradient(135deg, rgba(67, 97, 238, 0.1), rgba(247, 37, 133, 0.1));
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--primary);
+      font-size: 1.3rem;
+    }
+
+    .status-info h4 {
+      font-size: 0.9rem;
+      color: var(--gray);
+      font-weight: 500;
+    }
+
+    .status-info p {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--dark);
+    }
+
+    /* Footer */
+    .dashboard-footer {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      border-radius: 20px;
+      padding: 30px 25px 20px;
+      margin-top: 25px;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 30px;
+      margin-bottom: 30px;
+    }
+
+    .footer-col h4 {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--dark);
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .footer-col h4 i {
+      color: var(--primary);
+    }
+
+    .footer-col ul {
+      list-style: none;
+    }
+
+    .footer-col ul li {
+      margin-bottom: 12px;
+    }
+
+    .footer-col ul li a {
+      text-decoration: none;
+      color: var(--gray);
+      font-size: 0.9rem;
+      transition: 0.3s;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .footer-col ul li a:hover {
+      color: var(--primary);
+      padding-left: 5px;
+    }
+
+    .footer-col ul li a i {
+      font-size: 0.8rem;
+      color: var(--primary);
+    }
+
+    .footer-contact {
+      margin-top: 15px;
+    }
+
+    .footer-contact p {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--gray);
+      font-size: 0.9rem;
+      margin-bottom: 10px;
+    }
+
+    .footer-social {
+      display: flex;
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    .footer-social a {
+      width: 38px;
+      height: 38px;
+      background: linear-gradient(135deg, rgba(67, 97, 238, 0.1), rgba(247, 37, 133, 0.1));
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--primary);
+      transition: 0.3s;
+      text-decoration: none;
+    }
+
+    .footer-social a:hover {
+      background: var(--gradient-1);
+      color: white;
+      transform: translateY(-3px);
+    }
+
+    .footer-bottom {
+      text-align: center;
+      padding-top: 20px;
+      border-top: 1px solid var(--light);
+      color: var(--gray);
+      font-size: 0.9rem;
+    }
+
+    .footer-bottom i {
+      margin: 0 4px;
+    }
+
+    .footer-bottom .fa-heart {
+      color: var(--secondary);
+    }
+
+    /* Modal */
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.5);
+      z-index: 2000;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal.active {
+      display: flex;
+    }
+
+    .modal-content {
+      background: white;
+      border-radius: 20px;
+      padding: 30px;
+      max-width: 400px;
+      width: 90%;
+      text-align: center;
+      animation: modalSlideIn 0.3s ease;
+    }
+
+    @keyframes modalSlideIn {
+      from {
+        transform: translateY(-50px);
+        opacity: 0;
+      }
+      to {
+        transform: translateY(0);
+        opacity: 1;
+      }
+    }
+
+    .modal-content i {
+      font-size: 3rem;
+      color: var(--success);
+      margin-bottom: 20px;
+    }
+
+    .modal-content h3 {
+      font-size: 1.5rem;
+      color: var(--dark);
+      margin-bottom: 10px;
+    }
+
+    .modal-content p {
+      color: var(--gray);
+      margin-bottom: 20px;
+    }
+
+    .modal-btn {
+      padding: 12px 30px;
+      background: var(--gradient-1);
+      color: white;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: 0.3s;
+    }
+
+    .modal-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow);
+    }
+
+    /* ========== RESPONSIVE DESIGN ========== */
+
+    /* Tablet */
+    @media screen and (max-width: 992px) {
+      .main-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .bottom-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .actions-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .vehicle-status {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .footer-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    /* Mobile */
+    @media screen and (max-width: 768px) {
+      body {
+        padding: 10px;
+        padding-top: 70px;
+      }
+
+      .menu-btn {
+        display: block;
+      }
+
+      nav ul {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        flex-direction: column;
+        background: white;
+        width: 280px;
+        height: 100vh;
+        padding: 0;
+        transition: right 0.4s ease;
+        gap: 0;
+        border-left: 1px solid rgba(67, 97, 238, 0.2);
+        z-index: 1000;
+        margin: 0;
+        overflow-y: auto;
+        box-shadow: -5px 0 30px rgba(0, 0, 0, 0.1);
+      }
+
+      nav ul.active {
+        right: 0;
+      }
+
+      .mobile-menu-header {
+        display: flex;
+      }
+
+      nav ul li {
+        width: 100%;
+        margin: 0;
+        padding: 0 20px;
+      }
+
+      nav ul li a {
+        padding: 15px 0;
+        border-bottom: 1px solid rgba(67, 97, 238, 0.1);
+        width: 100%;
+      }
+
+      /* Mobile dropdown */
+      .home-dropdown {
+        position: static;
+      }
+
+      .dropdown-menu {
+        position: static;
+        background: rgba(67, 97, 238, 0.05);
+        border: none;
+        border-radius: 0;
+        padding: 0;
+        opacity: 1;
+        visibility: visible;
+        transform: none;
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.3s ease-out;
+        box-shadow: none;
+        width: 100%;
+      }
+
+      .home-dropdown.active .dropdown-menu {
+        max-height: 120px;
+      }
+
+      .dropdown-menu a {
+        padding: 12px 20px 12px 45px;
+      }
+
+      .signup-li {
+        margin: 15px 20px;
+      }
+
+      .filter-section {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .filter-group {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .date-range {
+        margin-left: 0;
+        flex-wrap: wrap;
+      }
+
+      .stats-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .bottom-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .vehicle-status {
+        grid-template-columns: 1fr;
+      }
+
+      .actions-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .battery-container {
+        flex-direction: column;
+      }
+
+      .detail-stats {
+        flex-wrap: wrap;
+        gap: 15px;
+      }
+    }
+
+    /* Small Mobile */
+    @media screen and (max-width: 480px) {
+      .logo a {
+        font-size: 20px;
+      }
+
+      .filter-btn {
+        padding: 6px 12px;
+        font-size: 0.8rem;
+      }
+
+      .date-input {
+        width: 100%;
+      }
+
+      .apply-filter-btn {
+        width: 100%;
+      }
+
+      .stat-card {
+        padding: 20px;
+      }
+
+      .stat-icon {
+        width: 50px;
+        height: 50px;
+        font-size: 1.5rem;
+      }
+
+      .stat-info h3 {
+        font-size: 1.5rem;
+      }
+
+      .battery-circle {
+        width: 150px;
+        height: 150px;
+      }
+
+      .battery-percentage h3 {
+        font-size: 2rem;
+      }
+
+      .chart-container {
+        height: 200px;
+      }
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: linear-gradient(135deg, #4361ee, #f72585);
+      border-radius: 10px;
+    }
+  </style>
+</head>
+<body>
+
+<!-- Animated Background -->
+<div class="bg-animation">
+  <div class="circle"></div>
+  <div class="circle"></div>
+  <div class="circle"></div>
+</div>
+
+<!-- Header with Complete Menu -->
+<header>
+  <div class="logo"><a href="index.html">Stackly EV</a></div>
+  <nav>
+    <ul id="menu">
+      <!-- Mobile menu header with close button -->
+      <div class="mobile-menu-header">
+        <span class="mobile-menu-title">Menu</span>
+        <button class="close-menu-btn" onclick="toggleMenu()">✕</button>
+      </div>
+      
+      <!-- Home Dropdown -->
+      <li class="home-dropdown">
+        <a href="javascript:void(0);" class="dropdown-toggle">Home <i class="fas fa-chevron-down"></i></a>
+        <div class="dropdown-menu">
+          <a href="index.html"><i class="fas fa-home"></i> Home 1</a>
+          <a href="home2.html"><i class="fas fa-home"></i> Home 2</a>
+        </div>
+      </li>
+      
+      <!-- Main Navigation -->
+      <li><a href="models.html"><i class="fas fa-car"></i> Models</a></li>
+      <li><a href="technology.html"><i class="fas fa-microchip"></i> Technology</a></li>
+      <li><a href="about.html"><i class="fas fa-info-circle"></i> About</a></li>
+      <li><a href="contact.html"><i class="fas fa-envelope"></i> Contact</a></li>
+      
+      <!-- Dashboard Link -->
+      <li><a href="Dashboard.html" class="dashboard-link"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+      
+      <!-- Sign Up Button -->
+      <li class="signup-li"><a href="sign up.html" class="nav-signup-btn">Sign Up <i class="fas fa-bolt"></i></a></li>
+    </ul>
+    <div class="menu-btn" onclick="toggleMenu()">☰</div>
+  </nav>
+</header>
+
+<!-- Menu Overlay -->
+<div class="menu-overlay" onclick="toggleMenu()"></div>
+
+<!-- Main Dashboard Container -->
+<div class="dashboard">
+
+  <!-- Filter Section -->
+  <section class="filter-section" data-aos="fade-up">
+    <div class="filter-group">
+      <span class="filter-label"><i class="fas fa-filter"></i> Time Range:</span>
+      <div class="filter-buttons">
+        <button class="filter-btn active" onclick="filterData('today')">Today</button>
+        <button class="filter-btn" onclick="filterData('week')">This Week</button>
+        <button class="filter-btn" onclick="filterData('month')">This Month</button>
+        <button class="filter-btn" onclick="filterData('year')">This Year</button>
+      </div>
+    </div>
+    
+    <div class="date-range">
+      <input type="date" class="date-input" id="startDate" value="2025-03-01">
+      <span>to</span>
+      <input type="date" class="date-input" id="endDate" value="2025-03-27">
+      <button class="apply-filter-btn" onclick="applyDateFilter()"><i class="fas fa-check"></i> Apply</button>
+    </div>
+  </section>
+
+  <!-- Stats Grid -->
+  <div class="stats-grid">
+    <div class="stat-card" data-aos="fade-up" data-aos-delay="100" onclick="showStatDetail('battery')">
+      <div class="stat-icon blue">
+        <i class="fas fa-battery-three-quarters"></i>
+      </div>
+      <div class="stat-info">
+        <h3 id="batteryLevel">78%</h3>
+        <p>Battery Level</p>
+        <small><i class="fas fa-arrow-up"></i> +5% today</small>
+      </div>
+    </div>
+
+    <div class="stat-card" data-aos="fade-up" data-aos-delay="200" onclick="showStatDetail('range')">
+      <div class="stat-icon pink">
+        <i class="fas fa-charging-station"></i>
+      </div>
+      <div class="stat-info">
+        <h3 id="drivingRange">342 km</h3>
+        <p>Range Left</p>
+        <small><i class="fas fa-car"></i> Eco mode</small>
+      </div>
+    </div>
+
+    <div class="stat-card" data-aos="fade-up" data-aos-delay="300" onclick="showStatDetail('consumption')">
+      <div class="stat-icon green">
+        <i class="fas fa-bolt"></i>
+      </div>
+      <div class="stat-info">
+        <h3 id="avgConsumption">18.5 kWh</h3>
+        <p>Avg Consumption</p>
+        <small><i class="fas fa-check-circle"></i> Efficient</small>
+      </div>
+    </div>
+
+    <div class="stat-card" data-aos="fade-up" data-aos-delay="400" onclick="showStatDetail('time')">
+      <div class="stat-icon orange">
+        <i class="fas fa-clock"></i>
+      </div>
+      <div class="stat-info">
+        <h3 id="drivingTime">2h 15m</h3>
+        <p>Driving Time</p>
+        <small><i class="fas fa-tachometer-alt"></i> Today</small>
+      </div>
+    </div>
+  </div>
+
+  <!-- Vehicle Status Section -->
+  <div class="vehicle-status">
+    <div class="status-item">
+      <div class="status-icon">
+        <i class="fas fa-thermometer-half"></i>
+      </div>
+      <div class="status-info">
+        <h4>Battery Temp</h4>
+        <p class="good">32°C</p>
+      </div>
+    </div>
+    <div class="status-item">
+      <div class="status-icon">
+        <i class="fas fa-tachometer-alt"></i>
+      </div>
+      <div class="status-info">
+        <h4>Tire Pressure</h4>
+        <p class="success">38 PSI</p>
+      </div>
+    </div>
+    <div class="status-item">
+      <div class="status-icon">
+        <i class="fas fa-oil-can"></i>
+      </div>
+      <div class="status-info">
+        <h4>Motor Temp</h4>
+        <p class="good">45°C</p>
+      </div>
+    </div>
+    <div class="status-item">
+      <div class="status-icon">
+        <i class="fas fa-snowflake"></i>
+      </div>
+      <div class="status-info">
+        <h4>Cabin Temp</h4>
+        <p class="good">22°C</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Grid -->
+  <div class="main-grid">
+    <!-- Battery Status -->
+    <div class="battery-card" data-aos="fade-right">
+      <div class="card-header">
+        <h2><i class="fas fa-battery-full"></i> Battery Status</h2>
+        <div class="time-range">
+          <button class="time-btn active" onclick="changeTimeRange('day')">Day</button>
+          <button class="time-btn" onclick="changeTimeRange('week')">Week</button>
+          <button class="time-btn" onclick="changeTimeRange('month')">Month</button>
+        </div>
+      </div>
+      <div class="battery-container">
+        <div class="battery-level">
+          <div class="battery-circle">
+            <canvas id="batteryChart" width="200" height="200"></canvas>
+            <div class="battery-percentage">
+              <h3>78%</h3>
+              <p>Remaining</p>
+            </div>
+          </div>
+        </div>
+        <div class="battery-details">
+          <div class="detail-item">
+            <div class="detail-label">
+              <span>Battery Health</span>
+              <span>92%</span>
+            </div>
+            <div class="progress-bar">
+              <div class="progress green" style="width: 92%"></div>
+            </div>
+          </div>
+          <div class="detail-item">
+            <div class="detail-label">
+              <span>Charge Rate</span>
+              <span>45 kW</span>
+            </div>
+            <div class="progress-bar">
+              <div class="progress blue" style="width: 65%"></div>
+            </div>
+          </div>
+          <div class="detail-item">
+            <div class="detail-label">
+              <span>Temperature</span>
+              <span>32°C</span>
+            </div>
+            <div class="progress-bar">
+              <div class="progress orange" style="width: 45%"></div>
+            </div>
+          </div>
+          <div class="detail-stats">
+            <div class="stat">
+              <div class="value">342 km</div>
+              <div class="label">Range</div>
+            </div>
+            <div class="stat">
+              <div class="value">75 kW</div>
+              <div class="label">Max Power</div>
+            </div>
+            <div class="stat">
+              <div class="value">3.2h</div>
+              <div class="label">Full Charge</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Energy Consumption -->
+    <div class="consumption-card" data-aos="fade-left">
+      <div class="card-header">
+        <h2><i class="fas fa-chart-line"></i> Energy Consumption</h2>
+        <div class="time-range">
+          <button class="time-btn active" onclick="changeConsumptionRange('hour')">Hour</button>
+          <button class="time-btn" onclick="changeConsumptionRange('day')">Day</button>
+        </div>
+      </div>
+      <div class="chart-container">
+        <canvas id="consumptionChart"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom Grid -->
+  <div class="bottom-grid">
+    <!-- Recent Trips -->
+    <div class="trip-card" data-aos="fade-up" data-aos-delay="100">
+      <div class="card-header">
+        <h2><i class="fas fa-route"></i> Recent Trips</h2>
+        <a href="#" class="view-all-btn">View All <i class="fas fa-arrow-right"></i></a>
+      </div>
+      <div class="trip-list">
+        <div class="trip-item" onclick="showTripDetails('Home to Office')">
+          <div class="trip-icon">
+            <i class="fas fa-home"></i>
+          </div>
+          <div class="trip-details">
+            <h4>Home to Office</h4>
+            <p><i class="fas fa-circle"></i> 8:30 AM · Today</p>
+          </div>
+          <div class="trip-stats">
+            <div class="distance">12.5 km</div>
+            <div class="consumption">2.3 kWh</div>
+          </div>
+        </div>
+        <div class="trip-item" onclick="showTripDetails('Grocery Store')">
+          <div class="trip-icon">
+            <i class="fas fa-shopping-cart"></i>
+          </div>
+          <div class="trip-details">
+            <h4>Grocery Store</h4>
+            <p><i class="fas fa-circle"></i> 6:15 PM · Yesterday</p>
+          </div>
+          <div class="trip-stats">
+            <div class="distance">8.2 km</div>
+            <div class="consumption">1.5 kWh</div>
+          </div>
+        </div>
+        <div class="trip-item" onclick="showTripDetails('Dinner with Family')">
+          <div class="trip-icon">
+            <i class="fas fa-utensils"></i>
+          </div>
+          <div class="trip-details">
+            <h4>Dinner with Family</h4>
+            <p><i class="fas fa-circle"></i> 7:30 PM · Yesterday</p>
+          </div>
+          <div class="trip-stats">
+            <div class="distance">15.7 km</div>
+            <div class="consumption">2.8 kWh</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Charging Stations -->
+    <div class="stations-card" data-aos="fade-up" data-aos-delay="200">
+      <div class="card-header">
+        <h2><i class="fas fa-charging-station"></i> Nearby Stations</h2>
+        <a href="#" class="view-all-btn">View Map <i class="fas fa-map-marked-alt"></i></a>
+      </div>
+      <div class="stations-list">
+        <div class="station-item" onclick="showStationDetails('EV Power Hub')">
+          <span class="station-status available"></span>
+          <div class="station-info">
+            <h4>EV Power Hub</h4>
+            <p><i class="fas fa-bolt"></i> 150 kW · 4 available</p>
+          </div>
+          <span class="station-distance">1.2 km</span>
+        </div>
+        <div class="station-item" onclick="showStationDetails('Green Charge')">
+          <span class="station-status busy"></span>
+          <div class="station-info">
+            <h4>Green Charge</h4>
+            <p><i class="fas fa-bolt"></i> 50 kW · 2/4 busy</p>
+          </div>
+          <span class="station-distance">2.5 km</span>
+        </div>
+        <div class="station-item" onclick="showStationDetails('FastCharge Plus')">
+          <span class="station-status available"></span>
+          <div class="station-info">
+            <h4>FastCharge Plus</h4>
+            <p><i class="fas fa-bolt"></i> 350 kW · 6 available</p>
+          </div>
+          <span class="station-distance">3.8 km</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Efficiency Stats -->
+    <div class="efficiency-card" data-aos="fade-up" data-aos-delay="300">
+      <div class="card-header">
+        <h2><i class="fas fa-tachometer-alt"></i> Efficiency Stats</h2>
+      </div>
+      <div class="efficiency-grid">
+        <div class="efficiency-item" onclick="showEfficiencyDetail('co2')">
+          <i class="fas fa-leaf"></i>
+          <div class="value">156 kg</div>
+          <div class="label">CO₂ Saved</div>
+        </div>
+        <div class="efficiency-item" onclick="showEfficiencyDetail('cost')">
+          <i class="fas fa-dollar-sign"></i>
+          <div class="value">$8.50</div>
+          <div class="label">Saved Today</div>
+        </div>
+        <div class="efficiency-item" onclick="showEfficiencyDetail('consumption')">
+          <i class="fas fa-battery-quarter"></i>
+          <div class="value">18.2 kWh</div>
+          <div class="label">Per 100km</div>
+        </div>
+        <div class="efficiency-item" onclick="showEfficiencyDetail('score')">
+          <i class="fas fa-star"></i>
+          <div class="value">98%</div>
+          <div class="label">Eco Score</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Recent Activity -->
+  <div class="activity-card" data-aos="fade-up">
+    <div class="card-header">
+      <h2><i class="fas fa-history"></i> Recent Activity</h2>
+      <a href="#" class="view-all-btn">View All <i class="fas fa-arrow-right"></i></a>
+    </div>
+    <div class="activity-list">
+      <div class="activity-item" onclick="showActivityDetails('charging')">
+        <div class="activity-icon">
+          <i class="fas fa-charging-station"></i>
+        </div>
+        <div class="activity-details">
+          <h4>Charging Started</h4>
+          <p>EV Power Hub · 45 kW</p>
+        </div>
+        <div class="activity-time">2 hours ago</div>
+      </div>
+      <div class="activity-item" onclick="showActivityDetails('trip')">
+        <div class="activity-icon">
+          <i class="fas fa-map-marker-alt"></i>
+        </div>
+        <div class="activity-details">
+          <h4>Trip Completed</h4>
+          <p>Home to Office · 12.5 km</p>
+        </div>
+        <div class="activity-time">5 hours ago</div>
+      </div>
+      <div class="activity-item" onclick="showActivityDetails('precondition')">
+        <div class="activity-icon">
+          <i class="fas fa-cloud-sun"></i>
+        </div>
+        <div class="activity-details">
+          <h4>Preconditioning</h4>
+          <p>Cabin cooled to 22°C</p>
+        </div>
+        <div class="activity-time">7 hours ago</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quick Actions -->
+  <div class="actions-card" data-aos="fade-up">
+    <div class="card-header">
+      <h2><i class="fas fa-bolt"></i> Quick Actions</h2>
+    </div>
+    <div class="actions-grid">
+      <button class="action-btn" onclick="quickAction('charge')">
+        <i class="fas fa-play-circle"></i>
+        <span>Start Charging</span>
+      </button>
+      <button class="action-btn" onclick="quickAction('precondition')">
+        <i class="fas fa-snowflake"></i>
+        <span>Precondition</span>
+      </button>
+      <button class="action-btn" onclick="quickAction('find')">
+        <i class="fas fa-map-marked-alt"></i>
+        <span>Find Station</span>
+      </button>
+      <button class="action-btn" onclick="quickAction('schedule')">
+        <i class="fas fa-calendar-alt"></i>
+        <span>Schedule</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="dashboard-footer">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h4><i class="fas fa-bolt"></i> Stackly EV</h4>
+        <p style="color: var(--gray); font-size: 0.9rem; margin-bottom: 15px;">Experience the future of electric mobility with our advanced EV technology.</p>
+        <div class="footer-contact">
+          <p><i class="fas fa-map-marker-alt"></i> Salem, Tamil Nadu</p>
+          <p><i class="fas fa-phone-alt"></i> +91 80565 *****</p>
+          <p><i class="fas fa-envelope"></i> hello@stackly.io</p>
+        </div>
+        <div class="footer-social">
+          <a href="404.html"><i class="fab fa-facebook-f"></i></a>
+          <a href="404.html"><i class="fab fa-twitter"></i></a>
+          <a href="404.html"><i class="fab fa-instagram"></i></a>
+          <a href="404.html"><i class="fab fa-youtube"></i></a>
+          <a href="404.html"><i class="fab fa-linkedin-in"></i></a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4><i class="fas fa-link"></i> Quick Links</h4>
+        <ul>
+          <li><a href="index.html"><i class="fas fa-chevron-right"></i> Home</a></li>
+          <li><a href="models.html"><i class="fas fa-chevron-right"></i> Models</a></li>
+          <li><a href="technology.html"><i class="fas fa-chevron-right"></i> Technology</a></li>
+          <li><a href="about.html"><i class="fas fa-chevron-right"></i> About</a></li>
+          <li><a href="contact.html"><i class="fas fa-chevron-right"></i> Contact</a></li>
+          <li><a href="Dashboard.html"><i class="fas fa-chevron-right"></i> Dashboard</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4><i class="fas fa-headset"></i> Support</h4>
+        <ul>
+          <li><a href="404.html"><i class="fas fa-chevron-right"></i> Help Center</a></li>
+          <li><a href="404.html"><i class="fas fa-chevron-right"></i> FAQ</a></li>
+          <li><a href="404.html"><i class="fas fa-chevron-right"></i> Contact Support</a></li>
+          <li><a href="404.html"><i class="fas fa-chevron-right"></i> Service Centers</a></li>
+          <li><a href="404.html"><i class="fas fa-chevron-right"></i> Software Updates</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4><i class="fas fa-file-alt"></i> Legal</h4>
+        <ul>
+          <li><a href="404.html"><i class="fas fa-chevron-right"></i> Privacy Policy</a></li>
+          <li><a href="404.html"><i class="fas fa-chevron-right"></i> Terms of Service</a></li>
+          <li><a href="404.html"><i class="fas fa-chevron-right"></i> Cookie Policy</a></li>
+          <li><a href="404.html"><i class="fas fa-chevron-right"></i> Data Security</a></li>
+          <li><a href="404.html"><i class="fas fa-chevron-right"></i> Compliance</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p><i class="fas fa-bolt"></i> 2025 Stackly EV · All rights reserved · Made with <i class="fas fa-heart"></i> in Salem · v2.5.0</p>
+    </div>
+  </footer>
+</div>
+
+<!-- Modal -->
+<div class="modal" id="actionModal">
+  <div class="modal-content">
+    <i class="fas fa-check-circle"></i>
+    <h3 id="modalTitle">Action Completed</h3>
+    <p id="modalMessage">Your action has been successfully processed.</p>
+    <button class="modal-btn" onclick="closeModal()">OK</button>
+  </div>
+</div>
+
+<!-- Scripts -->
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+  // Initialize AOS
+  AOS.init({
+    duration: 800,
+    once: true,
+    offset: 100
+  });
+
+  // Battery Chart
+  const batteryCtx = document.getElementById('batteryChart').getContext('2d');
+  const batteryChart = new Chart(batteryCtx, {
+    type: 'doughnut',
+    data: {
+      datasets: [{
+        data: [78, 22],
+        backgroundColor: [
+          'rgba(67, 97, 238, 1)',
+          'rgba(230, 230, 230, 0.3)'
+        ],
+        borderWidth: 0,
+        borderRadius: 10,
+        spacing: 5
+      }]
+    },
+    options: {
+      cutout: '80%',
+      responsive: true,
+      maintainAspectRatio: true,
+      plugins: {
+        legend: { display: false },
+        tooltip: { enabled: false }
+      }
+    }
+  });
+
+  // Consumption Chart
+  const consumptionCtx = document.getElementById('consumptionChart').getContext('2d');
+  const consumptionChart = new Chart(consumptionCtx, {
+    type: 'line',
+    data: {
+      labels: ['00:00', '04:00', '08:00', '12:00', '16:00', '20:00', '23:00'],
+      datasets: [{
+        label: 'Energy Consumption (kWh)',
+        data: [12, 8, 15, 18, 14, 22, 10],
+        borderColor: '#4361ee',
+        backgroundColor: 'rgba(67, 97, 238, 0.1)',
+        borderWidth: 3,
+        tension: 0.4,
+        fill: true,
+        pointBackgroundColor: '#f72585',
+        pointBorderColor: 'white',
+        pointBorderWidth: 2,
+        pointRadius: 4,
+        pointHoverRadius: 6
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: {
+        legend: { display: false }
+      },
+      scales: {
+        y: {
+          beginAtZero: true,
+          grid: { color: 'rgba(0, 0, 0, 0.05)' },
+          ticks: { color: '#64748b' }
+        },
+        x: {
+          grid: { display: false },
+          ticks: { color: '#64748b' }
+        }
+      }
+    }
+  });
+
+  // Mobile menu toggle
+  function toggleMenu() {
+    const menu = document.getElementById('menu');
+    const overlay = document.querySelector('.menu-overlay');
+    
+    menu.classList.toggle('active');
+    
+    if (menu.classList.contains('active')) {
+      document.body.style.overflow = 'hidden';
+      overlay.classList.add('active');
+    } else {
+      document.body.style.overflow = 'auto';
+      overlay.classList.remove('active');
+    }
+  }
+
+  // Toggle dropdown on mobile
+  function toggleDropdown(event) {
+    if (window.innerWidth <= 768) {
+      event.preventDefault();
+      const dropdown = event.currentTarget.closest('.home-dropdown');
+      dropdown.classList.toggle('active');
+    }
+  }
+
+  // Close menu when clicking on a link
+  document.querySelectorAll('#menu a').forEach(link => {
+    link.addEventListener('click', (e) => {
+      if (window.innerWidth <= 768) {
+        if (link.closest('.dropdown-toggle')) {
+          e.preventDefault();
+          const dropdown = document.querySelector('.home-dropdown');
+          dropdown.classList.toggle('active');
+          return;
+        }
+        
+        const menu = document.getElementById('menu');
+        const overlay = document.querySelector('.menu-overlay');
+        menu.classList.remove('active');
+        overlay.classList.remove('active');
+        document.body.style.overflow = 'auto';
+      }
+    });
+  });
+
+  // Filter Functions
+  function filterData(period) {
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.classList.remove('active');
+    });
+    event.target.classList.add('active');
+    
+    const batteryLevel = document.getElementById('batteryLevel');
+    const range = document.getElementById('drivingRange');
+    const consumption = document.getElementById('avgConsumption');
+    const time = document.getElementById('drivingTime');
+    
+    switch(period) {
+      case 'today':
+        batteryLevel.textContent = '78%';
+        range.textContent = '342 km';
+        consumption.textContent = '18.5 kWh';
+        time.textContent = '2h 15m';
+        break;
+      case 'week':
+        batteryLevel.textContent = '72%';
+        range.textContent = '315 km';
+        consumption.textContent = '19.2 kWh';
+        time.textContent = '15h 30m';
+        break;
+      case 'month':
+        batteryLevel.textContent = '68%';
+        range.textContent = '298 km';
+        consumption.textContent = '20.1 kWh';
+        time.textContent = '62h 45m';
+        break;
+      case 'year':
+        batteryLevel.textContent = '65%';
+        range.textContent = '285 km';
+        consumption.textContent = '21.3 kWh';
+        time.textContent = '745h 20m';
+        break;
+    }
+    
+    batteryChart.data.datasets[0].data = [parseInt(batteryLevel.textContent), 100 - parseInt(batteryLevel.textContent)];
+    batteryChart.update();
+    showModal('Filter Applied', `Showing data for ${period}`);
+  }
+
+  function applyDateFilter() {
+    const startDate = document.getElementById('startDate').value;
+    const endDate = document.getElementById('endDate').value;
+    showModal('Date Range Applied', `Showing data from ${startDate} to ${endDate}`);
+  }
+
+  function changeTimeRange(range) {
+    document.querySelectorAll('.time-btn').forEach(btn => {
+      btn.classList.remove('active');
+    });
+    event.target.classList.add('active');
+    showModal('Time Range Changed', `Showing ${range} data`);
+  }
+
+  function changeConsumptionRange(range) {
+    let newData, newLabels;
+    
+    if (range === 'hour') {
+      newLabels = ['00:00', '04:00', '08:00', '12:00', '16:00', '20:00', '23:00'];
+      newData = [12, 8, 15, 18, 14, 22, 10];
+    } else {
+      newLabels = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+      newData = [85, 92, 78, 88, 95, 110, 75];
+    }
+    
+    consumptionChart.data.labels = newLabels;
+    consumptionChart.data.datasets[0].data = newData;
+    consumptionChart.update();
+    showModal('Consumption Range', `Showing ${range}ly data`);
+  }
+
+  // Action Functions
+  function quickAction(action) {
+    let title, message;
+    switch(action) {
+      case 'charge':
+        title = 'Charging Started';
+        message = 'Your vehicle is now charging at 45 kW';
+        break;
+      case 'precondition':
+        title = 'Preconditioning Activated';
+        message = 'Cabin temperature set to 22°C';
+        break;
+      case 'find':
+        title = 'Finding Stations';
+        message = 'Searching for nearby charging stations...';
+        break;
+      case 'schedule':
+        title = 'Schedule Set';
+        message = 'Charging scheduled for 10:00 PM';
+        break;
+    }
+    showModal(title, message);
+  }
+
+  function showNotification() {
+    showModal('Notifications', 'You have 3 new notifications');
+  }
+
+  function showProfile() {
+    showModal('Profile', 'John Driver · Premium Member');
+  }
+
+  function showStatDetail(stat) {
+    let title, message;
+    switch(stat) {
+      case 'battery':
+        title = 'Battery Details';
+        message = '78% remaining · 92% health · Optimal temperature';
+        break;
+      case 'range':
+        title = 'Range Details';
+        message = '342 km remaining · Eco mode active';
+        break;
+      case 'consumption':
+        title = 'Consumption Details';
+        message = '18.5 kWh average · 15% below normal';
+        break;
+      case 'time':
+        title = 'Driving Time';
+        message = '2h 15m today · 15h 30m this week';
+        break;
+    }
+    showModal(title, message);
+  }
+
+  function showTripDetails(trip) {
+    showModal('Trip Details', `Viewing details for: ${trip}`);
+  }
+
+  function showStationDetails(station) {
+    showModal('Station Details', `${station} · Check availability and pricing`);
+  }
+
+  function showEfficiencyDetail(type) {
+    let title, message;
+    switch(type) {
+      case 'co2':
+        title = 'CO₂ Savings';
+        message = 'You\'ve saved 156 kg of CO₂ this month';
+        break;
+      case 'cost':
+        title = 'Cost Savings';
+        message = 'Saved $8.50 today compared to gas';
+        break;
+      case 'consumption':
+        title = 'Efficiency Rating';
+        message = '18.2 kWh/100km · Excellent efficiency';
+        break;
+      case 'score':
+        title = 'Eco Score';
+        message = '98% · Top 5% of drivers';
+        break;
+    }
+    showModal(title, message);
+  }
+
+  function showActivityDetails(activity) {
+    let title, message;
+    switch(activity) {
+      case 'charging':
+        title = 'Charging Session';
+        message = '45 kW · 2 hours ago · 78% complete';
+        break;
+      case 'trip':
+        title = 'Trip Details';
+        message = 'Home to Office · 12.5 km · 2.3 kWh';
+        break;
+      case 'precondition':
+        title = 'Preconditioning';
+        message = 'Cabin cooled to 22°C at 7:30 AM';
+        break;
+    }
+    showModal(title, message);
+  }
+
+  // Modal Functions
+  function showModal(title, message) {
+    document.getElementById('modalTitle').textContent = title;
+    document.getElementById('modalMessage').textContent = message;
+    document.getElementById('actionModal').classList.add('active');
+  }
+
+  function closeModal() {
+    document.getElementById('actionModal').classList.remove('active');
+  }
+
+  // Close modal when clicking outside
+  window.onclick = function(event) {
+    const modal = document.getElementById('actionModal');
+    if (event.target == modal) {
+      closeModal();
+    }
+  }
+
+  // Simulate real-time updates
+  setInterval(() => {
+    const battery = Math.floor(Math.random() * 5 + 75);
+    const range = Math.floor(Math.random() * 20 + 330);
+    
+    document.getElementById('batteryLevel').textContent = battery + '%';
+    document.getElementById('drivingRange').textContent = range + ' km';
+    
+    batteryChart.data.datasets[0].data = [battery, 100 - battery];
+    batteryChart.update();
+  }, 30000);
+</script>
+
+</body>
+</html>

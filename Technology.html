@@ -1,0 +1,1956 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+  <title>Stackly EV | Technology</title>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+  <!-- AOS Animation Library -->
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+      width: 100%;
+    }
+
+    body {
+      background: #0a0f1a;
+      color: white;
+      overflow-x: hidden;
+      width: 100%;
+      position: relative;
+    }
+
+    /* ========== ENHANCED TECH ANIME BACKGROUND ========== */
+    .anime-bg {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -2;
+      background: linear-gradient(135deg, #0a0f1a 0%, #1a2639 50%, #0f1a2f 100%);
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    /* Digital circuit pattern */
+    .anime-bg .circuits {
+      position: absolute;
+      width: 200%;
+      height: 200%;
+      background: 
+        repeating-linear-gradient(90deg, transparent, transparent 30px, rgba(0, 255, 255, 0.03) 30px, rgba(100, 100, 255, 0.05) 32px, transparent 35px),
+        repeating-linear-gradient(0deg, transparent, transparent 30px, rgba(255, 0, 255, 0.03) 30px, rgba(0, 255, 255, 0.05) 32px, transparent 35px);
+      transform: rotate(15deg);
+      animation: circuitMove 30s linear infinite;
+    }
+
+    /* Floating data particles */
+    .anime-bg .data-particles {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+    }
+
+    .anime-bg .data-particles span {
+      position: absolute;
+      width: 2px;
+      height: 2px;
+      background: #00ffff;
+      border-radius: 50%;
+      box-shadow: 0 0 15px #00ffff, 0 0 30px #ff00ff;
+      animation: dataFloat 15s linear infinite;
+      opacity: 0.5;
+    }
+
+    /* Binary rain effect */
+    .anime-bg .binary {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      font-family: monospace;
+      color: rgba(0, 255, 255, 0.1);
+      font-size: 14px;
+      line-height: 1;
+      white-space: nowrap;
+      animation: binaryRain 40s linear infinite;
+      pointer-events: none;
+    }
+
+    /* Glowing tech orbs */
+    .anime-bg .tech-orbs {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+    }
+
+    .anime-bg .tech-orbs div {
+      position: absolute;
+      width: 250px;
+      height: 250px;
+      border-radius: 50%;
+      filter: blur(60px);
+      animation: techOrbFloat 20s ease-in-out infinite;
+    }
+
+    .tech-orbs div:nth-child(1) {
+      top: 10%;
+      left: 5%;
+      background: radial-gradient(circle, #ff3366 0%, transparent 80%);
+      opacity: 0.25;
+    }
+    .tech-orbs div:nth-child(2) {
+      top: 60%;
+      right: 10%;
+      background: radial-gradient(circle, #3366ff 0%, transparent 80%);
+      opacity: 0.25;
+      animation-delay: -7s;
+    }
+    .tech-orbs div:nth-child(3) {
+      bottom: 15%;
+      left: 15%;
+      background: radial-gradient(circle, #33ff99 0%, transparent 80%);
+      opacity: 0.2;
+      animation-delay: -14s;
+    }
+    .tech-orbs div:nth-child(4) {
+      top: 40%;
+      right: 20%;
+      background: radial-gradient(circle, #ff9933 0%, transparent 80%);
+      opacity: 0.2;
+      animation-delay: -21s;
+    }
+
+    /* Particle positions */
+    .data-particles span:nth-child(1) { left: 5%; animation-duration: 10s; }
+    .data-particles span:nth-child(2) { left: 15%; animation-duration: 14s; }
+    .data-particles span:nth-child(3) { left: 25%; animation-duration: 12s; }
+    .data-particles span:nth-child(4) { left: 35%; animation-duration: 16s; }
+    .data-particles span:nth-child(5) { left: 45%; animation-duration: 11s; }
+    .data-particles span:nth-child(6) { left: 55%; animation-duration: 15s; }
+    .data-particles span:nth-child(7) { left: 65%; animation-duration: 13s; }
+    .data-particles span:nth-child(8) { left: 75%; animation-duration: 17s; }
+    .data-particles span:nth-child(9) { left: 85%; animation-duration: 12.5s; }
+    .data-particles span:nth-child(10) { left: 95%; animation-duration: 14.5s; }
+    .data-particles span:nth-child(11) { left: 10%; animation-duration: 13.5s; }
+    .data-particles span:nth-child(12) { left: 20%; animation-duration: 15.5s; }
+    .data-particles span:nth-child(13) { left: 30%; animation-duration: 11.5s; }
+    .data-particles span:nth-child(14) { left: 40%; animation-duration: 14.2s; }
+    .data-particles span:nth-child(15) { left: 50%; animation-duration: 16.2s; }
+
+    @keyframes circuitMove {
+      0% { transform: rotate(15deg) translate(0, 0); }
+      100% { transform: rotate(15deg) translate(-50px, -50px); }
+    }
+
+    @keyframes dataFloat {
+      0% {
+        transform: translateY(100vh) translateX(-30px) scale(1);
+        opacity: 0;
+      }
+      10% { opacity: 0.7; }
+      90% { opacity: 0.7; }
+      100% {
+        transform: translateY(-20vh) translateX(30px) scale(0.3);
+        opacity: 0;
+      }
+    }
+
+    @keyframes binaryRain {
+      0% { transform: translateY(-100%); }
+      100% { transform: translateY(100%); }
+    }
+
+    @keyframes techOrbFloat {
+      0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.2; }
+      33% { transform: translate(50px, -50px) scale(1.3); opacity: 0.3; }
+      66% { transform: translate(-40px, 40px) scale(0.8); opacity: 0.2; }
+    }
+
+    /* ========== HEADER - PERFECTLY ALIGNED ========== */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 5%;
+      position: fixed;
+      width: 100%;
+      background: rgba(10, 20, 35, 0.95);
+      backdrop-filter: blur(12px);
+      z-index: 1000;
+      border-bottom: 1px solid rgba(0, 255, 255, 0.2);
+      top: 0;
+      left: 0;
+      right: 0;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+    }
+
+    .logo a {
+      font-size: clamp(20px, 4vw, 26px);
+      font-weight: 700;
+      color: #00ffff;
+      text-decoration: none;
+      letter-spacing: 0.5px;
+      text-shadow: 0 0 10px rgba(0, 255, 255, 0.5);
+      white-space: nowrap;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .logo a::before {
+      content: "⚡";
+      font-size: 1.2em;
+      color: #ff00ff;
+      animation: logoPulse 2s infinite;
+    }
+
+    @keyframes logoPulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.8; transform: scale(1.1); }
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 24px;
+      margin: 0;
+      padding: 0;
+      align-items: center;
+    }
+
+    nav ul li {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    nav ul li a {
+      text-decoration: none;
+      color: white;
+      font-weight: 500;
+      transition: 0.3s;
+      position: relative;
+      font-size: clamp(13px, 1.6vw, 15px);
+      white-space: nowrap;
+      padding: 8px 0;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    nav ul li a::after {
+      content: '';
+      position: absolute;
+      width: 0%;
+      height: 2px;
+      bottom: 0;
+      left: 0;
+      background: linear-gradient(90deg, #00ffff, #ff00ff);
+      transition: 0.3s;
+      box-shadow: 0 0 10px #00ffff;
+    }
+
+    nav ul li a:hover {
+      color: #00ffff;
+    }
+
+    nav ul li a:hover::after {
+      width: 100%;
+    }
+
+    nav ul li a.active {
+      color: #00ffff;
+    }
+
+    nav ul li a.active::after {
+      width: 100%;
+    }
+
+    /* Special styling for signup list item */
+    .signup-li {
+      margin-left: 8px;
+    }
+
+    .signup-li a {
+      padding: 0 !important;
+    }
+
+    .signup-li a::after {
+      display: none !important;
+    }
+
+    /* Sign Up Button Style */
+    .signup-btn {
+      background: linear-gradient(135deg, #00ffff, #ff00ff);
+      color: #0a0f1a !important;
+      padding: 10px 24px !important;
+      border-radius: 50px;
+      font-weight: 700 !important;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      font-size: 0.9rem !important;
+      box-shadow: 0 4px 15px rgba(0, 255, 255, 0.4);
+      transition: all 0.3s ease !important;
+      position: relative;
+      overflow: hidden;
+      border: 2px solid transparent;
+      background-size: 200% 200%;
+      animation: gradientShift 3s ease infinite;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      white-space: nowrap;
+    }
+
+    .signup-btn::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+      transition: 0.5s;
+    }
+
+    .signup-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(255, 0, 255, 0.5);
+      border-color: white;
+    }
+
+    .signup-btn:hover::before {
+      left: 100%;
+    }
+
+    .signup-btn i {
+      font-size: 0.9rem;
+      animation: boltPulse 1.5s infinite;
+    }
+
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    @keyframes boltPulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.2); opacity: 0.8; }
+    }
+
+    /* Dropdown menu */
+    .home-dropdown {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .dropdown-toggle {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      padding-right: 5px;
+    }
+
+    .dropdown-toggle i {
+      font-size: 11px;
+      transition: transform 0.3s;
+    }
+
+    .home-dropdown:hover .dropdown-toggle i {
+      transform: rotate(180deg);
+    }
+
+    .dropdown-menu {
+      position: absolute;
+      top: calc(100% + 10px);
+      left: 0;
+      background: rgba(15, 30, 45, 0.95);
+      backdrop-filter: blur(12px);
+      border-radius: 8px;
+      padding: 8px 0;
+      min-width: 130px;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(-10px);
+      transition: all 0.3s ease;
+      border: 1px solid rgba(0, 255, 255, 0.2);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+      z-index: 1001;
+    }
+
+    .home-dropdown:hover .dropdown-menu {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    .dropdown-menu a {
+      display: block;
+      padding: 10px 20px;
+      color: #e0f0ff;
+      text-decoration: none;
+      font-size: 13px;
+      transition: 0.3s;
+      white-space: nowrap;
+      border: none;
+    }
+
+    .dropdown-menu a:hover {
+      background: linear-gradient(90deg, rgba(0, 255, 255, 0.1), rgba(255, 0, 255, 0.1));
+      color: #00ffff;
+      padding-left: 25px;
+    }
+
+    .dropdown-menu a::after {
+      display: none;
+    }
+
+    .menu-btn {
+      display: none;
+      font-size: 26px;
+      cursor: pointer;
+      color: #00ffff;
+      z-index: 1001;
+      line-height: 1;
+      padding: 5px;
+      margin-left: 10px;
+    }
+
+    /* Mobile menu header */
+    .mobile-menu-header {
+      display: none;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 20px;
+      border-bottom: 1px solid rgba(0, 255, 255, 0.2);
+      margin-bottom: 10px;
+      background: rgba(0, 0, 0, 0.2);
+    }
+
+    .mobile-menu-title {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: #00ffff;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .close-menu-btn {
+      background: none;
+      border: none;
+      color: white;
+      font-size: 1.5rem;
+      cursor: pointer;
+      padding: 0 5px;
+      line-height: 1;
+      transition: opacity 0.3s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .close-menu-btn:hover {
+      opacity: 0.7;
+      color: #00ffff;
+    }
+
+    /* Menu overlay */
+    .menu-overlay {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.7);
+      z-index: 999;
+      opacity: 0;
+      transition: opacity 0.3s ease-in-out;
+    }
+
+    .menu-overlay.active {
+      display: block;
+      opacity: 1;
+    }
+
+    /* ========== PAGE HEADER ========== */
+    .page-header {
+      padding: 120px 5% 60px;
+      text-align: center;
+      background: linear-gradient(135deg, rgba(0, 40, 60, 0.7), rgba(40, 10, 50, 0.7));
+      backdrop-filter: blur(4px);
+      margin-top: 0;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .page-header h1 {
+      font-size: clamp(2rem, 8vw, 5rem);
+      font-weight: 800;
+      background: linear-gradient(135deg, #00ffff, #ff00ff, #ffff00, #00ffff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      background-size: 300% 300%;
+      margin-bottom: 20px;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      animation: titleGradient 6s ease infinite, titleGlow 3s infinite alternate;
+    }
+
+    @keyframes titleGradient {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    @keyframes titleGlow {
+      0% { filter: drop-shadow(0 0 20px rgba(0, 255, 255, 0.5)); }
+      100% { filter: drop-shadow(0 0 40px rgba(255, 0, 255, 0.5)); }
+    }
+
+    .page-header p {
+      font-size: clamp(0.9rem, 2.5vw, 1.3rem);
+      color: #e0f0ff;
+      max-width: 800px;
+      margin: 0 auto;
+      line-height: 1.6;
+      background: rgba(0, 0, 0, 0.3);
+      padding: 12px 20px;
+      border-radius: 60px;
+      backdrop-filter: blur(4px);
+      border: 1px solid rgba(0, 255, 255, 0.2);
+    }
+
+    /* ========== TECH FEATURES SECTION ========== */
+    .tech-features {
+      padding: 60px 5%;
+      background: rgba(10, 20, 35, 0.6);
+      backdrop-filter: blur(4px);
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: clamp(1.8rem, 5vw, 3rem);
+      margin-bottom: 40px;
+      color: white;
+      padding: 0 15px;
+    }
+
+    .section-title span {
+      background: linear-gradient(135deg, #00ffff, #ff00ff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .tech-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 25px;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .tech-card {
+      background: linear-gradient(145deg, rgba(20, 35, 55, 0.8), rgba(10, 20, 35, 0.9));
+      border-radius: 30px;
+      padding: 30px 20px;
+      text-align: center;
+      border: 1px solid rgba(0, 255, 255, 0.2);
+      backdrop-filter: blur(8px);
+      transition: 0.4s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .tech-card::before {
+      content: '';
+      position: absolute;
+      top: -2px;
+      left: -2px;
+      right: -2px;
+      bottom: -2px;
+      background: linear-gradient(45deg, #00ffff, #ff00ff, #ffff00, #00ffff);
+      border-radius: 32px;
+      z-index: -1;
+      opacity: 0;
+      transition: 0.4s;
+      background-size: 300% 300%;
+    }
+
+    .tech-card:hover {
+      transform: translateY(-10px);
+    }
+
+    .tech-card:hover::before {
+      opacity: 0.5;
+      animation: borderRotate 3s linear infinite;
+    }
+
+    @keyframes borderRotate {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .tech-icon {
+      width: 80px;
+      height: 80px;
+      margin: 0 auto 20px;
+      background: linear-gradient(135deg, rgba(0, 255, 255, 0.2), rgba(255, 0, 255, 0.2));
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.5rem;
+      color: #00ffff;
+      border: 2px solid rgba(0, 255, 255, 0.3);
+      transition: 0.4s;
+    }
+
+    .tech-card:hover .tech-icon {
+      transform: scale(1.1) rotate(360deg);
+      border-color: #00ffff;
+      box-shadow: 0 0 30px rgba(0, 255, 255, 0.5);
+    }
+
+    .tech-card h3 {
+      font-size: 1.5rem;
+      margin-bottom: 12px;
+      background: linear-gradient(135deg, #00ffff, #ff00ff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .tech-card p {
+      color: #b0d0ff;
+      line-height: 1.6;
+      margin-bottom: 15px;
+      font-size: 0.95rem;
+    }
+
+    .tech-stats {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      margin-top: 15px;
+      flex-wrap: wrap;
+    }
+
+    .tech-stats .stat {
+      text-align: center;
+      min-width: 70px;
+    }
+
+    .tech-stats .stat .value {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #00ffff;
+    }
+
+    .tech-stats .stat .label {
+      font-size: 0.75rem;
+      opacity: 0.7;
+    }
+
+    /* ========== BATTERY TECHNOLOGY SECTION ========== */
+    .battery-section {
+      padding: 60px 5%;
+      background: linear-gradient(135deg, rgba(0, 30, 50, 0.8), rgba(30, 0, 50, 0.8));
+      backdrop-filter: blur(4px);
+      border-top: 1px solid rgba(0, 255, 255, 0.2);
+      border-bottom: 1px solid rgba(255, 0, 255, 0.2);
+    }
+
+    .battery-container {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 40px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .battery-content {
+      flex: 1 1 400px;
+      min-width: 280px;
+    }
+
+    .battery-content h2 {
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      margin-bottom: 20px;
+      background: linear-gradient(135deg, #00ffff, #ff00ff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .battery-content p {
+      color: #d0e0ff;
+      line-height: 1.7;
+      margin-bottom: 25px;
+      font-size: 1rem;
+    }
+
+    .battery-specs {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 15px;
+    }
+
+    .battery-spec-item {
+      background: rgba(255, 255, 255, 0.05);
+      padding: 15px;
+      border-radius: 15px;
+      border: 1px solid rgba(0, 255, 255, 0.2);
+    }
+
+    .battery-spec-item .label {
+      font-size: 0.85rem;
+      color: #a0c0ff;
+      margin-bottom: 5px;
+    }
+
+    .battery-spec-item .value {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #00ffff;
+    }
+
+    .battery-spec-item .unit {
+      font-size: 0.8rem;
+      color: #ff00ff;
+    }
+
+    .battery-visual {
+      flex: 1 1 400px;
+      min-width: 280px;
+      height: 350px;
+    }
+
+    .battery-cell {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .battery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      width: 100%;
+      height: 100%;
+    }
+
+    .battery-grid .cell {
+      background: linear-gradient(145deg, rgba(0, 255, 255, 0.1), rgba(255, 0, 255, 0.1));
+      border-radius: 12px;
+      border: 2px solid rgba(0, 255, 255, 0.3);
+      animation: cellPulse 2s infinite;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .battery-grid .cell::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(0, 255, 255, 0.3), transparent);
+      animation: cellScan 3s infinite;
+    }
+
+    .battery-grid .cell:nth-child(1) { animation-delay: 0s; }
+    .battery-grid .cell:nth-child(2) { animation-delay: 0.3s; }
+    .battery-grid .cell:nth-child(3) { animation-delay: 0.6s; }
+    .battery-grid .cell:nth-child(4) { animation-delay: 0.9s; }
+    .battery-grid .cell:nth-child(5) { animation-delay: 1.2s; }
+    .battery-grid .cell:nth-child(6) { animation-delay: 1.5s; }
+    .battery-grid .cell:nth-child(7) { animation-delay: 1.8s; }
+    .battery-grid .cell:nth-child(8) { animation-delay: 2.1s; }
+    .battery-grid .cell:nth-child(9) { animation-delay: 2.4s; }
+
+    @keyframes cellPulse {
+      0%, 100% { opacity: 0.5; }
+      50% { opacity: 1; box-shadow: 0 0 15px #00ffff; }
+    }
+
+    @keyframes cellScan {
+      0% { left: -100%; }
+      100% { left: 200%; }
+    }
+
+    /* ========== CHARGING TECH SECTION ========== */
+    .charging-section {
+      padding: 60px 5%;
+      background: rgba(15, 25, 40, 0.8);
+      backdrop-filter: blur(4px);
+    }
+
+    .charging-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 25px;
+      max-width: 1200px;
+      margin: 30px auto 0;
+    }
+
+    .charging-card {
+      background: rgba(20, 30, 50, 0.7);
+      border-radius: 25px;
+      padding: 25px 20px;
+      text-align: center;
+      border: 1px solid rgba(0, 255, 255, 0.2);
+      transition: 0.4s;
+    }
+
+    .charging-card:hover {
+      transform: translateY(-8px);
+      border-color: #00ffff;
+      box-shadow: 0 15px 30px rgba(0, 255, 255, 0.2);
+    }
+
+    .charging-icon {
+      width: 70px;
+      height: 70px;
+      margin: 0 auto 15px;
+      background: linear-gradient(135deg, #00ffff, #ff00ff);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      color: white;
+    }
+
+    .charging-card h3 {
+      font-size: 1.5rem;
+      margin-bottom: 10px;
+      color: #00ffff;
+    }
+
+    .charging-card .speed {
+      font-size: 2rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, #00ffff, #ff00ff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin: 10px 0;
+    }
+
+    .charging-card p {
+      color: #b0d0ff;
+      line-height: 1.5;
+      font-size: 0.95rem;
+    }
+
+    /* ========== AI & SOFTWARE SECTION ========== */
+    .ai-section {
+      padding: 60px 5%;
+      background: linear-gradient(135deg, rgba(20, 0, 40, 0.8), rgba(0, 40, 40, 0.8));
+      backdrop-filter: blur(4px);
+      border-top: 1px solid rgba(255, 0, 255, 0.2);
+    }
+
+    .ai-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 40px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .ai-content {
+      flex: 1 1 400px;
+      min-width: 280px;
+    }
+
+    .ai-content h2 {
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      margin-bottom: 20px;
+      background: linear-gradient(135deg, #ff00ff, #00ffff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .ai-content p {
+      color: #d0e0ff;
+      line-height: 1.7;
+      margin-bottom: 25px;
+      font-size: 1rem;
+    }
+
+    .ai-features {
+      list-style: none;
+    }
+
+    .ai-features li {
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.95rem;
+    }
+
+    .ai-features li i {
+      width: 25px;
+      height: 25px;
+      background: linear-gradient(135deg, #00ffff, #ff00ff);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 0.8rem;
+      flex-shrink: 0;
+    }
+
+    .ai-visual {
+      flex: 1 1 400px;
+      min-width: 280px;
+      height: 350px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .ai-brain {
+      width: 280px;
+      height: 280px;
+      position: relative;
+    }
+
+    .ai-brain .circle {
+      position: absolute;
+      border-radius: 50%;
+      border: 2px solid rgba(0, 255, 255, 0.3);
+      animation: brainPulse 3s infinite;
+    }
+
+    .ai-brain .circle:nth-child(1) {
+      width: 100%;
+      height: 100%;
+      top: 0;
+      left: 0;
+    }
+    .ai-brain .circle:nth-child(2) {
+      width: 70%;
+      height: 70%;
+      top: 15%;
+      left: 15%;
+      animation-delay: 0.5s;
+    }
+    .ai-brain .circle:nth-child(3) {
+      width: 40%;
+      height: 40%;
+      top: 30%;
+      left: 30%;
+      animation-delay: 1s;
+    }
+    .ai-brain .core {
+      position: absolute;
+      width: 70px;
+      height: 70px;
+      background: radial-gradient(circle, #00ffff, #ff00ff);
+      border-radius: 50%;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      box-shadow: 0 0 40px rgba(0, 255, 255, 0.5);
+      animation: corePulse 2s infinite;
+    }
+
+    @keyframes brainPulse {
+      0%, 100% { transform: scale(1); opacity: 0.5; }
+      50% { transform: scale(1.1); opacity: 1; }
+    }
+
+    @keyframes corePulse {
+      0%, 100% { transform: translate(-50%, -50%) scale(1); }
+      50% { transform: translate(-50%, -50%) scale(1.2); }
+    }
+
+    /* ========== TECH SPECS TABLE - FULLY RESPONSIVE ========== */
+    .specs-section {
+      padding: 60px 5%;
+      background: rgba(10, 20, 30, 0.8);
+      backdrop-filter: blur(4px);
+    }
+
+    .specs-table {
+      max-width: 1000px;
+      margin: 0 auto;
+      background: rgba(20, 30, 45, 0.7);
+      border-radius: 25px;
+      overflow: hidden;
+      border: 1px solid rgba(0, 255, 255, 0.2);
+    }
+
+    .specs-row {
+      display: flex;
+      flex-wrap: wrap;
+      border-bottom: 1px solid rgba(0, 255, 255, 0.1);
+    }
+
+    .specs-row:last-child {
+      border-bottom: none;
+    }
+
+    .specs-cell {
+      flex: 1 1 200px;
+      padding: 15px 20px;
+      word-break: break-word;
+    }
+
+    .specs-cell.label {
+      background: rgba(0, 255, 255, 0.1);
+      font-weight: 600;
+      color: #00ffff;
+      min-width: 200px;
+    }
+
+    .specs-cell.value {
+      color: white;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .specs-cell.value i {
+      color: #00ffff;
+      margin-right: 5px;
+      flex-shrink: 0;
+    }
+
+    /* ========== FOOTER ========== */
+    footer {
+      background: #0a1420;
+      padding: 50px 5% 25px;
+      border-top: 3px solid rgba(0, 255, 255, 0.3);
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 30px;
+      max-width: 1400px;
+      margin: 0 auto 30px;
+    }
+
+    .footer-col {
+      width: 100%;
+    }
+
+    .footer-col h4 {
+      font-size: 1.2rem;
+      margin-bottom: 20px;
+      color: #00ffff;
+      letter-spacing: 1px;
+      text-align: left;
+    }
+
+    .footer-col ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .footer-col ul li {
+      margin-bottom: 10px;
+      text-align: left;
+    }
+
+    .footer-col ul li a {
+      color: #b0d0ff;
+      text-decoration: none;
+      transition: 0.3s;
+      font-size: 0.9rem;
+      display: inline-block;
+    }
+
+    .footer-col ul li a:hover {
+      color: #00ffff;
+      padding-left: 5px;
+    }
+
+    .footer-col p {
+      color: #b0d0ff;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      text-align: left;
+      font-size: 0.9rem;
+    }
+
+    .footer-col i {
+      color: #00ffff;
+      width: 20px;
+      text-align: center;
+    }
+
+    .social-icons {
+      display: flex;
+      gap: 12px;
+      margin-top: 15px;
+      justify-content: flex-start;
+      flex-wrap: wrap;
+    }
+
+    .social-icons a {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      background: rgba(0, 255, 255, 0.1);
+      border-radius: 50%;
+      color: #00ffff;
+      transition: 0.3s;
+      text-decoration: none;
+    }
+
+    .social-icons a i {
+      width: auto;
+      margin: 0;
+    }
+
+    .social-icons a:hover {
+      background: #00ffff;
+      color: #0a1420;
+      transform: translateY(-3px);
+    }
+
+    .footer-bottom {
+      text-align: center;
+      padding-top: 25px;
+      border-top: 1px solid rgba(0, 255, 255, 0.1);
+      color: #b0d0ff;
+      font-size: 0.9rem;
+    }
+
+    .footer-bottom i {
+      margin: 0 4px;
+    }
+
+    /* ========== RESPONSIVE MEDIA QUERIES ========== */
+    @media screen and (max-width: 992px) {
+      nav ul {
+        gap: 18px;
+      }
+      
+      .signup-btn {
+        padding: 8px 20px !important;
+        font-size: 0.85rem !important;
+      }
+
+      .footer-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 25px;
+      }
+      
+      .battery-specs {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      
+      /* Fix for specs table on tablet */
+      .specs-cell.label {
+        min-width: 180px;
+      }
+    }
+
+    @media screen and (max-width: 768px) {
+      .menu-btn {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      nav ul {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        flex-direction: column;
+        background: rgba(10, 25, 40, 0.98);
+        backdrop-filter: blur(15px);
+        width: 280px;
+        height: 100vh;
+        padding: 0;
+        transition: right 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        gap: 0;
+        border-left: 2px solid #00ffff;
+        z-index: 1000;
+        margin: 0;
+        overflow-y: auto;
+        box-shadow: -10px 0 30px rgba(0, 0, 0, 0.5);
+        align-items: stretch;
+      }
+
+      nav ul.active {
+        right: 0;
+      }
+
+      .mobile-menu-header {
+        display: flex;
+      }
+
+      nav ul li {
+        width: 100%;
+        opacity: 1;
+        transform: none;
+        margin: 0;
+        padding: 0 20px;
+      }
+
+      nav ul li a {
+        font-size: 1rem;
+        display: block;
+        padding: 12px 0;
+        border-bottom: 1px solid rgba(0, 255, 255, 0.1);
+        width: 100%;
+      }
+
+      nav ul li a::after {
+        display: none;
+      }
+
+      nav ul li a:hover {
+        background: rgba(0, 255, 255, 0.1);
+        color: #00ffff;
+        padding-left: 10px;
+      }
+
+      .signup-li {
+        margin: 15px 20px !important;
+        padding: 0 !important;
+      }
+
+      .signup-btn {
+        margin: 0 !important;
+        display: flex !important;
+        justify-content: center;
+        align-items: center;
+        width: 100%;
+        padding: 12px 20px !important;
+        font-size: 0.95rem !important;
+      }
+
+      /* Mobile dropdown */
+      .home-dropdown {
+        position: static;
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .dropdown-toggle {
+        display: flex !important;
+        justify-content: space-between;
+        align-items: center;
+        width: 100%;
+        padding-right: 0 !important;
+      }
+
+      .dropdown-toggle i {
+        transition: transform 0.3s;
+      }
+
+      .home-dropdown.active .dropdown-toggle i {
+        transform: rotate(180deg);
+      }
+
+      .dropdown-menu {
+        position: static;
+        background: rgba(0, 0, 0, 0.3);
+        border: none;
+        border-radius: 0;
+        padding: 0;
+        opacity: 1;
+        visibility: visible;
+        transform: none;
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.3s ease-out;
+        box-shadow: none;
+        width: 100%;
+        margin-top: 0;
+      }
+
+      .home-dropdown.active .dropdown-menu {
+        max-height: 200px;
+      }
+
+      .dropdown-menu a {
+        padding: 10px 20px 10px 35px;
+        border-bottom: 1px solid rgba(0, 255, 255, 0.1);
+        font-size: 0.9rem;
+      }
+
+      .dropdown-menu a:hover {
+        background: rgba(0, 255, 255, 0.15);
+        padding-left: 40px;
+      }
+
+      .battery-container,
+      .ai-container {
+        flex-direction: column;
+        gap: 30px;
+      }
+
+      .battery-visual,
+      .ai-visual {
+        height: 300px;
+      }
+
+      /* FIXED: Specs table responsive on mobile */
+      .specs-row {
+        flex-direction: column;
+      }
+
+      .specs-cell {
+        width: 100%;
+        padding: 12px 15px;
+        text-align: left;
+      }
+
+      .specs-cell.label {
+        text-align: left;
+        background: rgba(0, 255, 255, 0.15);
+        min-width: auto;
+      }
+      
+      .specs-cell.value {
+        text-align: left;
+        padding-top: 0;
+      }
+
+      /* Footer mobile alignment */
+      .footer-col h4 {
+        text-align: left;
+      }
+
+      .footer-col p {
+        justify-content: flex-start;
+      }
+
+      .footer-col ul li {
+        text-align: left;
+      }
+
+      .social-icons {
+        justify-content: flex-start;
+      }
+    }
+
+    @media screen and (max-width: 580px) {
+      header {
+        padding: 10px 4%;
+      }
+
+      .logo a {
+        font-size: 1.2rem;
+      }
+
+      .logo a::before {
+        font-size: 1.1rem;
+      }
+
+      .menu-btn {
+        font-size: 24px;
+      }
+
+      nav ul {
+        width: 260px;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 35px;
+      }
+
+      .footer-col h4 {
+        text-align: left;
+        font-size: 1.2rem;
+      }
+
+      .footer-col p {
+        text-align: left;
+        justify-content: flex-start;
+      }
+
+      .footer-col ul li {
+        text-align: left;
+      }
+
+      .social-icons {
+        justify-content: flex-start;
+      }
+
+      .tech-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .charging-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .battery-grid {
+        gap: 8px;
+      }
+
+      .battery-specs {
+        grid-template-columns: 1fr;
+      }
+
+      .ai-brain {
+        width: 240px;
+        height: 240px;
+      }
+      
+      .page-header h1 {
+        font-size: 2.2rem;
+        letter-spacing: 2px;
+      }
+      
+      .page-header p {
+        padding: 10px 15px;
+      }
+      
+      .section-title {
+        font-size: 1.8rem;
+      }
+      
+      /* FIXED: Extra small screen adjustments for specs */
+      .specs-cell {
+        padding: 10px 12px;
+        font-size: 0.9rem;
+      }
+      
+      .specs-cell.value i {
+        margin-right: 8px;
+      }
+    }
+
+    @media screen and (max-width: 380px) {
+      .logo a {
+        font-size: 1.1rem;
+      }
+
+      .logo a::before {
+        font-size: 1rem;
+      }
+
+      nav ul {
+        width: 240px;
+      }
+
+      .page-header h1 {
+        font-size: 1.8rem;
+      }
+
+      .ai-brain {
+        width: 200px;
+        height: 200px;
+      }
+      
+      .tech-card {
+        padding: 25px 15px;
+      }
+      
+      .tech-card h3 {
+        font-size: 1.3rem;
+      }
+      
+      .charging-card .speed {
+        font-size: 1.8rem;
+      }
+      
+      /* FIXED: Smallest screen adjustments */
+      .specs-cell {
+        padding: 8px 10px;
+        font-size: 0.85rem;
+      }
+    }
+
+    /* Touch device optimizations */
+    @media (hover: none) and (pointer: coarse) {
+      .tech-card:hover,
+      .charging-card:hover {
+        transform: none;
+      }
+      
+      .btn:hover {
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ENHANCED TECH ANIME BACKGROUND -->
+<div class="anime-bg">
+  <div class="circuits"></div>
+  <div class="data-particles">
+    <span></span><span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span><span></span>
+  </div>
+  <div class="binary">
+    01010101 01000101 01000110 01000101 01001101 01000101 01000101 01010100<br>
+    01000101 01001110 01000101 01010010 01000111 01011001 01010100 01000101<br>
+    01000011 01001000 01000101 01001101 01001001 01010011 01010100 01010010<br>
+    01000101 01010110 01001111 01001100 01010101 01010100 01001001 01001111<br>
+  </div>
+  <div class="tech-orbs">
+    <div></div>
+    <div></div>
+    <div></div>
+    <div></div>
+  </div>
+</div>
+
+<!-- HEADER with perfect alignment -->
+<header>
+  <div class="logo"><a href="technology.html">Stackly EV</a></div>
+  <nav>
+    <ul id="menu">
+      <!-- Mobile menu header with close button -->
+      <div class="mobile-menu-header">
+        <span class="mobile-menu-title">Menu</span>
+        <button class="close-menu-btn" onclick="toggleMenu()">✕</button>
+      </div>
+      
+      <li class="home-dropdown">
+        <a href="javascript:void(0);" class="dropdown-toggle">Home <i class="fas fa-chevron-down"></i></a>
+        <div class="dropdown-menu">
+          <a href="index.html">Home 1</a>
+          <a href="home2.html">Home 2</a>
+        </div>
+      </li>
+      <li><a href="models.html">Models</a></li>
+      <li><a href="technology.html" class="active">Technology</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li style="--i:5"><a href="Dashboard.html">Dashboard</a></li>
+      <li class="signup-li"><a href="signup.html" class="signup-btn">Sign Up <i class="fas fa-bolt"></i></a></li>
+    </ul>
+    <div class="menu-btn" onclick="toggleMenu()">☰</div>
+  </nav>
+</header>
+
+<!-- Menu Overlay -->
+<div class="menu-overlay" onclick="toggleMenu()"></div>
+
+<!-- PAGE HEADER -->
+<section class="page-header">
+  <h1 data-aos="fade-down">TECHNOLOGY</h1>
+  <p data-aos="fade-up" data-aos-delay="100">The future of mobility is here. Explore our cutting-edge electric vehicle technology.</p>
+</section>
+
+<!-- TECH FEATURES SECTION -->
+<section class="tech-features">
+  <h2 class="section-title" data-aos="fade-up"><span>Core</span> Technologies</h2>
+  <div class="tech-grid">
+    <div class="tech-card" data-aos="flip-left" data-aos-delay="100">
+      <div class="tech-icon">
+        <i class="fas fa-bolt"></i>
+      </div>
+      <h3>Electric Motor</h3>
+      <p>Next-generation permanent magnet synchronous motor with 98% efficiency</p>
+      <div class="tech-stats">
+        <div class="stat">
+          <div class="value">98%</div>
+          <div class="label">Efficiency</div>
+        </div>
+        <div class="stat">
+          <div class="value">20k</div>
+          <div class="label">RPM</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tech-card" data-aos="flip-left" data-aos-delay="200">
+      <div class="tech-icon">
+        <i class="fas fa-battery-full"></i>
+      </div>
+      <h3>Solid-State Battery</h3>
+      <p>Revolutionary solid-state cells with higher energy density and faster charging</p>
+      <div class="tech-stats">
+        <div class="stat">
+          <div class="value">500Wh</div>
+          <div class="label">Density</div>
+        </div>
+        <div class="stat">
+          <div class="value">1M</div>
+          <div class="label">Cycles</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tech-card" data-aos="flip-left" data-aos-delay="300">
+      <div class="tech-icon">
+        <i class="fas fa-microchip"></i>
+      </div>
+      <h3>AI Processor</h3>
+      <p>Dedicated neural network processor for real-time driving assistance</p>
+      <div class="tech-stats">
+        <div class="stat">
+          <div class="value">1000+</div>
+          <div class="label">TOPS</div>
+        </div>
+        <div class="stat">
+          <div class="value">5nm</div>
+          <div class="label">Process</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tech-card" data-aos="flip-left" data-aos-delay="400">
+      <div class="tech-icon">
+        <i class="fas fa-charging-station"></i>
+      </div>
+      <h3>Ultra-Fast Charging</h3>
+      <p>800V architecture enabling 10-80% charge in under 15 minutes</p>
+      <div class="tech-stats">
+        <div class="stat">
+          <div class="value">350kW</div>
+          <div class="label">Peak</div>
+        </div>
+        <div class="stat">
+          <div class="value">15min</div>
+          <div class="label">10-80%</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BATTERY TECHNOLOGY SECTION -->
+<section class="battery-section">
+  <div class="battery-container">
+    <div class="battery-content" data-aos="fade-right">
+      <h2>Next-Gen <span>Solid-State</span> Battery</h2>
+      <p>Our revolutionary solid-state battery technology eliminates liquid electrolytes, offering higher energy density, faster charging, and ultimate safety. With 500 Wh/kg density, you can travel further with less weight.</p>
+      <div class="battery-specs">
+        <div class="battery-spec-item">
+          <div class="label">Energy Density</div>
+          <div class="value">500 <span class="unit">Wh/kg</span></div>
+        </div>
+        <div class="battery-spec-item">
+          <div class="label">Charge Cycles</div>
+          <div class="value">1M <span class="unit">km</span></div>
+        </div>
+        <div class="battery-spec-item">
+          <div class="label">Fast Charge</div>
+          <div class="value">15 <span class="unit">min</span></div>
+        </div>
+        <div class="battery-spec-item">
+          <div class="label">Thermal Runaway</div>
+          <div class="value">0<span class="unit">%</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="battery-visual" data-aos="fade-left">
+      <div class="battery-cell">
+        <div class="battery-grid">
+          <div class="cell"></div>
+          <div class="cell"></div>
+          <div class="cell"></div>
+          <div class="cell"></div>
+          <div class="cell"></div>
+          <div class="cell"></div>
+          <div class="cell"></div>
+          <div class="cell"></div>
+          <div class="cell"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CHARGING TECHNOLOGY SECTION -->
+<section class="charging-section">
+  <h2 class="section-title" data-aos="fade-up"><span>Charging</span> Solutions</h2>
+  <div class="charging-grid">
+    <div class="charging-card" data-aos="zoom-in" data-aos-delay="100">
+      <div class="charging-icon">
+        <i class="fas fa-bolt"></i>
+      </div>
+      <h3>Ultra-Fast DC</h3>
+      <div class="speed">350kW</div>
+      <p>10-80% in just 15 minutes. Add 300km range in 10 minutes.</p>
+    </div>
+    <div class="charging-card" data-aos="zoom-in" data-aos-delay="200">
+      <div class="charging-icon">
+        <i class="fas fa-home"></i>
+      </div>
+      <h3>Home Charging</h3>
+      <div class="speed">22kW</div>
+      <p>Full charge overnight. Smart scheduling for off-peak rates.</p>
+    </div>
+    <div class="charging-card" data-aos="zoom-in" data-aos-delay="300">
+      <div class="charging-icon">
+        <i class="fas fa-wireless"></i>
+      </div>
+      <h3>Wireless Charging</h3>
+      <div class="speed">11kW</div>
+      <p>Inductive charging pads. No cables, just park and charge.</p>
+    </div>
+    <div class="charging-card" data-aos="zoom-in" data-aos-delay="400">
+      <div class="charging-icon">
+        <i class="fas fa-solar-panel"></i>
+      </div>
+      <h3>Solar Integration</h3>
+      <div class="speed">3kW</div>
+      <p>Solar roof adds up to 20km range per day from sunlight.</p>
+    </div>
+  </div>
+</section>
+
+<!-- AI & SOFTWARE SECTION -->
+<section class="ai-section">
+  <div class="ai-container">
+    <div class="ai-content" data-aos="fade-right">
+      <h2>AI-Powered <span>Intelligence</span></h2>
+      <p>Our vehicles learn from every journey. The neural network processes real-time data to enhance safety, efficiency, and driving pleasure.</p>
+      <ul class="ai-features">
+        <li><i class="fas fa-check"></i> <strong>Predictive Range:</strong> AI calculates exact range based on your driving style</li>
+        <li><i class="fas fa-check"></i> <strong>Autonomous Driving:</strong> Level 4 autonomy on highways</li>
+        <li><i class="fas fa-check"></i> <strong>Smart Charging:</strong> Finds optimal charging stops along your route</li>
+        <li><i class="fas fa-check"></i> <strong>Voice Assistant:</strong> Natural language control of all functions</li>
+        <li><i class="fas fa-check"></i> <strong>OTA Updates:</strong> Continuous improvements via wireless updates</li>
+      </ul>
+    </div>
+    <div class="ai-visual" data-aos="fade-left">
+      <div class="ai-brain">
+        <div class="circle"></div>
+        <div class="circle"></div>
+        <div class="circle"></div>
+        <div class="core"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TECH SPECS TABLE - NOW FULLY RESPONSIVE -->
+<section class="specs-section">
+  <h2 class="section-title" data-aos="fade-up"><span>Technical</span> Specifications</h2>
+  <div class="specs-table" data-aos="fade-up" data-aos-delay="100">
+    <div class="specs-row">
+      <div class="specs-cell label">Motor Type</div>
+      <div class="specs-cell value"><i class="fas fa-check-circle"></i> Permanent Magnet Synchronous</div>
+    </div>
+    <div class="specs-row">
+      <div class="specs-cell label">Battery Chemistry</div>
+      <div class="specs-cell value"><i class="fas fa-check-circle"></i> Solid-State Lithium Metal</div>
+    </div>
+    <div class="specs-row">
+      <div class="specs-cell label">Max Power</div>
+      <div class="specs-cell value"><i class="fas fa-check-circle"></i> 1000 hp (tri-motor)</div>
+    </div>
+    <div class="specs-row">
+      <div class="specs-cell label">Peak Torque</div>
+      <div class="specs-cell value"><i class="fas fa-check-circle"></i> 1500 Nm</div>
+    </div>
+    <div class="specs-row">
+      <div class="specs-cell label">Drive Units</div>
+      <div class="specs-cell value"><i class="fas fa-check-circle"></i> Dual/Tri Motor AWD</div>
+    </div>
+    <div class="specs-row">
+      <div class="specs-cell label">Thermal Management</div>
+      <div class="specs-cell value"><i class="fas fa-check-circle"></i> Liquid Cooling + Heat Pump</div>
+    </div>
+    <div class="specs-row">
+      <div class="specs-cell label">Regen Braking</div>
+      <div class="specs-cell value"><i class="fas fa-check-circle"></i> 400 kW max regen</div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-col">
+      <h4>Stackly EV</h4>
+      <p><i class="fas fa-map-marker-alt"></i> Salem, Tamil Nadu</p>
+      <p><i class="fas fa-phone-alt"></i> +91 80565 *****</p>
+      <p><i class="fas fa-envelope"></i> tech@stackly.io</p>
+      <div class="social-icons">
+        <a href="404.html" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+        <a href="404.html" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+        <a href="404.html" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+        <a href="404.html" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+        <a href="404.html" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Technology</h4>
+      <ul>
+        <li><a href="404.html">Battery Tech</a></li>
+        <li><a href="404.html">Charging</a></li>
+        <li><a href="404.html">AI & Software</a></li>
+        <li><a href="404.html">Autonomous Driving</a></li>
+        <li><a href="404.html">Safety Systems</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Support</h4>
+      <ul>
+        <li><a href="404.html">Tech Support</a></li>
+        <li><a href="404.html">Software Updates</a></li>
+        <li><a href="404.html">Developer API</a></li>
+        <li><a href="404.html">Documentation</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Legal</h4>
+      <ul>
+        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="#">Terms of Service</a></li>
+        <li><a href="#">Patents</a></li>
+        <li><a href="#">Careers</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <i class="fas fa-microchip"></i> 2025 Stackly EV · Tomorrow's technology, today · <i class="fas fa-bolt"></i> Made with <i class="fas fa-heart" style="color: #ff6b6b;"></i> in Salem
+  </div>
+</footer>
+
+<!-- Scripts -->
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+  // Initialize AOS
+  AOS.init({
+    duration: 800,
+    once: true,
+    offset: 100
+  });
+
+  // Mobile menu toggle
+  function toggleMenu() {
+    const menu = document.getElementById('menu');
+    const overlay = document.querySelector('.menu-overlay');
+    
+    menu.classList.toggle('active');
+    
+    if (menu.classList.contains('active')) {
+      document.body.style.overflow = 'hidden';
+      overlay.classList.add('active');
+    } else {
+      document.body.style.overflow = 'auto';
+      overlay.classList.remove('active');
+    }
+  }
+
+  // Close menu when clicking on a link (except dropdown toggle)
+  document.querySelectorAll('#menu a').forEach(link => {
+    link.addEventListener('click', (e) => {
+      if (window.innerWidth <= 768) {
+        // Don't close if it's the dropdown toggle
+        if (link.classList.contains('dropdown-toggle')) {
+          e.preventDefault();
+          const homeDropdown = document.querySelector('.home-dropdown');
+          homeDropdown.classList.toggle('active');
+          return;
+        }
+        
+        // Don't close if it's a dropdown menu link (let it navigate)
+        if (link.closest('.dropdown-menu')) {
+          const menu = document.getElementById('menu');
+          const overlay = document.querySelector('.menu-overlay');
+          menu.classList.remove('active');
+          overlay.classList.remove('active');
+          document.body.style.overflow = 'auto';
+          return;
+        }
+        
+        const menu = document.getElementById('menu');
+        const overlay = document.querySelector('.menu-overlay');
+        menu.classList.remove('active');
+        overlay.classList.remove('active');
+        document.body.style.overflow = 'auto';
+      }
+    });
+  });
+
+  // Close menu when clicking outside
+  document.addEventListener('click', (e) => {
+    const menu = document.getElementById('menu');
+    const menuBtn = document.querySelector('.menu-btn');
+    const overlay = document.querySelector('.menu-overlay');
+    
+    if (window.innerWidth <= 768) {
+      if (!menu.contains(e.target) && !menuBtn.contains(e.target) && menu.classList.contains('active')) {
+        menu.classList.remove('active');
+        overlay.classList.remove('active');
+        document.body.style.overflow = 'auto';
+      }
+    }
+  });
+
+  // Handle window resize
+  window.addEventListener('resize', () => {
+    const menu = document.getElementById('menu');
+    const overlay = document.querySelector('.menu-overlay');
+    
+    if (window.innerWidth > 768) {
+      menu.classList.remove('active');
+      overlay.classList.remove('active');
+      document.body.style.overflow = 'auto';
+    }
+  });
+
+  // Binary rain effect - generate random binary
+  function generateBinary() {
+    const binary = document.querySelector('.binary');
+    if (binary) {
+      let content = '';
+      for (let i = 0; i < 15; i++) {
+        for (let j = 0; j < 20; j++) {
+          content += Math.random() > 0.5 ? '1' : '0';
+        }
+        content += '<br>';
+      }
+      binary.innerHTML = content;
+    }
+  }
+  
+  // Update binary every 3 seconds
+  generateBinary();
+  setInterval(generateBinary, 3000);
+</script>
+</body>
+</html>

@@ -1,0 +1,1799 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+  <title>Stackly EV | Support · help center</title>
+
+  <!-- Google Font: Inter (clean & professional) -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+  <!-- AOS animation -->
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --deep-navy: #0b1e33;
+      --teal-accent: #1ab2b0;
+      --teal-soft: #d6f0f0;
+      --electric-blue: #3b82f6;
+      --electric-purple: #8b5cf6;
+      --energy-yellow: #f59e0b;
+      --slate: #2e405b;
+      --pure-white: #ffffff;
+      --off-white: #f4f7fc;
+      --charcoal: #1e2b3c;
+      --grey-light: #e9edf2;
+      --shadow-card: 0 18px 35px -8px rgba(0,0,0,0.1), 0 6px 12px rgba(0,0,0,0.02);
+      --shadow-hover: 0 25px 40px -12px rgba(26,178,176,0.25);
+      --border-radius-card: 32px;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--off-white);
+      color: var(--deep-navy);
+      overflow-x: hidden;
+      line-height: 1.5;
+    }
+
+    /* ========== DIFFERENT ELECTRICAL EV ANIME BACKGROUND ========== */
+    .support-bg {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      background: linear-gradient(145deg, #0c1f35 0%, #1e3449 50%, #112b3f 100%);
+      overflow: hidden;
+    }
+
+    /* Energy waves */
+    .support-bg .energy-waves {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      background: 
+        repeating-radial-gradient(
+          circle at 50% 50%,
+          rgba(26, 178, 176, 0.1) 0%,
+          transparent 10%,
+          rgba(59, 130, 246, 0.05) 20%,
+          transparent 30%
+        );
+      animation: wavePulse 15s ease-in-out infinite;
+    }
+
+    /* Flowing current lines */
+    .support-bg .current-lines {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      background: 
+        linear-gradient(90deg, 
+          transparent 0%,
+          rgba(26, 178, 176, 0.1) 20%,
+          rgba(59, 130, 246, 0.1) 40%,
+          transparent 60%,
+          rgba(139, 92, 246, 0.1) 80%,
+          transparent 100%
+        );
+      animation: currentFlow 12s linear infinite;
+    }
+
+    /* Hexagon grid (different from circuit) */
+    .support-bg .hexagon-grid {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      background-image: 
+        repeating-linear-gradient(
+          60deg,
+          transparent,
+          transparent 30px,
+          rgba(26, 178, 176, 0.1) 30px,
+          rgba(59, 130, 246, 0.1) 60px
+        );
+      mask-image: radial-gradient(circle at 50% 50%, black 30%, transparent 80%);
+      animation: hexagonRotate 40s linear infinite;
+    }
+
+    /* Floating battery symbols */
+    .support-bg .battery-icon {
+      position: absolute;
+      color: rgba(26, 178, 176, 0.15);
+      font-size: 4rem;
+      animation: batteryFloat 20s infinite alternate;
+    }
+
+    .support-bg .battery1 {
+      top: 10%;
+      left: 5%;
+      animation-duration: 18s;
+    }
+    .support-bg .battery2 {
+      bottom: 15%;
+      right: 8%;
+      animation-duration: 22s;
+      animation-delay: -5s;
+    }
+    .support-bg .battery3 {
+      top: 40%;
+      left: 80%;
+      animation-duration: 25s;
+      animation-delay: -2s;
+    }
+
+    /* Charging bolts */
+    .support-bg .bolt {
+      position: absolute;
+      color: rgba(245, 158, 11, 0.15);
+      font-size: 3rem;
+      animation: boltGlow 3s infinite;
+    }
+
+    .support-bg .bolt1 {
+      top: 20%;
+      right: 15%;
+      animation-delay: 0s;
+    }
+    .support-bg .bolt2 {
+      bottom: 25%;
+      left: 10%;
+      animation-delay: 1.5s;
+    }
+    .support-bg .bolt3 {
+      top: 70%;
+      right: 30%;
+      animation-delay: 0.8s;
+    }
+
+    /* Energy particles (different pattern) */
+    .support-bg .energy-particle {
+      position: absolute;
+      width: 6px;
+      height: 6px;
+      background: var(--energy-yellow);
+      border-radius: 50%;
+      box-shadow: 0 0 20px var(--energy-yellow), 0 0 40px var(--electric-blue);
+      animation: energySpark 4s infinite ease-in-out;
+    }
+
+    /* Animations */
+    @keyframes wavePulse {
+      0%, 100% { opacity: 0.3; transform: scale(1); }
+      50% { opacity: 0.7; transform: scale(1.1); }
+    }
+
+    @keyframes currentFlow {
+      0% { transform: translateX(-100%); opacity: 0; }
+      50% { opacity: 0.8; }
+      100% { transform: translateX(100%); opacity: 0; }
+    }
+
+    @keyframes hexagonRotate {
+      0% { transform: rotate(0deg) scale(1); }
+      100% { transform: rotate(360deg) scale(1.5); }
+    }
+
+    @keyframes batteryFloat {
+      0% { transform: translate(0, 0) rotate(0deg); opacity: 0.1; }
+      100% { transform: translate(30px, -30px) rotate(10deg); opacity: 0.3; }
+    }
+
+    @keyframes boltGlow {
+      0%, 100% { opacity: 0.1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(1.3); filter: blur(5px); }
+    }
+
+    @keyframes energySpark {
+      0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.3; }
+      50% { transform: translate(-30px, -50px) scale(2); opacity: 0.8; }
+    }
+
+    /* ========== HEADER ========== */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 5%;
+      position: fixed;
+      width: 100%;
+      background: rgba(255,255,255,0.9);
+      backdrop-filter: blur(10px);
+      z-index: 1000;
+      border-bottom: 1px solid rgba(26,178,176,0.2);
+      top: 0;
+      left: 0;
+      right: 0;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .logo a {
+      font-size: clamp(20px,5vw,28px);
+      font-weight: 700;
+      background: linear-gradient(135deg, #0b1e33, #1ab2b0);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      text-decoration: none;
+      letter-spacing: -0.5px;
+      white-space: nowrap;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: clamp(15px,3vw,32px);
+      margin: 0;
+      padding: 0;
+      align-items: center;
+    }
+
+    nav ul li {
+      position: relative;
+    }
+
+    nav ul li a {
+      text-decoration: none;
+      color: var(--deep-navy);
+      font-weight: 500;
+      transition: 0.3s;
+      position: relative;
+      font-size: clamp(14px,2vw,16px);
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    nav ul li a::after {
+      content: '';
+      position: absolute;
+      width: 0%;
+      height: 2px;
+      bottom: -6px;
+      left: 0;
+      background: var(--teal-accent);
+      transition: 0.3s;
+    }
+
+    nav ul li a:hover {
+      color: var(--teal-accent);
+    }
+
+    nav ul li a:hover::after {
+      width: 100%;
+    }
+
+    nav ul li a.active {
+      color: var(--teal-accent);
+      font-weight: 600;
+    }
+    nav ul li a.active::after {
+      width: 100%;
+    }
+
+    .signup-btn {
+      background: linear-gradient(135deg, #0b1e33, #1ab2b0);
+      color: white !important;
+      padding: 10px 25px !important;
+      border-radius: 50px;
+      font-weight: 600 !important;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      font-size: 0.9rem !important;
+      box-shadow: 0 4px 15px rgba(26,178,176,0.3);
+      transition: all 0.3s ease !important;
+      position: relative;
+      overflow: hidden;
+    }
+    .signup-btn::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+      transition: 0.5s;
+    }
+    .signup-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 25px rgba(26,178,176,0.4);
+    }
+    .signup-btn:hover::before {
+      left: 100%;
+    }
+    .signup-btn i {
+      margin-left: 8px;
+      font-size: 1rem;
+      animation: boltPulse 1.5s infinite;
+    }
+    .signup-btn::after { display: none !important; }
+    @keyframes boltPulse {
+      0%,100% { transform: scale(1); opacity:1; }
+      50% { transform: scale(1.2); opacity:0.8; }
+    }
+
+    /* Dropdown */
+    .home-dropdown {
+      position: relative;
+    }
+    .dropdown-toggle {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .dropdown-toggle i {
+      font-size: 12px;
+      transition: transform 0.3s;
+      color: var(--slate);
+    }
+    .dropdown-menu {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      background: white;
+      backdrop-filter: blur(12px);
+      border-radius: 12px;
+      padding: 10px 0;
+      min-width: 160px;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(-10px);
+      transition: all 0.3s ease;
+      border: 1px solid #e2e8f0;
+      box-shadow: var(--shadow-card);
+      z-index: 1001;
+    }
+    .home-dropdown:hover .dropdown-menu {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+    .dropdown-menu a {
+      display: block;
+      padding: 12px 25px;
+      color: var(--deep-navy);
+      text-decoration: none;
+      font-size: 14px;
+      transition: 0.3s;
+      white-space: nowrap;
+    }
+    .dropdown-menu a:hover {
+      background: #f1f5f9;
+      color: var(--teal-accent);
+      padding-left: 35px;
+    }
+
+    .menu-btn {
+      display: none;
+      font-size: 28px;
+      cursor: pointer;
+      color: var(--deep-navy);
+      z-index: 1001;
+    }
+
+    /* mobile menu */
+    .mobile-menu-header {
+      display: none;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 1.5rem;
+      border-bottom: 1px solid #e2e8f0;
+      margin-bottom: 1rem;
+    }
+    .mobile-menu-title {
+      font-size: 1.2rem;
+      font-weight: 600;
+      background: linear-gradient(135deg, #0b1e33, #1ab2b0);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .close-menu-btn {
+      background: none;
+      border: none;
+      color: var(--slate);
+      font-size: 1.8rem;
+      cursor: pointer;
+    }
+
+    .menu-overlay {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.5);
+      z-index: 999;
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+    .menu-overlay.active {
+      display: block;
+      opacity: 1;
+    }
+
+    /* ========== PAGE HEADER ========== */
+    .support-header {
+      padding: 140px 5% 60px;
+      text-align: center;
+      position: relative;
+    }
+
+    .support-header h1 {
+      font-size: clamp(2.5rem, 6vw, 4.2rem);
+      font-weight: 700;
+      color: white;
+      line-height: 1.2;
+      margin-bottom: 1rem;
+      text-shadow: 0 2px 20px rgba(0,0,0,0.3);
+    }
+
+    .support-header h1 span {
+      color: var(--teal-accent);
+      border-bottom: 3px solid var(--teal-accent);
+    }
+
+    .support-header p {
+      max-width: 700px;
+      margin: 1rem auto;
+      color: rgba(255,255,255,0.9);
+      font-size: 1.2rem;
+    }
+
+    .header-buttons {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 2rem;
+    }
+
+    .header-btn {
+      background: rgba(255,255,255,0.1);
+      backdrop-filter: blur(10px);
+      color: white;
+      padding: 0.8rem 2rem;
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: 500;
+      border: 1px solid rgba(255,255,255,0.2);
+      transition: all 0.3s;
+      cursor: pointer;
+    }
+
+    .header-btn:hover {
+      background: var(--teal-accent);
+      color: var(--deep-navy);
+      transform: translateY(-2px);
+    }
+
+    .header-btn i {
+      margin-right: 0.5rem;
+    }
+
+    /* ========== SEARCH SECTION ========== */
+    .search-section {
+      padding: 2rem 5% 3rem;
+    }
+
+    .search-container {
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    .search-box {
+      display: flex;
+      background: rgba(255,255,255,0.95);
+      backdrop-filter: blur(10px);
+      border-radius: 60px;
+      padding: 0.5rem;
+      box-shadow: var(--shadow-hover);
+      border: 1px solid rgba(255,255,255,0.2);
+    }
+
+    .search-box input {
+      flex: 1;
+      padding: 1rem 1.5rem;
+      border: none;
+      background: transparent;
+      font-size: 1rem;
+      color: var(--deep-navy);
+    }
+
+    .search-box input::placeholder {
+      color: var(--slate);
+      opacity: 0.7;
+    }
+
+    .search-box input:focus {
+      outline: none;
+    }
+
+    .search-box button {
+      background: var(--teal-accent);
+      color: var(--deep-navy);
+      border: none;
+      padding: 1rem 2rem;
+      border-radius: 50px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .search-box button:hover {
+      background: var(--deep-navy);
+      color: white;
+      transform: scale(1.05);
+    }
+
+    /* Search Results */
+    .search-results {
+      max-width: 800px;
+      margin: 2rem auto 0;
+      display: none;
+    }
+
+    .search-results.active {
+      display: block;
+    }
+
+    .search-result-item {
+      background: rgba(255,255,255,0.95);
+      backdrop-filter: blur(10px);
+      border-radius: 16px;
+      padding: 1.5rem;
+      margin-bottom: 1rem;
+      border: 1px solid rgba(255,255,255,0.2);
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .search-result-item:hover {
+      transform: translateX(10px);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .search-result-item h4 {
+      color: var(--deep-navy);
+      font-size: 1.2rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .search-result-item p {
+      color: var(--slate);
+      font-size: 0.95rem;
+    }
+
+    .no-results {
+      background: rgba(255,255,255,0.95);
+      backdrop-filter: blur(10px);
+      border-radius: 16px;
+      padding: 2rem;
+      text-align: center;
+      color: var(--slate);
+    }
+
+    /* ========== QUICK HELP GRID ========== */
+    .quick-help {
+      padding: 2rem 5% 3rem;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+
+    .section-header h2 {
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: white;
+      margin-bottom: 1rem;
+    }
+
+    .section-header p {
+      color: rgba(255,255,255,0.8);
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .help-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+      max-width: 1300px;
+      margin: 0 auto;
+    }
+
+    .help-card {
+      background: rgba(255,255,255,0.95);
+      backdrop-filter: blur(10px);
+      border-radius: 32px;
+      padding: 2.5rem 2rem;
+      text-align: center;
+      transition: all 0.3s;
+      border: 1px solid rgba(255,255,255,0.2);
+      text-decoration: none;
+      color: inherit;
+      display: block;
+    }
+
+    .help-card:hover {
+      transform: translateY(-10px);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .help-icon {
+      width: 80px;
+      height: 80px;
+      background: linear-gradient(135deg, var(--teal-soft), var(--teal-accent));
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1.5rem;
+      color: var(--deep-navy);
+      font-size: 2.5rem;
+    }
+
+    .help-card h3 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--deep-navy);
+      margin-bottom: 0.5rem;
+    }
+
+    .help-card p {
+      color: var(--slate);
+      line-height: 1.7;
+    }
+
+    /* ========== FAQ SECTION ========== */
+    .faq-section {
+      padding: 3rem 5% 4rem;
+    }
+
+    .faq-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+      gap: 2rem;
+      max-width: 1300px;
+      margin: 2rem auto 0;
+    }
+
+    .faq-item {
+      background: rgba(255,255,255,0.95);
+      backdrop-filter: blur(10px);
+      border-radius: 24px;
+      padding: 1.5rem;
+      border: 1px solid rgba(255,255,255,0.2);
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .faq-item:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .faq-question {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .faq-question i {
+      color: var(--teal-accent);
+      font-size: 1.2rem;
+    }
+
+    .faq-question h3 {
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: var(--deep-navy);
+    }
+
+    .faq-item p {
+      color: var(--slate);
+      margin-left: 2.2rem;
+      line-height: 1.6;
+    }
+
+    /* ========== CONTACT METHODS ========== */
+    .contact-section {
+      padding: 3rem 5% 4rem;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+      max-width: 1300px;
+      margin: 2rem auto 0;
+    }
+
+    .contact-card {
+      background: rgba(255,255,255,0.95);
+      backdrop-filter: blur(10px);
+      border-radius: 32px;
+      padding: 2.5rem 2rem;
+      text-align: center;
+      border: 1px solid rgba(255,255,255,0.2);
+    }
+
+    .contact-icon {
+      width: 70px;
+      height: 70px;
+      background: var(--teal-soft);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1.5rem;
+      color: var(--teal-accent);
+      font-size: 2rem;
+    }
+
+    .contact-card h3 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--deep-navy);
+      margin-bottom: 0.5rem;
+    }
+
+    .contact-detail {
+      color: var(--slate);
+      font-size: 1.2rem;
+      font-weight: 600;
+      margin: 1rem 0;
+    }
+
+    .contact-card p {
+      color: var(--slate);
+      margin-bottom: 1.5rem;
+    }
+
+    .contact-btn {
+      display: inline-block;
+      background: transparent;
+      border: 2px solid var(--teal-accent);
+      color: var(--teal-accent);
+      padding: 0.8rem 2rem;
+      border-radius: 50px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.3s;
+      cursor: pointer;
+    }
+
+    .contact-btn:hover {
+      background: var(--teal-accent);
+      color: white;
+    }
+
+    /* ========== SERVICE CENTERS ========== */
+    .service-section {
+      padding: 3rem 5% 4rem;
+    }
+
+    .service-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+      gap: 2rem;
+      max-width: 1300px;
+      margin: 2rem auto 0;
+    }
+
+    .service-card {
+      background: rgba(255,255,255,0.95);
+      backdrop-filter: blur(10px);
+      border-radius: 32px;
+      padding: 2rem;
+      display: flex;
+      gap: 1.5rem;
+      border: 1px solid rgba(255,255,255,0.2);
+    }
+
+    .service-icon {
+      width: 60px;
+      height: 60px;
+      background: var(--teal-soft);
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--teal-accent);
+      font-size: 1.8rem;
+    }
+
+    .service-info h3 {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--deep-navy);
+      margin-bottom: 0.3rem;
+    }
+
+    .service-address {
+      color: var(--slate);
+      margin-bottom: 0.5rem;
+    }
+
+    .service-hours {
+      color: var(--teal-accent);
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    /* ========== RESOURCES SECTION ========== */
+    .resources-section {
+      padding: 3rem 5% 4rem;
+    }
+
+    .resources-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 2rem;
+      max-width: 1300px;
+      margin: 2rem auto 0;
+    }
+
+    .resource-card {
+      background: rgba(255,255,255,0.95);
+      backdrop-filter: blur(10px);
+      border-radius: 24px;
+      padding: 2rem;
+      text-align: center;
+      text-decoration: none;
+      color: inherit;
+      transition: all 0.3s;
+      border: 1px solid rgba(255,255,255,0.2);
+      cursor: pointer;
+    }
+
+    .resource-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .resource-icon {
+      width: 60px;
+      height: 60px;
+      background: var(--teal-soft);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1rem;
+      color: var(--teal-accent);
+      font-size: 1.8rem;
+    }
+
+    .resource-card h3 {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--deep-navy);
+    }
+
+    /* ========== CTA SECTION ========== */
+    .support-cta {
+      padding: 4rem 5% 5rem;
+      text-align: center;
+    }
+
+    .cta-card {
+      background: linear-gradient(135deg, var(--deep-navy), #1d3a5c);
+      border-radius: 48px;
+      padding: 4rem 2rem;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .cta-card h2 {
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: white;
+      margin-bottom: 1rem;
+    }
+
+    .cta-card p {
+      color: rgba(255,255,255,0.9);
+      font-size: 1.2rem;
+      margin-bottom: 2rem;
+    }
+
+    .cta-buttons {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      background: var(--teal-accent);
+      color: var(--deep-navy);
+      padding: 1rem 2.5rem;
+      border-radius: 50px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.3s;
+      border: 2px solid var(--teal-accent);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      cursor: pointer;
+    }
+
+    .btn-primary:hover {
+      background: transparent;
+      color: white;
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: white;
+      padding: 1rem 2.5rem;
+      border-radius: 50px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.3s;
+      border: 2px solid white;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      cursor: pointer;
+    }
+
+    .btn-secondary:hover {
+      background: white;
+      color: var(--deep-navy);
+    }
+
+    /* ========== FOOTER ========== */
+    footer {
+      background: var(--deep-navy);
+      color: #fff;
+      padding: 4rem 5% 2rem;
+      border-top: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .footer-content {
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .footer-main {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1.5fr;
+      gap: 3rem;
+      margin-bottom: 3rem;
+    }
+
+    .footer-brand p {
+      color: #94a3b8;
+      margin: 1.5rem 0;
+      line-height: 1.6;
+      max-width: 300px;
+    }
+
+    .footer-logo {
+      font-size: 2rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, #fff, var(--teal-accent));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      display: inline-block;
+    }
+
+    .social-links {
+      display: flex;
+      gap: 1rem;
+    }
+
+    .social-links a {
+      width: 40px;
+      height: 40px;
+      background: rgba(255,255,255,0.1);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      text-decoration: none;
+      transition: all 0.3s;
+    }
+
+    .social-links a:hover {
+      background: var(--teal-accent);
+      transform: translateY(-3px);
+    }
+
+    .footer-col h4 {
+      color: white;
+      font-size: 1.2rem;
+      margin-bottom: 1.5rem;
+      position: relative;
+    }
+
+    .footer-col h4::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -8px;
+      width: 40px;
+      height: 2px;
+      background: var(--teal-accent);
+    }
+
+    .footer-col ul {
+      list-style: none;
+    }
+
+    .footer-col ul li {
+      margin-bottom: 0.8rem;
+    }
+
+    .footer-col ul li a {
+      color: #94a3b8;
+      text-decoration: none;
+      transition: 0.3s;
+      display: inline-block;
+    }
+
+    .footer-col ul li a:hover {
+      color: var(--teal-accent);
+      transform: translateX(5px);
+    }
+
+    .newsletter h4 {
+      color: white;
+      font-size: 1.2rem;
+      margin-bottom: 1.5rem;
+      position: relative;
+    }
+
+    .newsletter h4::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -8px;
+      width: 40px;
+      height: 2px;
+      background: var(--teal-accent);
+    }
+
+    .newsletter p {
+      color: #94a3b8;
+      margin-bottom: 1rem;
+    }
+
+    .newsletter-form {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .newsletter-form input {
+      flex: 1;
+      min-width: 200px;
+      padding: 0.8rem 1.2rem;
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 50px;
+      background: rgba(255,255,255,0.05);
+      color: white;
+      font-size: 0.9rem;
+    }
+
+    .newsletter-form input:focus {
+      outline: none;
+      border-color: var(--teal-accent);
+    }
+
+    .newsletter-form button {
+      padding: 0.8rem 1.8rem;
+      background: var(--teal-accent);
+      border: none;
+      border-radius: 50px;
+      color: var(--deep-navy);
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.3s;
+      white-space: nowrap;
+    }
+
+    .newsletter-form button:hover {
+      background: white;
+      transform: translateY(-2px);
+    }
+
+    .footer-bottom {
+      padding-top: 2rem;
+      border-top: 1px solid rgba(255,255,255,0.1);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      color: #64748b;
+    }
+
+    .footer-bottom-links {
+      display: flex;
+      gap: 2rem;
+      flex-wrap: wrap;
+    }
+
+    .footer-bottom-links a {
+      color: #64748b;
+      text-decoration: none;
+      transition: 0.3s;
+    }
+
+    .footer-bottom-links a:hover {
+      color: var(--teal-accent);
+    }
+
+    /* ========== COMPREHENSIVE MOBILE MEDIA QUERIES ========== */
+    @media screen and (max-width: 1200px) {
+      .footer-main {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media screen and (max-width: 992px) {
+      .faq-grid {
+        grid-template-columns: 1fr;
+      }
+      
+      .service-card {
+        flex-direction: column;
+        text-align: center;
+      }
+      
+      .service-icon {
+        margin: 0 auto;
+      }
+    }
+
+    @media screen and (max-width: 900px) {
+      .menu-btn { display: block; }
+      
+      nav ul {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        flex-direction: column;
+        background: white;
+        width: 280px;
+        height: 100vh;
+        padding: 0;
+        transition: right 0.4s ease;
+        gap: 0;
+        border-left: 1px solid #e2e8f0;
+        z-index: 1000;
+        margin: 0;
+        overflow-y: auto;
+        box-shadow: var(--shadow-card);
+      }
+      
+      nav ul.active { right: 0; }
+      .mobile-menu-header { display: flex; }
+      
+      nav ul li { width: 100%; }
+      nav ul li a {
+        display: block;
+        padding: 15px 20px;
+        border-bottom: 1px solid #e2e8f0;
+      }
+      nav ul li a::after { display: none; }
+      
+      .dropdown-menu {
+        position: static;
+        background: #f8fafc;
+        border: none;
+        border-radius: 0;
+        padding: 0;
+        opacity: 1;
+        visibility: visible;
+        transform: none;
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.3s ease-out;
+        width: 100%;
+      }
+      
+      .home-dropdown.active .dropdown-menu {
+        max-height: 200px;
+      }
+      
+      .dropdown-menu a {
+        padding: 12px 20px 12px 35px;
+      }
+    }
+
+    @media screen and (max-width: 768px) {
+      .support-header h1 {
+        font-size: 2.5rem;
+      }
+      
+      .search-box {
+        flex-direction: column;
+        background: transparent;
+        gap: 1rem;
+      }
+      
+      .search-box input {
+        background: rgba(255,255,255,0.95);
+        border-radius: 50px;
+        width: 100%;
+      }
+      
+      .search-box button {
+        width: 100%;
+      }
+      
+      .section-header h2 {
+        font-size: 2rem;
+      }
+      
+      .help-grid,
+      .contact-grid,
+      .service-grid,
+      .resources-grid {
+        grid-template-columns: 1fr;
+      }
+      
+      .cta-card {
+        padding: 2rem 1rem;
+      }
+      
+      .cta-card h2 {
+        font-size: 2rem;
+      }
+      
+      .cta-buttons {
+        flex-direction: column;
+        align-items: center;
+      }
+      
+      .btn-primary, .btn-secondary {
+        width: 100%;
+        max-width: 300px;
+      }
+      
+      .faq-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media screen and (max-width: 600px) {
+      .footer-main {
+        grid-template-columns: 1fr;
+      }
+      
+      .footer-bottom {
+        flex-direction: column;
+        text-align: center;
+      }
+      
+      .footer-bottom-links {
+        justify-content: center;
+      }
+      
+      .header-buttons {
+        flex-direction: column;
+        align-items: center;
+      }
+      
+      .header-btn {
+        width: 100%;
+        max-width: 280px;
+      }
+      
+      .contact-card {
+        padding: 2rem 1rem;
+      }
+      
+      .service-card {
+        padding: 1.5rem;
+      }
+    }
+
+    /* Small phones */
+    @media screen and (max-width: 380px) {
+      .support-header h1 {
+        font-size: 2rem;
+      }
+      
+      .faq-question {
+        flex-direction: column;
+        text-align: center;
+      }
+      
+      .faq-item p {
+        margin-left: 0;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Different Electrical EV Anime Background -->
+  <div class="support-bg">
+    <div class="energy-waves"></div>
+    <div class="current-lines"></div>
+    <div class="hexagon-grid"></div>
+    
+    <!-- Battery symbols -->
+    <div class="battery-icon battery1"><i class="fas fa-battery-full"></i></div>
+    <div class="battery-icon battery2"><i class="fas fa-battery-three-quarters"></i></div>
+    <div class="battery-icon battery3"><i class="fas fa-battery-half"></i></div>
+    
+    <!-- Bolts -->
+    <div class="bolt bolt1"><i class="fas fa-bolt"></i></div>
+    <div class="bolt bolt2"><i class="fas fa-bolt"></i></div>
+    <div class="bolt bolt3"><i class="fas fa-bolt"></i></div>
+    
+    <!-- Energy particles -->
+    <div class="energy-particle" style="top: 15%; left: 20%; animation-delay: 0s;"></div>
+    <div class="energy-particle" style="top: 45%; left: 70%; animation-delay: 0.7s;"></div>
+    <div class="energy-particle" style="top: 75%; left: 30%; animation-delay: 1.3s;"></div>
+    <div class="energy-particle" style="top: 25%; left: 85%; animation-delay: 2.1s;"></div>
+    <div class="energy-particle" style="top: 85%; left: 60%; animation-delay: 0.4s;"></div>
+    <div class="energy-particle" style="top: 55%; left: 15%; animation-delay: 1.8s;"></div>
+  </div>
+
+  <!-- Header -->
+  <header>
+    <div class="logo"><a href="home2.html">Stackly EV</a></div>
+    <nav>
+      <ul id="menu">
+        <div class="mobile-menu-header">
+          <span class="mobile-menu-title">Menu</span>
+          <button class="close-menu-btn" onclick="toggleMenu()">✕</button>
+        </div>
+        <li class="home-dropdown">
+          <a href="javascript:void(0);" class="dropdown-toggle">Home <i class="fas fa-chevron-down"></i></a>
+          <div class="dropdown-menu">
+            <a href="index.html">Home 1</a>
+            <a href="home2.html">Home 2</a>
+          </div>
+        </li>
+        <li><a href="Vehicles.html">Vehicles</a></li>
+        <li><a href="innovations.html">Innovations</a></li>
+        <li><a href="company.html">Company</a></li>
+        <li><a href="support.html" class="active">Support</a></li>
+        <li><a href="Owners.html">Owners</a></li>
+        <li><a href="Register.html" class="signup-btn">Register <i class="fas fa-bolt"></i></a></li>
+      </ul>
+      <div class="menu-btn" onclick="toggleMenu()">☰</div>
+    </nav>
+  </header>
+  <div class="menu-overlay" onclick="toggleMenu()"></div>
+
+  <main>
+    <!-- Page Header with more buttons -->
+    <div class="support-header" data-aos="fade-up">
+      <h1>how can we <span>help</span> you?</h1>
+      <p>24/7 support for all your electric mobility needs</p>
+      <div class="header-buttons">
+        <a href="404.html" class="header-btn"><i class="fas fa-headset"></i> live chat</a>
+        <a href="404.html" class="header-btn"><i class="fas fa-phone-alt"></i> call us</a>
+        <a href="404.html" class="header-btn"><i class="fas fa-envelope"></i> email support</a>
+        <a href="404.html" class="header-btn"><i class="fas fa-map-marker-alt"></i> find service center</a>
+      </div>
+    </div>
+
+    <!-- Search Section with working functionality -->
+    <div class="search-section" data-aos="fade-up">
+      <div class="search-container">
+        <div class="search-box">
+          <input type="text" id="searchInput" placeholder="Search for help articles, FAQs, topics...">
+          <button onclick="performSearch()"><i class="fas fa-search"></i> search</button>
+        </div>
+      </div>
+      
+      <!-- Search Results Container -->
+      <div id="searchResults" class="search-results"></div>
+    </div>
+
+    <!-- Quick Help Grid -->
+    <div class="quick-help" data-aos="fade-up">
+      <div class="section-header">
+        <h2>quick <span style="color: var(--teal-accent);">help topics</span></h2>
+        <p>Most common support categories</p>
+      </div>
+      <div class="help-grid">
+        <a href="404.html" class="help-card">
+          <div class="help-icon"><i class="fas fa-charging-station"></i></div>
+          <h3>charging</h3>
+          <p>Home charging, public networks, charging speeds, and troubleshooting</p>
+        </a>
+        <a href="404.html" class="help-card">
+          <div class="help-icon"><i class="fas fa-battery-full"></i></div>
+          <h3>battery & range</h3>
+          <p>Battery health, range optimization, warranty, and replacement</p>
+        </a>
+        <a href="404.html" class="help-card">
+          <div class="help-icon"><i class="fas fa-car"></i></div>
+          <h3>maintenance</h3>
+          <p>Scheduled service, tire rotation, software updates, and repairs</p>
+        </a>
+        <a href="404.html" class="help-card">
+          <div class="help-icon"><i class="fas fa-wifi"></i></div>
+          <h3>connectivity</h3>
+          <p>App setup, remote access, navigation, and entertainment</p>
+        </a>
+        <a href="404.html" class="help-card">
+          <div class="help-icon"><i class="fas fa-shield-alt"></i></div>
+          <h3>safety & security</h3>
+          <p>Safety features, emergency assistance, and vehicle security</p>
+        </a>
+        <a href="404.html" class="help-card">
+          <div class="help-icon"><i class="fas fa-file-contract"></i></div>
+          <h3>warranty & roadside</h3>
+          <p>Coverage details, roadside assistance, and extended plans</p>
+        </a>
+      </div>
+    </div>
+
+    <!-- FAQ Section -->
+    <div class="faq-section" data-aos="fade-up">
+      <div class="section-header">
+        <h2>frequently asked <span style="color: var(--teal-accent);">questions</span></h2>
+        <p>Quick answers to common questions</p>
+      </div>
+      <div class="faq-grid">
+        <div class="faq-item" onclick="window.location.href='404.html'">
+          <div class="faq-question">
+            <i class="fas fa-question-circle"></i>
+            <h3>How long does a full charge take?</h3>
+          </div>
+          <p>Using our 350kW ultra-fast charger, you can charge from 10% to 80% in just 15 minutes. A full charge using a home wall connector takes approximately 8-10 hours.</p>
+        </div>
+        <div class="faq-item" onclick="window.location.href='404.html'">
+          <div class="faq-question">
+            <i class="fas fa-question-circle"></i>
+            <h3>What is the warranty coverage?</h3>
+          </div>
+          <p>All Stackly vehicles come with an 8-year / 160,000 km battery warranty and a 4-year / 80,000 km comprehensive vehicle warranty.</p>
+        </div>
+        <div class="faq-item" onclick="window.location.href='404.html'">
+          <div class="faq-question">
+            <i class="fas fa-question-circle"></i>
+            <h3>How do I schedule service?</h3>
+          </div>
+          <p>You can schedule service through the Stackly mobile app, your online account, or by calling our service center directly.</p>
+        </div>
+        <div class="faq-item" onclick="window.location.href='404.html'">
+          <div class="faq-question">
+            <i class="fas fa-question-circle"></i>
+            <h3>Are software updates free?</h3>
+          </div>
+          <p>Yes, all over-the-air (OTA) software updates are free for the lifetime of your vehicle, including navigation updates and new features.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Contact Methods -->
+    <div class="contact-section" data-aos="fade-up">
+      <div class="section-header">
+        <h2>contact <span style="color: var(--teal-accent);">support</span></h2>
+        <p>Reach us any time, any way</p>
+      </div>
+      <div class="contact-grid">
+        <div class="contact-card">
+          <div class="contact-icon"><i class="fas fa-phone-alt"></i></div>
+          <h3>phone support</h3>
+          <div class="contact-detail">+91 80565 *****</div>
+          <p>24/7 toll-free</p>
+          <a href="404.html" class="contact-btn">call now</a>
+        </div>
+        <div class="contact-card">
+          <div class="contact-icon"><i class="fas fa-comments"></i></div>
+          <h3>live chat</h3>
+          <div class="contact-detail">instant response</div>
+          <p>Average wait: 30 seconds</p>
+          <a href="404.html" class="contact-btn">start chat</a>
+        </div>
+        <div class="contact-card">
+          <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+          <h3>email</h3>
+          <div class="contact-detail">support@stackly.io</div>
+          <p>Response within 4 hours</p>
+          <a href="404.html" class="contact-btn">send email</a>
+        </div>
+        <div class="contact-card">
+          <div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div>
+          <h3>visit us</h3>
+          <div class="contact-detail">service centers</div>
+          <p>50+ locations nationwide</p>
+          <a href="404.html" class="contact-btn">find nearest</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Service Centers -->
+    <div class="service-section" data-aos="fade-up">
+      <div class="section-header">
+        <h2>authorized <span style="color: var(--teal-accent);">service centers</span></h2>
+        <p>Expert care for your Stackly EV</p>
+      </div>
+      <div class="service-grid">
+        <div class="service-card" onclick="window.location.href='404.html'">
+          <div class="service-icon"><i class="fas fa-tools"></i></div>
+          <div class="service-info">
+            <h3>Salem flagship center</h3>
+            <div class="service-address">123 EV Avenue, Salem, Tamil Nadu</div>
+            <div class="service-hours">Open daily: 8am - 8pm</div>
+          </div>
+        </div>
+        <div class="service-card" onclick="window.location.href='404.html'">
+          <div class="service-icon"><i class="fas fa-tools"></i></div>
+          <div class="service-info">
+            <h3>Chennai service hub</h3>
+            <div class="service-address">45 Tech Park, Chennai</div>
+            <div class="service-hours">Mon-Sat: 9am - 7pm</div>
+          </div>
+        </div>
+        <div class="service-card" onclick="window.location.href='404.html'">
+          <div class="service-icon"><i class="fas fa-tools"></i></div>
+          <div class="service-info">
+            <h3>Bangalore center</h3>
+            <div class="service-address">78 Electronic City, Bangalore</div>
+            <div class="service-hours">Open daily: 8am - 8pm</div>
+          </div>
+        </div>
+        <div class="service-card" onclick="window.location.href='404.html'">
+          <div class="service-icon"><i class="fas fa-tools"></i></div>
+          <div class="service-info">
+            <h3>Mumbai service</h3>
+            <div class="service-address">56 Andheri East, Mumbai</div>
+            <div class="service-hours">Mon-Sat: 9am - 7pm</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Resources Section -->
+    <div class="resources-section" data-aos="fade-up">
+      <div class="section-header">
+        <h2>helpful <span style="color: var(--teal-accent);">resources</span></h2>
+        <p>Guides and documentation</p>
+      </div>
+      <div class="resources-grid">
+        <a href="404.html" class="resource-card">
+          <div class="resource-icon"><i class="fas fa-book"></i></div>
+          <h3>user manual</h3>
+        </a>
+        <a href="404.html" class="resource-card">
+          <div class="resource-icon"><i class="fas fa-video"></i></div>
+          <h3>video tutorials</h3>
+        </a>
+        <a href="404.html" class="resource-card">
+          <div class="resource-icon"><i class="fas fa-download"></i></div>
+          <h3>software updates</h3>
+        </a>
+        <a href="404.html" class="resource-card">
+          <div class="resource-icon"><i class="fas fa-mobile-alt"></i></div>
+          <h3>mobile app guide</h3>
+        </a>
+        <a href="404.html" class="resource-card">
+          <div class="resource-icon"><i class="fas fa-charging-station"></i></div>
+          <h3>charging map</h3>
+        </a>
+        <a href="404.html" class="resource-card">
+          <div class="resource-icon"><i class="fas fa-file-invoice"></i></div>
+          <h3>warranty docs</h3>
+        </a>
+      </div>
+    </div>
+
+    <!-- CTA Section with multiple buttons -->
+    <div class="support-cta" data-aos="fade-up">
+      <div class="cta-card">
+        <h2>still need help?</h2>
+        <p>Our support team is ready 24/7 to assist you</p>
+        <div class="cta-buttons">
+          <a href="404.html" class="btn-primary"><i class="fas fa-headset"></i> live chat now</a>
+          <a href="404.html" class="btn-secondary"><i class="fas fa-phone-alt"></i> request callback</a>
+          <a href="404.html" class="btn-secondary"><i class="fas fa-envelope"></i> email support</a>
+          <a href="404.html" class="btn-secondary"><i class="fas fa-calendar-check"></i> schedule service</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-content">
+      <div class="footer-main">
+        <div class="footer-brand">
+          <span class="footer-logo">STACKLY EV</span>
+          <p>Revolutionizing electric mobility with cutting-edge technology and sustainable design. Drive the future, today.</p>
+          <div class="social-links">
+            <a href="404.html" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+            <a href="404.html" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+            <a href="404.html" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="404.html" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+            <a href="404.html" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>Support</h4>
+          <ul>
+            <li><a href="404.html">Help Center</a></li>
+            <li><a href="404.html">FAQ</a></li>
+            <li><a href="404.html">Service Centers</a></li>
+            <li><a href="404.html">Contact Us</a></li>
+            <li><a href="404.html">Software Updates</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Resources</h4>
+          <ul>
+            <li><a href="404.html">User Manuals</a></li>
+            <li><a href="404.html">Video Tutorials</a></li>
+            <li><a href="404.html">Charging Map</a></li>
+            <li><a href="404.html">Community Forum</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Legal</h4>
+          <ul>
+            <li><a href="404.html">Privacy Policy</a></li>
+            <li><a href="404.html">Terms of Service</a></li>
+            <li><a href="404.html">Warranty Info</a></li>
+            <li><a href="404.html">Safety Recalls</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="newsletter">
+        <h4>stay updated</h4>
+        <p>Subscribe for support updates and tips</p>
+        <form class="newsletter-form" onsubmit="event.preventDefault(); window.location.href='404.html';">
+          <input type="email" placeholder="Your email address" required>
+          <button type="submit">Subscribe</button>
+        </form>
+      </div>
+
+      <div class="footer-bottom">
+        <div>
+          <i class="fas fa-bolt"></i> 2025 Stackly EV · All rights reserved
+        </div>
+        <div class="footer-bottom-links">
+          <a href="404.html">Privacy</a>
+          <a href="404.html">Terms</a>
+          <a href="404.html">Cookies</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script>
+    AOS.init({ duration: 600, once: true });
+
+    // Search functionality
+    function performSearch() {
+      const searchInput = document.getElementById('searchInput');
+      const searchTerm = searchInput.value.toLowerCase().trim();
+      const resultsContainer = document.getElementById('searchResults');
+      
+      // Sample search database
+      const searchDatabase = [
+        { title: "How to charge at home", content: "Learn about home charging installation, costs, and best practices.", category: "charging" },
+        { title: "Battery range optimization", content: "Tips to maximize your EV range in different weather conditions.", category: "battery" },
+        { title: "Scheduled maintenance guide", content: "Complete maintenance schedule for all Stackly models.", category: "maintenance" },
+        { title: "Connect your phone to the car", content: "Step-by-step guide for Bluetooth and app connectivity.", category: "connectivity" },
+        { title: "Emergency roadside assistance", content: "What to do in case of breakdown and how to get help.", category: "safety" },
+        { title: "Warranty coverage details", content: "Comprehensive overview of your vehicle warranty.", category: "warranty" },
+        { title: "Fast charging stations near you", content: "Find and use public charging networks effectively.", category: "charging" },
+        { title: "Software update instructions", content: "How to install the latest OTA updates in your vehicle.", category: "maintenance" }
+      ];
+      
+      if (searchTerm === '') {
+        resultsContainer.innerHTML = '';
+        resultsContainer.classList.remove('active');
+        return;
+      }
+      
+      const results = searchDatabase.filter(item => 
+        item.title.toLowerCase().includes(searchTerm) || 
+        item.content.toLowerCase().includes(searchTerm) ||
+        item.category.toLowerCase().includes(searchTerm)
+      );
+      
+      if (results.length > 0) {
+        let resultsHTML = '<h3 style="color: white; margin-bottom: 1rem;">Search Results:</h3>';
+        results.forEach(result => {
+          resultsHTML += `
+            <div class="search-result-item" onclick="window.location.href='404.html'">
+              <h4>${result.title}</h4>
+              <p>${result.content}</p>
+            </div>
+          `;
+        });
+        resultsContainer.innerHTML = resultsHTML;
+        resultsContainer.classList.add('active');
+      } else {
+        resultsContainer.innerHTML = `
+          <div class="no-results">
+            <i class="fas fa-search" style="font-size: 2rem; color: var(--teal-accent); margin-bottom: 1rem;"></i>
+            <h3 style="margin-bottom: 0.5rem;">No results found</h3>
+            <p>Try different keywords or browse our help topics below</p>
+          </div>
+        `;
+        resultsContainer.classList.add('active');
+      }
+    }
+
+    // Search on Enter key
+    document.getElementById('searchInput').addEventListener('keypress', function(e) {
+      if (e.key === 'Enter') {
+        performSearch();
+      }
+    });
+
+    // Toggle Menu
+    function toggleMenu() {
+      const menu = document.getElementById('menu');
+      const overlay = document.querySelector('.menu-overlay');
+      menu.classList.toggle('active');
+      overlay.classList.toggle('active');
+      document.body.style.overflow = menu.classList.contains('active') ? 'hidden' : 'auto';
+    }
+
+    // Mobile dropdown
+    document.addEventListener('DOMContentLoaded', function() {
+      document.querySelectorAll('.home-dropdown > .dropdown-toggle').forEach(toggle => {
+        toggle.addEventListener('click', (e) => {
+          if (window.innerWidth <= 900) {
+            e.preventDefault();
+            toggle.closest('.home-dropdown').classList.toggle('active');
+          }
+        });
+      });
+
+      // Close menu on link click (mobile)
+      document.querySelectorAll('#menu a').forEach(link => {
+        link.addEventListener('click', (e) => {
+          if (window.innerWidth <= 900 && !link.classList.contains('dropdown-toggle')) {
+            document.getElementById('menu').classList.remove('active');
+            document.querySelector('.menu-overlay').classList.remove('active');
+            document.body.style.overflow = 'auto';
+          }
+        });
+      });
+
+      // Set active menu item
+      document.querySelectorAll('#menu a').forEach(a => {
+        if (a.textContent.trim() === 'Support') {
+          a.classList.add('active');
+        }
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,1718 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+  <title>Stackly EV | Owners · owner portal</title>
+
+  <!-- Google Font: Inter (clean & professional) -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+  <!-- AOS animation -->
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --deep-navy: #0b1e33;
+      --teal-accent: #1ab2b0;
+      --teal-soft: #d6f0f0;
+      --electric-blue: #3b82f6;
+      --electric-purple: #8b5cf6;
+      --energy-yellow: #f59e0b;
+      --energy-orange: #f97316;
+      --slate: #2e405b;
+      --pure-white: #ffffff;
+      --off-white: #f4f7fc;
+      --charcoal: #1e2b3c;
+      --grey-light: #e9edf2;
+      --shadow-card: 0 18px 35px -8px rgba(0,0,0,0.1), 0 6px 12px rgba(0,0,0,0.02);
+      --shadow-hover: 0 25px 40px -12px rgba(26,178,176,0.25);
+      --border-radius-card: 32px;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--off-white);
+      color: var(--deep-navy);
+      overflow-x: hidden;
+      line-height: 1.5;
+    }
+
+    /* ========== DIFFERENT ELECTRICAL EV ANIME BACKGROUND FOR OWNERS ========== */
+    .owners-bg {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      background: linear-gradient(145deg, #0a1a30 0%, #1c3348 50%, #0f2840 100%);
+      overflow: hidden;
+    }
+
+    /* Dashboard grid pattern */
+    .owners-bg .dashboard-grid {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      background-image: 
+        linear-gradient(to right, rgba(26, 178, 176, 0.1) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(26, 178, 176, 0.1) 1px, transparent 1px);
+      background-size: 60px 60px;
+      animation: dashboardPulse 15s linear infinite;
+    }
+
+    /* Energy streams */
+    .owners-bg .energy-stream {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      background: 
+        repeating-linear-gradient(
+          45deg,
+          transparent,
+          transparent 30px,
+          rgba(59, 130, 246, 0.08) 30px,
+          rgba(139, 92, 246, 0.08) 60px
+        );
+      animation: streamFlow 20s linear infinite;
+    }
+
+    /* Floating gauge circles */
+    .owners-bg .gauge {
+      position: absolute;
+      border-radius: 50%;
+      border: 2px solid rgba(26, 178, 176, 0.2);
+      animation: gaugePulse 8s infinite alternate;
+    }
+
+    .owners-bg .gauge1 {
+      width: 400px;
+      height: 400px;
+      top: -100px;
+      right: -100px;
+      border-color: rgba(26, 178, 176, 0.3);
+      animation-duration: 12s;
+    }
+
+    .owners-bg .gauge2 {
+      width: 300px;
+      height: 300px;
+      bottom: -50px;
+      left: -50px;
+      border-color: rgba(59, 130, 246, 0.3);
+      animation-duration: 10s;
+      animation-delay: -3s;
+    }
+
+    .owners-bg .gauge3 {
+      width: 200px;
+      height: 200px;
+      top: 40%;
+      left: 60%;
+      border-color: rgba(139, 92, 246, 0.3);
+      animation-duration: 14s;
+      animation-delay: -5s;
+    }
+
+    /* Battery charge waves */
+    .owners-bg .charge-wave {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      background: 
+        repeating-radial-gradient(
+          circle at 30% 40%,
+          rgba(26, 178, 176, 0.1) 0%,
+          transparent 20%,
+          rgba(59, 130, 246, 0.05) 40%,
+          transparent 60%
+        );
+      animation: chargeWave 18s ease-in-out infinite;
+    }
+
+    /* Floating EV icons */
+    .owners-bg .ev-icon {
+      position: absolute;
+      color: rgba(26, 178, 176, 0.15);
+      font-size: 3.5rem;
+      animation: iconFloat 20s infinite alternate;
+    }
+
+    .owners-bg .ev1 {
+      top: 15%;
+      left: 10%;
+      animation-duration: 22s;
+    }
+    .owners-bg .ev2 {
+      bottom: 20%;
+      right: 15%;
+      animation-duration: 18s;
+      animation-delay: -4s;
+    }
+    .owners-bg .ev3 {
+      top: 60%;
+      left: 80%;
+      animation-duration: 25s;
+      animation-delay: -2s;
+    }
+
+    /* Energy particles */
+    .owners-bg .particle {
+      position: absolute;
+      width: 4px;
+      height: 4px;
+      background: var(--energy-yellow);
+      border-radius: 50%;
+      box-shadow: 0 0 15px var(--energy-yellow), 0 0 30px var(--electric-blue);
+      animation: particleDrift 7s infinite ease-in-out;
+    }
+
+    /* Animations */
+    @keyframes dashboardPulse {
+      0% { opacity: 0.3; transform: scale(1); }
+      50% { opacity: 0.6; transform: scale(1.02); }
+      100% { opacity: 0.3; transform: scale(1); }
+    }
+
+    @keyframes streamFlow {
+      0% { transform: translateX(-100%) translateY(-100%) rotate(0deg); opacity: 0; }
+      50% { opacity: 0.8; }
+      100% { transform: translateX(100%) translateY(100%) rotate(45deg); opacity: 0; }
+    }
+
+    @keyframes gaugePulse {
+      0% { transform: scale(1) rotate(0deg); opacity: 0.2; }
+      100% { transform: scale(1.3) rotate(30deg); opacity: 0.5; }
+    }
+
+    @keyframes chargeWave {
+      0%, 100% { opacity: 0.2; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(1.1); }
+    }
+
+    @keyframes iconFloat {
+      0% { transform: translate(0, 0) rotate(0deg); opacity: 0.1; }
+      100% { transform: translate(30px, -30px) rotate(15deg); opacity: 0.3; }
+    }
+
+    @keyframes particleDrift {
+      0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.3; }
+      50% { transform: translate(30px, -60px) scale(1.8); opacity: 0.8; }
+    }
+
+    /* ========== HEADER ========== */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 5%;
+      position: fixed;
+      width: 100%;
+      background: rgba(255,255,255,0.9);
+      backdrop-filter: blur(10px);
+      z-index: 1000;
+      border-bottom: 1px solid rgba(26,178,176,0.2);
+      top: 0;
+      left: 0;
+      right: 0;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .logo a {
+      font-size: clamp(20px,5vw,28px);
+      font-weight: 700;
+      background: linear-gradient(135deg, #0b1e33, #1ab2b0);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      text-decoration: none;
+      letter-spacing: -0.5px;
+      white-space: nowrap;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: clamp(15px,3vw,32px);
+      margin: 0;
+      padding: 0;
+      align-items: center;
+    }
+
+    nav ul li {
+      position: relative;
+    }
+
+    nav ul li a {
+      text-decoration: none;
+      color: var(--deep-navy);
+      font-weight: 500;
+      transition: 0.3s;
+      position: relative;
+      font-size: clamp(14px,2vw,16px);
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    nav ul li a::after {
+      content: '';
+      position: absolute;
+      width: 0%;
+      height: 2px;
+      bottom: -6px;
+      left: 0;
+      background: var(--teal-accent);
+      transition: 0.3s;
+    }
+
+    nav ul li a:hover {
+      color: var(--teal-accent);
+    }
+
+    nav ul li a:hover::after {
+      width: 100%;
+    }
+
+    nav ul li a.active {
+      color: var(--teal-accent);
+      font-weight: 600;
+    }
+    nav ul li a.active::after {
+      width: 100%;
+    }
+
+    .signup-btn {
+      background: linear-gradient(135deg, #0b1e33, #1ab2b0);
+      color: white !important;
+      padding: 10px 25px !important;
+      border-radius: 50px;
+      font-weight: 600 !important;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      font-size: 0.9rem !important;
+      box-shadow: 0 4px 15px rgba(26,178,176,0.3);
+      transition: all 0.3s ease !important;
+      position: relative;
+      overflow: hidden;
+    }
+    .signup-btn::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+      transition: 0.5s;
+    }
+    .signup-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 25px rgba(26,178,176,0.4);
+    }
+    .signup-btn:hover::before {
+      left: 100%;
+    }
+    .signup-btn i {
+      margin-left: 8px;
+      font-size: 1rem;
+      animation: boltPulse 1.5s infinite;
+    }
+    .signup-btn::after { display: none !important; }
+    @keyframes boltPulse {
+      0%,100% { transform: scale(1); opacity:1; }
+      50% { transform: scale(1.2); opacity:0.8; }
+    }
+
+    /* Dropdown */
+    .home-dropdown {
+      position: relative;
+    }
+    .dropdown-toggle {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .dropdown-toggle i {
+      font-size: 12px;
+      transition: transform 0.3s;
+      color: var(--slate);
+    }
+    .dropdown-menu {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      background: white;
+      backdrop-filter: blur(12px);
+      border-radius: 12px;
+      padding: 10px 0;
+      min-width: 160px;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(-10px);
+      transition: all 0.3s ease;
+      border: 1px solid #e2e8f0;
+      box-shadow: var(--shadow-card);
+      z-index: 1001;
+    }
+    .home-dropdown:hover .dropdown-menu {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+    .dropdown-menu a {
+      display: block;
+      padding: 12px 25px;
+      color: var(--deep-navy);
+      text-decoration: none;
+      font-size: 14px;
+      transition: 0.3s;
+      white-space: nowrap;
+    }
+    .dropdown-menu a:hover {
+      background: #f1f5f9;
+      color: var(--teal-accent);
+      padding-left: 35px;
+    }
+
+    .menu-btn {
+      display: none;
+      font-size: 28px;
+      cursor: pointer;
+      color: var(--deep-navy);
+      z-index: 1001;
+    }
+
+    /* mobile menu */
+    .mobile-menu-header {
+      display: none;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 1.5rem;
+      border-bottom: 1px solid #e2e8f0;
+      margin-bottom: 1rem;
+    }
+    .mobile-menu-title {
+      font-size: 1.2rem;
+      font-weight: 600;
+      background: linear-gradient(135deg, #0b1e33, #1ab2b0);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .close-menu-btn {
+      background: none;
+      border: none;
+      color: var(--slate);
+      font-size: 1.8rem;
+      cursor: pointer;
+    }
+
+    .menu-overlay {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.5);
+      z-index: 999;
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+    .menu-overlay.active {
+      display: block;
+      opacity: 1;
+    }
+
+    /* ========== PAGE HEADER ========== */
+    .owners-header {
+      padding: 140px 5% 60px;
+      text-align: center;
+      position: relative;
+    }
+
+    .owners-header h1 {
+      font-size: clamp(2.5rem, 6vw, 4.2rem);
+      font-weight: 700;
+      color: white;
+      line-height: 1.2;
+      margin-bottom: 1rem;
+      text-shadow: 0 2px 20px rgba(0,0,0,0.3);
+    }
+
+    .owners-header h1 span {
+      color: var(--teal-accent);
+      border-bottom: 3px solid var(--teal-accent);
+    }
+
+    .owners-header p {
+      max-width: 700px;
+      margin: 1rem auto;
+      color: rgba(255,255,255,0.9);
+      font-size: 1.2rem;
+    }
+
+    .header-buttons {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 2rem;
+    }
+
+    .header-btn {
+      background: rgba(255,255,255,0.1);
+      backdrop-filter: blur(10px);
+      color: white;
+      padding: 0.8rem 2rem;
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: 500;
+      border: 1px solid rgba(255,255,255,0.2);
+      transition: all 0.3s;
+      cursor: pointer;
+    }
+
+    .header-btn:hover {
+      background: var(--teal-accent);
+      color: var(--deep-navy);
+      transform: translateY(-2px);
+    }
+
+    .header-btn i {
+      margin-right: 0.5rem;
+    }
+
+    /* ========== VEHICLE DASHBOARD CARD ========== */
+    .dashboard-card {
+      padding: 2rem 5% 3rem;
+    }
+
+    .vehicle-summary {
+      background: rgba(255,255,255,0.95);
+      backdrop-filter: blur(10px);
+      border-radius: 48px;
+      padding: 2.5rem;
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      align-items: center;
+      border: 1px solid rgba(255,255,255,0.2);
+    }
+
+    .vehicle-image {
+      flex: 1 1 300px;
+      text-align: center;
+    }
+
+    .vehicle-image img {
+      max-width: 100%;
+      border-radius: 24px;
+    }
+
+    .vehicle-info {
+      flex: 2 1 400px;
+    }
+
+    .vehicle-name {
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--deep-navy);
+      margin-bottom: 0.5rem;
+    }
+
+    .vehicle-vin {
+      color: var(--slate);
+      font-size: 0.9rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .vehicle-stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+    }
+
+    .stat-box {
+      background: var(--teal-soft);
+      border-radius: 24px;
+      padding: 1.2rem;
+      text-align: center;
+    }
+
+    .stat-box .value {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--teal-accent);
+    }
+
+    .stat-box .label {
+      color: var(--slate);
+      font-size: 0.9rem;
+    }
+
+    .battery-bar {
+      background: #e2e8f0;
+      height: 12px;
+      border-radius: 20px;
+      margin: 1rem 0;
+      overflow: hidden;
+    }
+
+    .battery-fill {
+      width: 78%;
+      height: 100%;
+      background: linear-gradient(90deg, var(--teal-accent), var(--electric-blue));
+      border-radius: 20px;
+      animation: chargePulse 2s infinite;
+    }
+
+    @keyframes chargePulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.8; }
+    }
+
+    /* ========== OWNER QUICK ACTIONS ========== */
+    .quick-actions {
+      padding: 2rem 5% 3rem;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+
+    .section-header h2 {
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: white;
+      margin-bottom: 1rem;
+    }
+
+    .section-header p {
+      color: rgba(255,255,255,0.8);
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .actions-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 2rem;
+      max-width: 1300px;
+      margin: 0 auto;
+    }
+
+    .action-card {
+      background: rgba(255,255,255,0.95);
+      backdrop-filter: blur(10px);
+      border-radius: 32px;
+      padding: 2rem;
+      text-align: center;
+      transition: all 0.3s;
+      border: 1px solid rgba(255,255,255,0.2);
+      text-decoration: none;
+      color: inherit;
+      display: block;
+    }
+
+    .action-card:hover {
+      transform: translateY(-10px);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .action-icon {
+      width: 70px;
+      height: 70px;
+      background: linear-gradient(135deg, var(--teal-soft), var(--teal-accent));
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1.2rem;
+      color: var(--deep-navy);
+      font-size: 2rem;
+    }
+
+    .action-card h3 {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--deep-navy);
+      margin-bottom: 0.5rem;
+    }
+
+    .action-card p {
+      color: var(--slate);
+      font-size: 0.95rem;
+    }
+
+    /* ========== VEHICLE MANAGEMENT ========== */
+    .management-section {
+      padding: 3rem 5% 4rem;
+    }
+
+    .management-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+      gap: 2rem;
+      max-width: 1300px;
+      margin: 2rem auto 0;
+    }
+
+    .management-card {
+      background: rgba(255,255,255,0.95);
+      backdrop-filter: blur(10px);
+      border-radius: 32px;
+      padding: 2rem;
+      border: 1px solid rgba(255,255,255,0.2);
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .management-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .management-header {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .management-icon {
+      width: 50px;
+      height: 50px;
+      background: var(--teal-soft);
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--teal-accent);
+      font-size: 1.5rem;
+    }
+
+    .management-header h3 {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--deep-navy);
+    }
+
+    .management-list {
+      list-style: none;
+    }
+
+    .management-list li {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 0.8rem 0;
+      border-bottom: 1px solid rgba(0,0,0,0.05);
+    }
+
+    .management-list li i {
+      color: var(--teal-accent);
+      width: 20px;
+    }
+
+    .management-list li span {
+      color: var(--slate);
+    }
+
+    /* ========== OWNER BENEFITS ========== */
+    .benefits-section {
+      padding: 3rem 5% 4rem;
+    }
+
+    .benefits-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+      max-width: 1300px;
+      margin: 2rem auto 0;
+    }
+
+    .benefit-card {
+      background: rgba(255,255,255,0.95);
+      backdrop-filter: blur(10px);
+      border-radius: 32px;
+      padding: 2rem;
+      text-align: center;
+      border: 1px solid rgba(255,255,255,0.2);
+    }
+
+    .benefit-icon {
+      width: 70px;
+      height: 70px;
+      background: var(--teal-soft);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1.2rem;
+      color: var(--teal-accent);
+      font-size: 2rem;
+    }
+
+    .benefit-card h3 {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--deep-navy);
+      margin-bottom: 0.5rem;
+    }
+
+    .benefit-card p {
+      color: var(--slate);
+    }
+
+    /* ========== SERVICE HISTORY ========== */
+    .service-section {
+      padding: 3rem 5% 4rem;
+    }
+
+    .service-timeline {
+      max-width: 800px;
+      margin: 2rem auto 0;
+    }
+
+    .service-item {
+      background: rgba(255,255,255,0.95);
+      backdrop-filter: blur(10px);
+      border-radius: 24px;
+      padding: 1.5rem;
+      margin-bottom: 1rem;
+      display: flex;
+      gap: 1.5rem;
+      align-items: center;
+      border: 1px solid rgba(255,255,255,0.2);
+    }
+
+    .service-date {
+      background: var(--teal-accent);
+      color: var(--deep-navy);
+      padding: 0.5rem 1rem;
+      border-radius: 50px;
+      font-weight: 600;
+      min-width: 100px;
+      text-align: center;
+    }
+
+    .service-details h4 {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--deep-navy);
+      margin-bottom: 0.3rem;
+    }
+
+    .service-details p {
+      color: var(--slate);
+      font-size: 0.95rem;
+    }
+
+    /* ========== REFERRAL SECTION ========== */
+    .referral-section {
+      padding: 3rem 5% 4rem;
+    }
+
+    .referral-card {
+      background: linear-gradient(135deg, var(--deep-navy), #1d3a5c);
+      border-radius: 48px;
+      padding: 3rem;
+      max-width: 1000px;
+      margin: 0 auto;
+      text-align: center;
+      color: white;
+    }
+
+    .referral-card h2 {
+      font-size: 2.2rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+    }
+
+    .referral-code {
+      background: rgba(255,255,255,0.1);
+      border: 2px dashed var(--teal-accent);
+      border-radius: 60px;
+      padding: 1rem 2rem;
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--teal-accent);
+      margin: 2rem auto;
+      display: inline-block;
+      letter-spacing: 2px;
+    }
+
+    .referral-buttons {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    /* ========== CTA SECTION ========== */
+    .owners-cta {
+      padding: 4rem 5% 5rem;
+      text-align: center;
+    }
+
+    .cta-card {
+      background: linear-gradient(135deg, var(--deep-navy), #1d3a5c);
+      border-radius: 48px;
+      padding: 4rem 2rem;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .cta-card h2 {
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: white;
+      margin-bottom: 1rem;
+    }
+
+    .cta-card p {
+      color: rgba(255,255,255,0.9);
+      font-size: 1.2rem;
+      margin-bottom: 2rem;
+    }
+
+    .cta-buttons {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      background: var(--teal-accent);
+      color: var(--deep-navy);
+      padding: 1rem 2.5rem;
+      border-radius: 50px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.3s;
+      border: 2px solid var(--teal-accent);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      cursor: pointer;
+    }
+
+    .btn-primary:hover {
+      background: transparent;
+      color: white;
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: white;
+      padding: 1rem 2.5rem;
+      border-radius: 50px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.3s;
+      border: 2px solid white;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      cursor: pointer;
+    }
+
+    .btn-secondary:hover {
+      background: white;
+      color: var(--deep-navy);
+    }
+
+    /* ========== FOOTER ========== */
+    footer {
+      background: var(--deep-navy);
+      color: #fff;
+      padding: 4rem 5% 2rem;
+      border-top: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .footer-content {
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .footer-main {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1.5fr;
+      gap: 3rem;
+      margin-bottom: 3rem;
+    }
+
+    .footer-brand p {
+      color: #94a3b8;
+      margin: 1.5rem 0;
+      line-height: 1.6;
+      max-width: 300px;
+    }
+
+    .footer-logo {
+      font-size: 2rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, #fff, var(--teal-accent));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      display: inline-block;
+    }
+
+    .social-links {
+      display: flex;
+      gap: 1rem;
+    }
+
+    .social-links a {
+      width: 40px;
+      height: 40px;
+      background: rgba(255,255,255,0.1);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      text-decoration: none;
+      transition: all 0.3s;
+    }
+
+    .social-links a:hover {
+      background: var(--teal-accent);
+      transform: translateY(-3px);
+    }
+
+    .footer-col h4 {
+      color: white;
+      font-size: 1.2rem;
+      margin-bottom: 1.5rem;
+      position: relative;
+    }
+
+    .footer-col h4::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -8px;
+      width: 40px;
+      height: 2px;
+      background: var(--teal-accent);
+    }
+
+    .footer-col ul {
+      list-style: none;
+    }
+
+    .footer-col ul li {
+      margin-bottom: 0.8rem;
+    }
+
+    .footer-col ul li a {
+      color: #94a3b8;
+      text-decoration: none;
+      transition: 0.3s;
+      display: inline-block;
+    }
+
+    .footer-col ul li a:hover {
+      color: var(--teal-accent);
+      transform: translateX(5px);
+    }
+
+    .newsletter h4 {
+      color: white;
+      font-size: 1.2rem;
+      margin-bottom: 1.5rem;
+      position: relative;
+    }
+
+    .newsletter h4::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -8px;
+      width: 40px;
+      height: 2px;
+      background: var(--teal-accent);
+    }
+
+    .newsletter p {
+      color: #94a3b8;
+      margin-bottom: 1rem;
+    }
+
+    .newsletter-form {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .newsletter-form input {
+      flex: 1;
+      min-width: 200px;
+      padding: 0.8rem 1.2rem;
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 50px;
+      background: rgba(255,255,255,0.05);
+      color: white;
+      font-size: 0.9rem;
+    }
+
+    .newsletter-form button {
+      padding: 0.8rem 1.8rem;
+      background: var(--teal-accent);
+      border: none;
+      border-radius: 50px;
+      color: var(--deep-navy);
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.3s;
+      white-space: nowrap;
+    }
+
+    .newsletter-form button:hover {
+      background: white;
+      transform: translateY(-2px);
+    }
+
+    .footer-bottom {
+      padding-top: 2rem;
+      border-top: 1px solid rgba(255,255,255,0.1);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      color: #64748b;
+    }
+
+    .footer-bottom-links {
+      display: flex;
+      gap: 2rem;
+      flex-wrap: wrap;
+    }
+
+    .footer-bottom-links a {
+      color: #64748b;
+      text-decoration: none;
+      transition: 0.3s;
+    }
+
+    .footer-bottom-links a:hover {
+      color: var(--teal-accent);
+    }
+
+    /* ========== COMPREHENSIVE MOBILE MEDIA QUERIES ========== */
+    @media screen and (max-width: 1200px) {
+      .footer-main {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media screen and (max-width: 992px) {
+      .vehicle-summary {
+        flex-direction: column;
+        text-align: center;
+      }
+      
+      .vehicle-stats {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media screen and (max-width: 900px) {
+      .menu-btn { display: block; }
+      
+      nav ul {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        flex-direction: column;
+        background: white;
+        width: 280px;
+        height: 100vh;
+        padding: 0;
+        transition: right 0.4s ease;
+        gap: 0;
+        border-left: 1px solid #e2e8f0;
+        z-index: 1000;
+        margin: 0;
+        overflow-y: auto;
+        box-shadow: var(--shadow-card);
+      }
+      
+      nav ul.active { right: 0; }
+      .mobile-menu-header { display: flex; }
+      
+      nav ul li { width: 100%; }
+      nav ul li a {
+        display: block;
+        padding: 15px 20px;
+        border-bottom: 1px solid #e2e8f0;
+      }
+      nav ul li a::after { display: none; }
+      
+      .dropdown-menu {
+        position: static;
+        background: #f8fafc;
+        border: none;
+        border-radius: 0;
+        padding: 0;
+        opacity: 1;
+        visibility: visible;
+        transform: none;
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.3s ease-out;
+        width: 100%;
+      }
+      
+      .home-dropdown.active .dropdown-menu {
+        max-height: 200px;
+      }
+      
+      .dropdown-menu a {
+        padding: 12px 20px 12px 35px;
+      }
+    }
+
+    @media screen and (max-width: 768px) {
+      .owners-header h1 {
+        font-size: 2.5rem;
+      }
+      
+      .section-header h2 {
+        font-size: 2rem;
+      }
+      
+      .actions-grid,
+      .management-grid,
+      .benefits-grid {
+        grid-template-columns: 1fr;
+      }
+      
+      .vehicle-stats {
+        grid-template-columns: 1fr;
+      }
+      
+      .service-item {
+        flex-direction: column;
+        text-align: center;
+      }
+      
+      .referral-card {
+        padding: 2rem 1rem;
+      }
+      
+      .referral-code {
+        font-size: 1.5rem;
+        padding: 0.8rem 1.5rem;
+      }
+      
+      .cta-card {
+        padding: 2rem 1rem;
+      }
+      
+      .cta-card h2 {
+        font-size: 2rem;
+      }
+      
+      .cta-buttons {
+        flex-direction: column;
+        align-items: center;
+      }
+      
+      .btn-primary, .btn-secondary {
+        width: 100%;
+        max-width: 300px;
+      }
+    }
+
+    @media screen and (max-width: 600px) {
+      .footer-main {
+        grid-template-columns: 1fr;
+      }
+      
+      .footer-bottom {
+        flex-direction: column;
+        text-align: center;
+      }
+      
+      .footer-bottom-links {
+        justify-content: center;
+      }
+      
+      .header-buttons {
+        flex-direction: column;
+        align-items: center;
+      }
+      
+      .header-btn {
+        width: 100%;
+        max-width: 280px;
+      }
+      
+      .vehicle-summary {
+        padding: 1.5rem;
+      }
+      
+      .vehicle-name {
+        font-size: 1.5rem;
+      }
+    }
+
+    /* Small phones */
+    @media screen and (max-width: 380px) {
+      .owners-header h1 {
+        font-size: 2rem;
+      }
+      
+      .management-header {
+        flex-direction: column;
+        text-align: center;
+      }
+      
+      .referral-buttons {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Different Electrical EV Anime Background for Owners -->
+  <div class="owners-bg">
+    <div class="dashboard-grid"></div>
+    <div class="energy-stream"></div>
+    <div class="charge-wave"></div>
+    <div class="gauge gauge1"></div>
+    <div class="gauge gauge2"></div>
+    <div class="gauge gauge3"></div>
+    
+    <!-- EV Icons -->
+    <div class="ev-icon ev1"><i class="fas fa-car"></i></div>
+    <div class="ev-icon ev2"><i class="fas fa-charging-station"></i></div>
+    <div class="ev-icon ev3"><i class="fas fa-bolt"></i></div>
+    
+    <!-- Energy particles -->
+    <div class="particle" style="top: 20%; left: 15%; animation-delay: 0s;"></div>
+    <div class="particle" style="top: 35%; left: 75%; animation-delay: 0.8s;"></div>
+    <div class="particle" style="top: 55%; left: 25%; animation-delay: 1.5s;"></div>
+    <div class="particle" style="top: 70%; left: 85%; animation-delay: 2.2s;"></div>
+    <div class="particle" style="top: 85%; left: 40%; animation-delay: 0.3s;"></div>
+    <div class="particle" style="top: 45%; left: 55%; animation-delay: 1.9s;"></div>
+  </div>
+
+  <!-- Header -->
+  <header>
+    <div class="logo"><a href="home2.html">Stackly EV</a></div>
+    <nav>
+      <ul id="menu">
+        <div class="mobile-menu-header">
+          <span class="mobile-menu-title">Menu</span>
+          <button class="close-menu-btn" onclick="toggleMenu()">✕</button>
+        </div>
+        <li class="home-dropdown">
+          <a href="javascript:void(0);" class="dropdown-toggle">Home <i class="fas fa-chevron-down"></i></a>
+          <div class="dropdown-menu">
+            <a href="index.html">Home 1</a>
+            <a href="home2.html">Home 2</a>
+          </div>
+        </li>
+        <li><a href="404.html">Vehicles</a></li>
+        <li><a href="innovations.html">Innovations</a></li>
+        <li><a href="company.html">Company</a></li>
+        <li><a href="support.html">Support</a></li>
+        <li><a href="owners.html" class="active">Owners</a></li>
+        <li><a href="Register.html" class="signup-btn">Register <i class="fas fa-bolt"></i></a></li>
+      </ul>
+      <div class="menu-btn" onclick="toggleMenu()">☰</div>
+    </nav>
+  </header>
+  <div class="menu-overlay" onclick="toggleMenu()"></div>
+
+  <main>
+    <!-- Page Header -->
+    <div class="owners-header" data-aos="fade-up">
+      <h1>owner's <span>portal</span></h1>
+      <p>Everything you need to manage your Stackly EV</p>
+      <div class="header-buttons">
+        <a href="404.html" class="header-btn"><i class="fas fa-user-circle"></i> my account</a>
+        <a href="404.html" class="header-btn"><i class="fas fa-car"></i> my vehicle</a>
+        <a href="404.html" class="header-btn"><i class="fas fa-map-marker-alt"></i> charging nearby</a>
+        <a href="404.html" class="header-btn"><i class="fas fa-calendar-check"></i> schedule service</a>
+      </div>
+    </div>
+
+    <!-- Vehicle Dashboard Card -->
+    <div class="dashboard-card" data-aos="fade-up">
+      <div class="vehicle-summary">
+        <div class="vehicle-image">
+          <img src="EV concept.webp" alt="Stackly One">
+        </div>
+        <div class="vehicle-info">
+          <h2 class="vehicle-name">Stackly One</h2>
+          <div class="vehicle-vin">VIN: STK12345ABC67890 · Model Year 2025</div>
+          
+          <div class="vehicle-stats">
+            <div class="stat-box">
+              <div class="value">78%</div>
+              <div class="label">battery level</div>
+            </div>
+            <div class="stat-box">
+              <div class="value">345 km</div>
+              <div class="label">range remaining</div>
+            </div>
+            <div class="stat-box">
+              <div class="value">12,345 km</div>
+              <div class="label">total mileage</div>
+            </div>
+            <div class="stat-box">
+              <div class="value">5,678 kWh</div>
+              <div class="label">energy used</div>
+            </div>
+          </div>
+          
+          <div class="battery-bar">
+            <div class="battery-fill" style="width: 78%;"></div>
+          </div>
+          
+          <div style="display: flex; gap: 1rem; justify-content: space-between; margin-top: 1rem;">
+            <span><i class="fas fa-clock" style="color: var(--teal-accent);"></i> last charged: 2 hours ago</span>
+            <span><i class="fas fa-plug" style="color: var(--teal-accent);"></i> next service: 2,345 km</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Quick Actions -->
+    <div class="quick-actions" data-aos="fade-up">
+      <div class="section-header">
+        <h2>quick <span style="color: var(--teal-accent);">actions</span></h2>
+        <p>Manage your vehicle with one click</p>
+      </div>
+      <div class="actions-grid">
+        <a href="404.html" class="action-card">
+          <div class="action-icon"><i class="fas fa-bolt"></i></div>
+          <h3>start charging</h3>
+          <p>Find nearby stations and start charging remotely</p>
+        </a>
+        <a href="404.html" class="action-card">
+          <div class="action-icon"><i class="fas fa-snowflake"></i></div>
+          <h3>pre-condition</h3>
+          <p>Set cabin temperature before you drive</p>
+        </a>
+        <a href="404.html" class="action-card">
+          <div class="action-icon"><i class="fas fa-map-marked-alt"></i></div>
+          <h3>send to car</h3>
+          <p>Send navigation destinations to your vehicle</p>
+        </a>
+        <a href="404.html" class="action-card">
+          <div class="action-icon"><i class="fas fa-door-open"></i></div>
+          <h3>lock / unlock</h3>
+          <p>Remote door control from anywhere</p>
+        </a>
+        <a href="404.html" class="action-card">
+          <div class="action-icon"><i class="fas fa-chart-line"></i></div>
+          <h3>driving stats</h3>
+          <p>View detailed efficiency and trip data</p>
+        </a>
+        <a href="404.html" class="action-card">
+          <div class="action-icon"><i class="fas fa-bell"></i></div>
+          <h3>alerts</h3>
+          <p>Check vehicle notifications and alerts</p>
+        </a>
+      </div>
+    </div>
+
+    <!-- Vehicle Management -->
+    <div class="management-section" data-aos="fade-up">
+      <div class="section-header">
+        <h2>vehicle <span style="color: var(--teal-accent);">management</span></h2>
+        <p>Keep your Stackly in perfect condition</p>
+      </div>
+      <div class="management-grid">
+        <div class="management-card" onclick="window.location.href='404.html'">
+          <div class="management-header">
+            <div class="management-icon"><i class="fas fa-wrench"></i></div>
+            <h3>service & maintenance</h3>
+          </div>
+          <ul class="management-list">
+            <li><i class="fas fa-check-circle"></i> <span>next service in 2,345 km</span></li>
+            <li><i class="fas fa-check-circle"></i> <span>tire rotation due in 3 months</span></li>
+            <li><i class="fas fa-check-circle"></i> <span>brake fluid check: ok</span></li>
+            <li><i class="fas fa-check-circle"></i> <span>cabin filter: good condition</span></li>
+          </ul>
+        </div>
+        
+        <div class="management-card" onclick="window.location.href='404.html'">
+          <div class="management-header">
+            <div class="management-icon"><i class="fas fa-cloud-upload-alt"></i></div>
+            <h3>software updates</h3>
+          </div>
+          <ul class="management-list">
+            <li><i class="fas fa-check-circle"></i> <span>current version: 2.4.1</span></li>
+            <li><i class="fas fa-check-circle"></i> <span>last update: March 15, 2025</span></li>
+            <li><i class="fas fa-check-circle"></i> <span>update available: v2.5.0</span></li>
+            <li><i class="fas fa-check-circle"></i> <span>estimated time: 45 minutes</span></li>
+          </ul>
+        </div>
+        
+        <div class="management-card" onclick="window.location.href='404.html'">
+          <div class="management-header">
+            <div class="management-icon"><i class="fas fa-credit-card"></i></div>
+            <h3>charging & payments</h3>
+          </div>
+          <ul class="management-list">
+            <li><i class="fas fa-check-circle"></i> <span>credit card ending in 4242</span></li>
+            <li><i class="fas fa-check-circle"></i> <span>last charge: ₹450.00</span></li>
+            <li><i class="fas fa-check-circle"></i> <span>monthly spending: ₹2,345</span></li>
+            <li><i class="fas fa-check-circle"></i> <span>free charging credits: 150 kWh</span></li>
+          </ul>
+        </div>
+        
+        <div class="management-card" onclick="window.location.href='404.html'">
+          <div class="management-header">
+            <div class="management-icon"><i class="fas fa-shield-alt"></i></div>
+            <h3>warranty & protection</h3>
+          </div>
+          <ul class="management-list">
+            <li><i class="fas fa-check-circle"></i> <span>battery warranty: 8 years left</span></li>
+            <li><i class="fas fa-check-circle"></i> <span>vehicle warranty: 3 years left</span></li>
+            <li><i class="fas fa-check-circle"></i> <span>roadside: active until 2028</span></li>
+            <li><i class="fas fa-check-circle"></i> <span>extended coverage: available</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Owner Benefits -->
+    <div class="benefits-section" data-aos="fade-up">
+      <div class="section-header">
+        <h2>owner <span style="color: var(--teal-accent);">benefits</span></h2>
+        <p>Exclusive perks for Stackly owners</p>
+      </div>
+      <div class="benefits-grid">
+        <div class="benefit-card">
+          <div class="benefit-icon"><i class="fas fa-gem"></i></div>
+          <h3>preferred charging rates</h3>
+          <p>Save 20% at all Stackly charging stations</p>
+        </div>
+        <div class="benefit-card">
+          <div class="benefit-icon"><i class="fas fa-concierge-bell"></i></div>
+          <h3>priority service</h3>
+          <p>Skip the line at any service center</p>
+        </div>
+        <div class="benefit-card">
+          <div class="benefit-icon"><i class="fas fa-star"></i></div>
+          <h3>early access</h3>
+          <p>Be first to know about new features and models</p>
+        </div>
+        <div class="benefit-card">
+          <div class="benefit-icon"><i class="fas fa-users"></i></div>
+          <h3>owner community</h3>
+          <p>Connect with other Stackly enthusiasts</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Service History -->
+    <div class="service-section" data-aos="fade-up">
+      <div class="section-header">
+        <h2>service <span style="color: var(--teal-accent);">history</span></h2>
+        <p>Your vehicle's maintenance record</p>
+      </div>
+      <div class="service-timeline">
+        <div class="service-item" onclick="window.location.href='404.html'">
+          <div class="service-date">Mar 2025</div>
+          <div class="service-details">
+            <h4>15,000 km service</h4>
+            <p>Tire rotation, brake inspection, software update v2.4.1</p>
+          </div>
+        </div>
+        <div class="service-item" onclick="window.location.href='404.html'">
+          <div class="service-date">Dec 2024</div>
+          <div class="service-details">
+            <h4>10,000 km service</h4>
+            <p>Battery health check, cabin filter replacement, wheel alignment</p>
+          </div>
+        </div>
+        <div class="service-item" onclick="window.location.href='404.html'">
+          <div class="service-date">Aug 2024</div>
+          <div class="service-details">
+            <h4>5,000 km service</h4>
+            <p>Initial inspection, fluid top-up, software update v2.2.0</p>
+          </div>
+        </div>
+        <div class="service-item" onclick="window.location.href='404.html'">
+          <div class="service-date">May 2024</div>
+          <div class="service-details">
+            <h4>vehicle delivery</h4>
+            <p>New Stackly One delivered, orientation completed</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Referral Program -->
+    <div class="referral-section" data-aos="fade-up">
+      <div class="referral-card">
+        <h2>refer a friend, <span style="color: var(--teal-accent);">earn rewards</span></h2>
+        <p>Share the electric experience and get exclusive benefits</p>
+        <div class="referral-code">STACKLY50</div>
+        <div class="referral-buttons">
+          <a href="404.html" class="btn-primary"><i class="fas fa-share-alt"></i> share referral</a>
+          <a href="404.html" class="btn-secondary"><i class="fas fa-gift"></i> view rewards</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- CTA Section with multiple buttons -->
+    <div class="owners-cta" data-aos="fade-up">
+      <div class="cta-card">
+        <h2>need assistance with your vehicle?</h2>
+        <p>Our owner support team is here 24/7</p>
+        <div class="cta-buttons">
+          <a href="404.html" class="btn-primary"><i class="fas fa-headset"></i> owner support</a>
+          <a href="404.html" class="btn-secondary"><i class="fas fa-book"></i> owner's manual</a>
+          <a href="404.html" class="btn-secondary"><i class="fas fa-video"></i> video guides</a>
+          <a href="404.html" class="btn-secondary"><i class="fas fa-comments"></i> community forum</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-content">
+      <div class="footer-main">
+        <div class="footer-brand">
+          <span class="footer-logo">STACKLY EV</span>
+          <p>Revolutionizing electric mobility with cutting-edge technology and sustainable design. Drive the future, today.</p>
+          <div class="social-links">
+            <a href="404.html" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+            <a href="404.html" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+            <a href="404.html" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="404.html" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+            <a href="404.html" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>Owner Resources</h4>
+          <ul>
+            <li><a href="404.html">Owner Portal</a></li>
+            <li><a href="404.html">Service Booking</a></li>
+            <li><a href="404.html">Charging Network</a></li>
+            <li><a href="404.html">Software Updates</a></li>
+            <li><a href="404.html">Owner's Manual</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Support</h4>
+          <ul>
+            <li><a href="404.html">Help Center</a></li>
+            <li><a href="404.html">FAQ</a></li>
+            <li><a href="404.html">Contact Us</a></li>
+            <li><a href="404.html">Roadside Assistance</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Legal</h4>
+          <ul>
+            <li><a href="404.html">Privacy Policy</a></li>
+            <li><a href="404.html">Terms of Service</a></li>
+            <li><a href="404.html">Warranty Information</a></li>
+            <li><a href="404.html">Safety Recalls</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="newsletter">
+        <h4>owner updates</h4>
+        <p>Subscribe for owner news and exclusive offers</p>
+        <form class="newsletter-form" onsubmit="event.preventDefault(); window.location.href='404.html';">
+          <input type="email" placeholder="Your email address" required>
+          <button type="submit">Subscribe</button>
+        </form>
+      </div>
+
+      <div class="footer-bottom">
+        <div>
+          <i class="fas fa-bolt"></i> 2025 Stackly EV · All rights reserved
+        </div>
+        <div class="footer-bottom-links">
+          <a href="404.html">Privacy</a>
+          <a href="404.html">Terms</a>
+          <a href="404.html">Cookies</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script>
+    AOS.init({ duration: 600, once: true });
+
+    // Toggle Menu
+    function toggleMenu() {
+      const menu = document.getElementById('menu');
+      const overlay = document.querySelector('.menu-overlay');
+      menu.classList.toggle('active');
+      overlay.classList.toggle('active');
+      document.body.style.overflow = menu.classList.contains('active') ? 'hidden' : 'auto';
+    }
+
+    // Mobile dropdown
+    document.addEventListener('DOMContentLoaded', function() {
+      document.querySelectorAll('.home-dropdown > .dropdown-toggle').forEach(toggle => {
+        toggle.addEventListener('click', (e) => {
+          if (window.innerWidth <= 900) {
+            e.preventDefault();
+            toggle.closest('.home-dropdown').classList.toggle('active');
+          }
+        });
+      });
+
+      // Close menu on link click (mobile)
+      document.querySelectorAll('#menu a').forEach(link => {
+        link.addEventListener('click', (e) => {
+          if (window.innerWidth <= 900 && !link.classList.contains('dropdown-toggle')) {
+            document.getElementById('menu').classList.remove('active');
+            document.querySelector('.menu-overlay').classList.remove('active');
+            document.body.style.overflow = 'auto';
+          }
+        });
+      });
+
+      // Set active menu item
+      document.querySelectorAll('#menu a').forEach(a => {
+        if (a.textContent.trim() === 'Owners') {
+          a.classList.add('active');
+        }
+      });
+    });
+  </script>
+</body>
+</html>
